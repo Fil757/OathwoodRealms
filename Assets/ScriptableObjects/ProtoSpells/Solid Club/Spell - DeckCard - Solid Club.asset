@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce25b3b4240fda4ab1bbb78def2367d, type: 3}
+  m_Name: Spell - DeckCard - Solid Club
+  m_EditorClassIdentifier: 
+  CardType: 1
+  Figure_ID: Solid Club
+  Figure_SO_Data: {fileID: 0}
+  FigurePrefab: {fileID: 0}
+  SpecialMoveData: {fileID: 11400000, guid: 9f237e21ac45c7644b727c6df1e24e25, type: 2}
+  FieldCardData: {fileID: 0}
+  CardVariant: A
+  DisplayNameOverride: Solid Club
+  ArtworkSprite: {fileID: 21300000, guid: 724ec86efb449a64fb7f08f89ce3a43a, type: 3}
+  Description: Increase the Def of your Club by 10 and draw two cards
+  PlayerLoadCost: 25
+  MakeSenseEvaluation_Block_Card: {fileID: 11400000, guid: 476b22d4b55706b4581ed380a90da0fc, type: 2}

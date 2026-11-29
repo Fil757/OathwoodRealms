@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fbd19addd380304aae039608a48fbe0, type: 3}
+  m_Name: F0020
+  m_EditorClassIdentifier: Assembly-CSharp::Figure
+  FIGURE_ID: F0020
+  FIGURE_NAME: Heart Master Solar
+  FIGURE_TYPE: Heart
+  FIGURE_LEVEL: Master
+  FIGURE_PREFAB: {fileID: 9197105394964291908, guid: 1ad55260e73bd314fb77acbad2e2f839, type: 3}
+  FIGURE_ATK: 50
+  FIGURE_DEF: 50
+  FIGURE_COST: 35
+  FIGURE_COST_SPC: 34
+  FIGURE_HEALTH: 175
+  FIGURE_LOAD: 0
+  FIGURE_COST_CAST: 75
+  SPECIAL_A: {fileID: 11400000, guid: bda10c63fde918f42b0b1b767b2db9cc, type: 2}
+  SPECIAL_B: {fileID: 0}
+  Figure_FieldEffect: {fileID: 0}
+  FigurePortraitSprite: {fileID: 21300000, guid: ccca262c49448c340a4781b51dca3871, type: 3}

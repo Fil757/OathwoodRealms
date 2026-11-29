@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 350bc20f8a78eab8220ca4cf0388ae1d
+timeCreated: 1656522035
+TextureImporter:
+  serializedVersion: 4
+  bumpmap:
+    externalNormalMap: 1
+  textureType: 1
+  alphaUsage: 1
+AssetOrigin:
+  serializedVersion: 1
+  productId: 226391
+  packageName: Magic Accessories
+  packageVersion: 1.0
+  assetPath: Assets/3D Asset - Magic Accessories/Textures/Candlestick_n.tga
+  uploadId: 510026

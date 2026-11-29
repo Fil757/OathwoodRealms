@@ -1,0 +1,138 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Crsital_Long_2_Examplematerial2
+  m_Shader: {fileID: -6465566751694194690, guid: 75dac185bca2aee4e82d09226a6ab20a, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _EMISSION
+  m_LightmapFlags: 2
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses:
+  - MOTIONVECTORS
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Masks:
+        m_Texture: {fileID: 2800000, guid: bb36d6eca7155764ea99f48f7bcf6427, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMap:
+        m_Texture: {fileID: 2800000, guid: c484c285bd0e78e46936e463f16ffa51, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ParallaxSubgraph_3a8f4882e6994b2a932d9687d7dd044a_ParallaxTexture_2124607559:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ParallaxTexture:
+        m_Texture: {fileID: 2800000, guid: 7cd5feebcf540a240bd98e5a9ccbcf06, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_bff3fc36f9ca43b1a472a4a6738828d3_Texture_1:
+        m_Texture: {fileID: 2800000, guid: c484c285bd0e78e46936e463f16ffa51, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SmoothnessTexture:
+        m_Texture: {fileID: 2800000, guid: 39551b3db71749743a5827bc953973bf, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Alpha: 1
+    - _AmbientOclusion: 4.91
+    - _Amplitude: 10
+    - _BUILTIN_QueueControl: -1
+    - _BUILTIN_QueueOffset: 0
+    - _DetailsCuantity: 1
+    - _DetailsIntensity: 7.48
+    - _DiferenceBetweenInteriorAndExteriorRefraction: 0.4
+    - _DirectionContrast: -0.08
+    - _DirectionOffset: 1.23
+    - _EdgesCuantity: 1
+    - _EdgesIntensity: 6
+    - _Float: 0.72
+    - _Float_1: 0
+    - _FresnelActivated: 1
+    - _FresnelIntensity: 0
+    - _FresnelPower: 5
+    - _Fresnel_Activated: 0
+    - _IndexOfRefraction: 0.02
+    - _InteriorCuantity: 0.64
+    - _InteriorIntensity: 1
+    - _LerpColorIntensity: 0
+    - _Metalic: -0.29
+    - _MinimunRefraction: 0.14
+    - _NormalMapStrength: 1
+    - _NormalMask: 1
+    - _NormalStrength: 1
+    - _Parallax: 0
+    - _ParallaxFreselContrast: -1.72
+    - _ParallaxFreselPower: 11.6
+    - _ParallaxLOD: 0
+    - _ParallaxLODThreshold: 0
+    - _QueueControl: 0
+    - _QueueOffset: 0
+    - _SceneColorQuantity: 0
+    - _Smoothness: 0
+    - _SpaceColorQuantity: 0.06
+    - _Steps: 200
+    - _Strength: 17.57
+    m_Colors:
+    - _Color_1: {r: 0.12941177, g: 0, b: 0.047169805, a: 0}
+    - _Color_2: {r: 0.5660378, g: 0.022824103, b: 0, a: 0}
+    - _Direction: {r: 0, g: 1, b: 0, a: 0}
+    - _FresnelColor: {r: 0, g: 0, b: 0, a: 0}
+    - _ParallaxTiling: {r: 2, g: 2, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!114 &5690676993548823243
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 10
+--- !u!114 &8502890561615846499
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 639247ca83abc874e893eb93af2b5e44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 0

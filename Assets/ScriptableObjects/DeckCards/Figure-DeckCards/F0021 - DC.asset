@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce25b3b4240fda4ab1bbb78def2367d, type: 3}
+  m_Name: F0021 - DC
+  m_EditorClassIdentifier: Assembly-CSharp::TCG.DeckCard
+  CardType: 0
+  Figure_ID: F0021
+  Figure_SO_Data: {fileID: 11400000, guid: a4ab7f67a9b731148b7846f997a451bb, type: 2}
+  FigurePrefab: {fileID: 9197105394964291908, guid: 5cd4d16542476504d9ae99613bb51442, type: 3}
+  SpecialMoveData: {fileID: 0}
+  FieldCardData: {fileID: 0}
+  CardVariant: "\u2663"
+  DisplayNameOverride: Helios
+  ArtworkSprite: {fileID: 21300000, guid: e60c406f9a3e81f4289ccbd7e622eebd, type: 3}
+  Description: Master
+  PlayerLoadCost: 75
+  MakeSenseEvaluation_Block_Card: {fileID: 11400000, guid: 32eee3f65860a844188b0050d8b13717, type: 2}

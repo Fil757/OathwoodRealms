@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f83cd0819d1b370498912dab1cd4071a, type: 3}
+  m_Name: TrapEffect - Unwilling Heart Club Failure
+  m_EditorClassIdentifier: Assembly-CSharp::FieldCard
+  ID: 
+  Name: Heart Club Disaster
+  Cost: 40
+  Description: Whenever the opponent attacks, he will lose his active Heart and Club
+    Figure.
+  used_as_trap: 1
+  connection_to_figure_ID: 
+  ConditionBlock: {fileID: 11400000, guid: c331f006ca2373b4faa932b327e7a607, type: 2}
+  Response_Type: 0
+  Action: {fileID: 11400000, guid: 61c2901c2b80a504b9927c2ec68b21ae, type: 2}
+  StatChange: {fileID: 0}
+  ReverseStatChange: {fileID: 0}
+  cristal_prefab: {fileID: 0}
+  cristals_load_particle_index: 13
+  cristals_circle_particle_index: 14
+  artwork: {fileID: 21300000, guid: 6c00936b61c4c9241991a26ef96569c9, type: 3}

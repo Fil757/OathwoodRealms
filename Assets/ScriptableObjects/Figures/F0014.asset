@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fbd19addd380304aae039608a48fbe0, type: 3}
+  m_Name: F0014
+  m_EditorClassIdentifier: Assembly-CSharp::Figure
+  FIGURE_ID: F0014
+  FIGURE_NAME: Heart Adept Juvenitis
+  FIGURE_TYPE: Heart
+  FIGURE_LEVEL: Adept
+  FIGURE_PREFAB: {fileID: 8709401478282077181, guid: 9afee7285b3434746a36e58a2b4d6eb3, type: 3}
+  FIGURE_ATK: 31
+  FIGURE_DEF: 12
+  FIGURE_COST: 12
+  FIGURE_COST_SPC: 23
+  FIGURE_HEALTH: 114
+  FIGURE_LOAD: 0
+  FIGURE_COST_CAST: 28
+  SPECIAL_A: {fileID: 11400000, guid: ca927c6ca1cc8734c8b73df221749d80, type: 2}
+  SPECIAL_B: {fileID: 11400000, guid: 017766a1a3b66ae42825213918800b6f, type: 2}
+  Figure_FieldEffect: {fileID: 0}
+  FigurePortraitSprite: {fileID: 21300000, guid: 3472336bb0f58ab4fbe2e06ad666cbca, type: 3}

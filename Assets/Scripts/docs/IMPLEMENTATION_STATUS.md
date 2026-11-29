@@ -1,0 +1,181 @@
+# Implementierungsstatus und technische Befunde
+
+Stand: 25.10.2026. Codebasis `91c56beccff18df8577f20e7977a725a097f3168`; Szenen-/Assetstand lokal am Auditdatum. Kürzere Skriptpfade beginnen in `Assets/Scripts/`.
+
+## Aussagegrenzen
+
+„Implementiert“ bedeutet hier **im Quellcode nachgewiesen**, ergänzt um Szenen-/Prefab-Referenzen. Kein System wurde während dieses Onboardings im Play Mode getestet. Vermutete Laufzeitfolgen werden als Risiko bezeichnet. Weder eine vorhandene Datei noch eine Referenz allein beweist einen funktionsfähigen Nutzerpfad. „Nicht gefunden“ bezieht sich auf das untersuchte Projekt, nicht auf mögliche externe Arbeit.
+
+## Feature-Audit
+
+| System | Status | Evidenz / Grenze |
+|---|---|---|
+| Titelmenü → Demomatch, Quit | Implementiert, Laufzeit ungeprüft | `Helper/SceneSwitcher.cs`, `GameSessionEnder.cs`; UnityEvents in TitleScene; SampleScene Buildindex 1 |
+| Intro, Kamera, Board und Anfangsfiguren | Implementiert, Laufzeit ungeprüft | `GameProcessController.RunIntroSequence`, Szene aktiviert Intro |
+| Optionale Hinweise | Implementiert, Laufzeit ungeprüft | `TutorialHintManager`, `GameSessionSettings`, TitleScene-Toggle; sechs kontextuelle Hinweise, Sitzungsspeicher |
+| Zwei Seiten / Zugwechsel | Implementiert, mit verteilten Guards | `GameProcessController.EndTurnFor_P1/P2`, `TurnManager.SwitchPlayerToOne/Two` |
+| HP, Spieler-/Figuren-Mana | Implementiert, eng mit UI gekoppelt | `Display_Figure`, `PlayerBaseController`, `LoadToFigure`, `LoadPaySystem` |
+| Vorkonfigurierte Decks, Ziehen, Handlimit | Implementiert, Laufzeit ungeprüft | `PlayerDeck`; zwei ausgewählte 52-Eintrag-Decks, Limit 4 |
+| Deckauswahl-API | Teilweise | `SelectDeckSourceNow`; keine belegte vollständige Deckbuilder-Oberfläche oder Deckvalidierung |
+| Beschwören / gleichfarbiger Ersatz | Implementiert, Timingrisiken | `FigureCaster.DoCast`, `SpawnAfterReplaceDelay`; keine atomare Slotreservierung |
+| Angriff / direkt auf Basis | Implementiert, Validierung lückenhaft | `AttackController.ResolveDefender`, `PerformAttack`, Pending-Angriffe |
+| Defense | Implementiert, inkonsistente Kostenrouten | Spielerpfad zahlt, direkte Botroute nicht |
+| Zufallsziel | Implementiert, P1/P2-Abweichung | `TargetingSystem.RunAutoTargetingForCurrentP1/P2` |
+| Specials / Zauber | Gemeinsamer Interpreter implementiert | `SpecialMoveController`, `SpecialMoveRunner`; Draw-Seite und Zielvalidierung problematisch |
+| Artefakte | Implementiert, mit Lifecycle-Risiken | `FieldCaster`/`_P2`, `FieldCardController`/`_P2`, `FieldCardPlaceHolder` |
+| Figurenpassive | Teilweise korrekt abgesichert | Registrierung vorhanden; Entfernung und Rücknahme nicht konsistent |
+| Fallen | Zuordnung zur konkreten Platzierung seit 26.11.2026 implementiert | `TriggerTrapsSimple`, `TrapCardHandler`, `TrapCardDisplay` |
+| Friedhof und Rückholung (26.11.2026) | Pro Spieler implementiert und im SpecialMove-Inspector konfigurierbar | `PlayerDeck` verwaltet einzelne Exemplare. `GraveyardRecoveryTarget` prüft Handplatz oder Figurenfarbe bei Auswahl und bei Ausführung. Spieler- und Botpfade wurden mit C#-Testdoubles geprüft. Visuelle Darstellung und Ablauf im Play Mode sind offen. |
+| Präsentation bei der Zauberauswahl (26.11.2026) | Gemeinsame schwebende Zaubervorschau, Auswahl-Sound und verknüpfte SpecialMoves beim Öffnen und nach Bestätigung | `SpellSelectionPreview`, `FieldTargetSelectionMenu` und `SpecialMoveRunner`. Skripte mit Editor- und Player-Definitionen kompiliert. Kartenflug, Menüwechsel, Botentscheidung, Layout und verschachtelte Auswahl mit Testdoubles geprüft. Bild und Ton im Spiel sind ungeprüft. |
+| Special Move zur Kartenzerstörung (26.11.2026) | Im Inspector konfigurierbar und in der SampleScene verdrahtet | `SpecialMoveRunner`, `FieldDestructionTarget`, `FieldTargetSelectionMenu`. C#-Compilerlauf und Prüfung der Szenenreferenzen erfolgreich. 19 isolierte Prüfungen der Auswahl- und Platzierungslogik mit Testdoubles bestanden. Darstellung und Bedienung im Play Mode ungeprüft. |
+| Bedingungssystem | Teilweise | Player/Figure unterstützt; Fieldcard/Spellcard und mehrere Trigger/Filter unvollständig |
+| P2-Bot | Implementiert, Laufzeit ungeprüft | Gewichtete Zufallsauswahl, MakeSense-Blöcke, Warten/Abwerfen; keine Suchstrategie |
+| Karten-/Figureninformation | Implementiert | `InformationBoardHandler`, `RightClickHandler`; überwiegend Asset-/Basiswerte statt aktueller Buffwerte |
+| Effektaktivierung / Effekt-Log (23.11.2026) | Im Code ergänzt; Compilerprüfung erfolgreich, Laufzeit ungeprüft | `EffectFeedbackUI`, `EffectCardPreview`; beide Feldcontroller → vorhandener SpecialMove-Runner; Log öffnet vorhandenes Information Board aus SO-Daten. Details am Dokumentende. |
+| Sieg/Niederlage/Neustart | Implementiert, Terminalzustand verteilt | `GameOverController`, `StartNewGame`; kein vollständiger Aktionsstopp-Vertrag |
+| Audiowiedergabe / Effekte | Implementiert | `AudioManager`, `SoundProfileController/Runner`, Partikel und LeanTween |
+| SpecialMove-Editor | Implementiertes Authoring-Werkzeug | `Assets/Editor/SpecialMoveGraphWindow.cs` und `SpecialMoveGraphView.cs`; speichert Schritte in SO |
+| Alte Special-Auswahl | Offenbar unvollständig / teilweise ungenutzt | `SpecialMoveButton` existiert in Szene, Aktionsaufruf im Callback auskommentiert; `SpecialButtonLauncher` ohne gefundene Build-Komponentenreferenz |
+| Separates FigureStats-Panel-System | Offenbar ungenutzter/optionaler Pfad | Keine direkte Komponentenreferenz in Build-Referenzgraph gefunden; `FigureCaster` ruft nur bei vorhandener Instanz auf. Nicht mit aktivem `StatDisplayHandler` verwechseln. |
+| Debug-/Testwerkzeuge | Vorhanden, nicht als Produktfunktion werten | `TestButtons` und zusätzliche Draw/Mana-Buttons in Szene inaktiv; `DummyStuff`, `PhysicsRayCastDebugger` |
+| PlayerSideDeckHandling | Stub | `Start` leer |
+| CardPlayService ohne Animation | Stub | Nichtanimierter Coroutine-Pfad ohne Cast; Erfolgsmeldung allein ist kein Spielvollzug |
+| LoadSwap | Teilweise | Eine Seite der Spieler-/Figuren-Manaübertragung auskommentiert |
+| Match-Reset | Teilweise | `GameSessionEnder.ResetRuntimeState` leer; Neustart lädt Szene neu |
+| Sammlung, Progression, Deckbuilder | Nicht implementiert gefunden | Keine entsprechende Zustands-/Persistenzschicht oder fertiger Nutzerfluss |
+| Netzspiel, Matchmaking, Ranking | Zukunftsziel / nicht implementiert gefunden | Kein RPC-/Transport-/Matchserverpfad; Multiplayer-Center-Paket ist kein Spielnetzcode |
+| Speichern, Replay, deterministische Simulation | Nicht implementiert gefunden | Kein serialisierbarer Matchzustand, Seed-/Command-Log oder Replay-Runner |
+| Steam-Schnittstelle / Release-Nachweis | Unbekannt bzw. nicht gefunden | Produktziel aus Auftrag; kein Beleg für ausgelieferte Steam-Demo |
+| Automatisierte Gameplaytests | Nicht gefunden | Test-Framework-Paket vorhanden, aber keine eigenen NUnit/UnityTest-Suites in untersuchtem Projektcode |
+
+## Priorisierte Befunde
+
+Priorität ist eine technische Einschätzung für spätere Arbeit: **hoch** betrifft Reproduzierbarkeit oder regelrelevante Zustände; **mittel** betrifft eingeschränkte Pfade, Datenqualität und Wartbarkeit. Es handelt sich nicht um bereits im Spiel gemessene Fehlerhäufigkeiten.
+
+### Hoch: Projektstand und Zustandskorrektheit
+
+**H01 — Git deckt nur die Skripte ab.** Das Repository liegt in `Assets/Scripts`, nicht im Unity-Projektroot. Szenen, Karten, Prefabs, Pakete und Editor-Werkzeuge können unabhängig vom geprüften Commit abweichen. Folge: Balancing und Build sind aus dem Remote allein nicht reproduzierbar. Keine Repository-Umstrukturierung vorgenommen.
+
+**H02 — Passivbereinigung ohne garantierte Rücknahme.** `FieldCardSystem/FigureFieldCardConnector.cs`, `CleanupOrphanedEffects_P1/P2`, entfernt fehlende Bindungen direkt aus `ActiveFigureFieldEffect`; es ruft weder den Reverse-Effekt noch eine positionsgleiche Entfernung der parallelen Aktiv-/LastCondition-Flags auf. `EnsureFigureFieldEffectListSize` kürzt nur am Ende. Risiko: ein Bonus bleibt nach dem Entfernen seiner Quelle bestehen oder Zustandsflags werden einer anderen passiven Karte zugeordnet. Das widerspricht der ausdrücklich verlangten rückstandsfreien bedingten Wirkung.
+
+**H03 — Doppelte Seiteninterpretation bei Feld-/Figureneffekten.** `FieldCardController.DetermineFieldcardSideForMove` macht aus erstem Target `Opponent` bereits Runner-Seite P2; der Runner interpretiert `Opponent` danach erneut relativ zu P2. Die P2-Klasse macht das spiegelbildlich. Damit ist der Runnerkontext für solche Payloads vertauscht. Auch ein erster rein visueller Schritt beeinflusst die Wahl. Die SM0016/17/18-Feldeffekte besitzen einen solchen ersten Opponent-Schritt; nachfolgende Self-Schritte beziehen sich dann auf die andere Seite. Fallen umgehen diesen Helper und setzen den Besitzer explizit. Seit 26.11.2026 übergibt `PlayMove` die Statistikperspektive direkt an den Runner. Der neue Zerstörungsschritt verwendet den Kartenbesitzer.
+
+**H04 — Effekt-Deckdraw hat keinen Besitzer.** `SpecialMoveRunner.SM_DrawDeckCards` ruft `PlayerDeck.current.GiveCard` auf. Beide Deckkomponenten schreiben dieselbe statische Referenz in `Awake`. Die zuletzt initialisierte Instanz entscheidet; `Self`/`Opponent` des Schritts ist irrelevant. Die Reihenfolge gleichartiger Awake-Aufrufe ist hier nicht als Spielregel festgelegt. Karten wie Life for Cards und figureneigene Draw-Ketten können dadurch die falsche Seite bedienen.
+
+**H05 — Triggerlebensdauer und verzögerte Prüfung konkurrieren.** `TriggerFigure`/`TriggerPlayer` setzen Werte, fordern einen Check an und löschen Werte im nächsten Frame. `CheckAfterDelay` wartet eine Zeitspanne (Szene 0,005 s; C#-Default 0,1 s). Frame- und Coroutine-Reihenfolge können dazu führen, dass der Check die ursprünglichen Werte nicht mehr sieht. Mehrere Ereignisse werden in denselben Feldern überschrieben statt als einzelne Events gespeichert. Der Heartbeat protokolliert nur. **Laufzeitrisiko**, keine gemessene Ausfallquote. `BaseStatChange.ChangeStatInteger` fordert zudem selbst keinen Bedingungscheck an.
+
+**H06 — Bezahlung und Ausführung sind getrennt.** `DeckCardDisplay.PlaySelfAndNotifyCoroutine` bezahlt vor späterer Payload-/Template-/Zielprüfung in `CastNow`; ein fehlgeschlagener Cast besitzt keinen allgemeinen Refundpfad. Einige Eigentümerentscheidungen verwenden die aktive Seite erst später. Risiko bei Zugwechsel während des Flugs: falscher Kontext oder verlorene Karte/Mana ohne Wirkung. Kein zentraler atomarer Aktionsvertrag.
+
+**H07 — Angriffswiederholung ohne erneute vollständige Prüfung.** `AttackController.EndAttackAndMaybeRunPending` startet einen gespeicherten Folgeangriff; `StartAttackNow` wiederholt die ursprüngliche Mana-/Zielprüfung nicht vollständig. Die Zahlung des ersten Angriffs erfolgt erst beim Hit. Risiko: mehrfach zugesagte Aktionen für dasselbe Mana oder Treffer auf inzwischen ungültige Ziele. Ein gemeinsamer, verbindlicher Turn-/GameOver-Guard fehlt an mehreren öffentlichen Einstiegspunkten.
+
+**H08 — Zuordnung von Fallenobjekt und Fallendaten (am 26.11.2026 im Code korrigiert).** Auslösen, Ablauf und gezielte Zerstörung verwenden die Platzierung des einzelnen Exemplars. Der Spielpfad entfernt den zugehörigen Kristall und den entsprechenden Eintrag in der Besitzerliste. Die Bedienung und Darstellung in der Szene wurden nicht im Play Mode geprüft.
+
+### Mittel: Regeln, Daten und Nebenpfade
+
+**M01 — Bot-Defense ist kostenlos.** `BotRunner.Figure_1_Defend` usw. rufen `AttackController.Activate_Defense` auf. Die Mana-Prüfung existiert, der Abzug liegt aber nur in `Activate_Defense_Current_Figure`. Keine dokumentierte Designentscheidung für diese Ungleichheit.
+
+**M02 — P1/P2 behandeln ein nicht vorhandenes Zufallsziel verschieden.** P1 kehrt vor der Verbindung zurück und kann das alte Ziel behalten; P2/generischer Pfad verbindet null. `TargetingSystem` bezahlt zuvor, eine spätere Auswahländerung kann die Verbindung ebenfalls abbrechen. Ein persistentes Farbziel gemäß der konzeptionellen Beschreibung wird nicht gespeichert.
+
+**M03 — Lebenspunkte beim Artefaktersatz.** `FieldCaster.ReplaceP1_FieldCard` und P2 aktivieren den Platzhalter mit `SetActive(true)`. Ist er bereits aktiv, läuft `FieldCardPlaceHolder.OnEnable` nicht erneut und setzt deshalb nicht auf fünf zurück. Der Ersatzpfad enthält keinen separaten Reset. Risiko: neue Artefakte übernehmen die restliche Lebensdauer eines alten Slots.
+
+**M04 — Summon-Effekt vor Ersatzspawn.** `DeckCardDisplay.CastNow` startet `SPECIAL_B` unmittelbar nach `FigureCaster.Cast`. Bei belegtem Farbslot arbeitet der Caster aber über eine verzögerte Ersatzroutine. Der Effekt gehört deshalb zeitlich nicht zuverlässig zum tatsächlichen Erscheinen der neuen Figur. Mehrere gleichzeitige Casts sind nicht durch Slotreservierung koordiniert.
+
+**M05 — Pokerverteilung und Szenenreset.** `PokerCard_Display.ShufflePokerCard` nutzt `Random.Range(1,39)`: Heart 2 (Index 0) wird nie gewählt. `PokerCard_DB.Awake` fügt der statischen Liste Einträge ohne Clear hinzu; bei wiederholter Szeneninitialisierung kann die Liste wachsen. Die Auswahl bleibt zugleich auf feste Indizes begrenzt. Kein Seed-/Replayvertrag.
+
+**M06 — Abwerfen kann die falsche Spiegelkarte entfernen.** `DeckCardSystem/RemoveCard.cs` entfernt auf der Gegenseite das erste Kind. Anders als der Spielpfad verwendet dieser Pfad nicht durchgehend die konkrete Twin-Zuordnung. Rückgabe ins Deck sucht zudem über Objektnamen statt eindeutige Karteninstanz-IDs.
+
+**M07 — Statänderungen und Rücknahme sind nicht algebraisch zuverlässig.** `Display_Figure.Update` erzwingt ursprüngliche ATK/DEF-Untergrenzen und Kostenobergrenzen. `BaseStatChange` arbeitet mit direkten Deltas und Nullclamps. Ein separater Reverse-Payload ist daher kein garantiertes Inverses bei mehreren Quellen, Clamps oder inzwischen ersetzten Zielen. Es gibt keine Modifier-ID mit Quelle, Dauer und gebundenem Ziel.
+
+**M08 — Unvollständige Bedingungsoptionen.** `FieldCardController.EvaluateGroup` unterstützt nur Player/Figure. ByHolder-Filter werden ignoriert; `Player_Variant.Any` fällt praktisch auf Self zurück. `Figure_Trigger.Takes_Unloading` ist nicht ausgewertet. Bool-Figurentrigger lesen `Figure_Value_Bool`, nicht das separate Trigger-Boolfeld. `Player_GetsTurn` hat keine gefundenen Aufrufer im Projekt; für Makes_SpecialMove fehlt ein entsprechender öffentlicher Emittierungspfad. Zu kurze nichtleere GroupConnectors lassen zusätzliche Gruppen unberücksichtigt.
+
+**M09 — Dateneffekte weichen von Beschreibung/Benennung ab.** Healing Heart C/D beschreiben +30/+40 HP, ihre verknüpften Moves enthalten jeweils +20; die Karten kosten dennoch 25/33 Spieler-Mana. F0021 Club Master Helios referenziert den Summon-/Passivkomplex von F0019, einschließlich Bindung an F0019 und Selbst-Kills für Heart/Club; ein Copy-Paste-Fehler ist eine plausible, nicht bestätigte Interpretation. SM0002 enthält einen Figuren-HP-Schritt ohne Farbe, der deshalb kein Figurenziel findet. Weitere Payloads haben von ihren Dateinamen abweichende Werte; der Katalog zeigt die serialisierten Anweisungen.
+
+**M10 — Kostenwerte können auseinanderlaufen.** `FIGURE_COST_SPC` wird von UI/Bot verwendet; gezahlt wird `SPECIALMOVE_LOAD_COST`. `FIGURE_COST_CAST` ist nicht der vom Deckpfad abgebuchte Betrag. Die mehrfachen Werte sind keine automatisch synchronisierte Quelle.
+
+**M11 — Spielende ist keine überall verbindliche Phase.** HP wird nach sechs Sekunden Startwartezeit über gecachte Basiswerte geprüft, P1 vor P2. Gleichzeitige Niederlage ergibt damit P1 als Verlierer. Deckniederlage wird im TurnManager entschieden, nachdem GameProcess bereits Ressourcen für den anderen Spieler gestartet hat. Das GameOver-Flag schützt die Präsentationssequenz, ist aber kein universeller Guard aller Aktionen/Coroutines. Die beabsichtigte Behandlung ausstehender Effekte bleibt unklar.
+
+**M12 — Altpfade suggerieren Funktionen.** `actions_perTurn` unbenutzt; `PlayerSideDeckHandling.Start` leer; `SpecialMoveController.Play_FigureFromDeckCard` Stub; `CardPlayService`-Pfad ohne Animation ohne Wirkung; `SpecialMoveButton`-Aktionscallback auskommentiert; `GameSessionEnder.ResetRuntimeState` leer. `LoadSwap` bucht nur die Figurenseite und keinen korrespondierenden Basisbetrag. Nicht stillschweigend als fertige Features verwenden.
+
+**M13 — Start-/Drawreihenfolge hängt an Unity-Lifecycle.** Deckvorlagen werden in Awake gecacht, das aktive Deck in Start gewählt. Der aktivierte Intro-Pfad verzögert den ersten Draw; beim Ausschalten des Intros wäre die Reihenfolge verschiedener Start-Methoden zu prüfen. Abbruch wegen voller Hand kann die abschließende Draw-Trigger-Meldung überspringen. Ein schon gestarteter Pokerflug hält Zielreferenzen, die währenddessen ersetzt werden können.
+
+**M14 — F0019-Passiv verwendet denselben Kill-Move in allen drei Reaktionsfeldern.** `FieldEffect - SM0019.asset` referenziert `SM0019 - FieldAction.asset` als Action, StatChange und ReverseStatChange. `Final_Check` behandelt bei Figurenpassiven beide vorhandenen Pfade: beim Eintritt können zwei Runner derselben Kill-Kette entstehen, beim Austritt ein weiterer als vermeintlicher Reverse. Die gemeinsamen Self-Heart-/Self-Club-Kills stellen keine Rücknahme einer Statänderung dar. Folgen überlappender Kill-Routinen sind zur Laufzeit zu prüfen; die Assetreferenzen sind nachgewiesen.
+
+## Abweichung vom Auftrag als Regeldokument
+
+Nicht jede Abweichung ist ein Fehler: Deckleere als Niederlage, Spill anhand Ziel-ATK, dauerhafte Defense, fünf Artefaktaktivierungen und dreizügige Fallenlebensdauer waren im Auftrag nicht abschließend spezifiziert. Sie sind nun als Istverhalten dokumentiert und benötigen eine Sollentscheidung. Die Zielrepräsentation als Objekt, verlorene Passivbereinigung und uneinheitliche Aktionskosten betreffen dagegen ausdrücklich beschriebene Erwartungen oder interne Konsistenz. Keine dieser Regeln wurde im Audit geändert.
+
+## PvP-Bereitschaft
+
+Die aktuelle Struktur trägt eine lokale Demo, aber noch keinen belegten autoritativen Online-Spielablauf. „Autoritativ“ würde hier eine Instanz bedeuten, die zulässige Aktionen und den verbindlichen Matchzustand festlegt.
+
+| Voraussetzung | Aktueller Befund | Konsequenz für spätere Planung |
+|---|---|---|
+| Serialisierbarer Matchzustand | GameObjects, Componentwerte, Transform-Kinder und parallele Listen | Es fehlt ein vollständiger Zustand mit stabilen Spieler-/Karten-/Effektinstanz-IDs. |
+| Reproduzierbare Übergänge | Coroutines, WaitForSeconds, Hit-/Tween-Callbacks, Update-Clamps | Gleiche Eingaben garantieren noch keinen unabhängig von Framerate/Präsentation identischen Ablauf. |
+| Zufall | Globales `UnityEngine.Random` auch für FX/Layout | Seed allein reicht nicht, wenn visuelle Aufrufe dieselbe Sequenz verbrauchen. |
+| Aktionsvalidierung | Über UI, Controller und Bot verteilt | Serverprüfung von Besitzer, Phase, Kosten, Ziel, Wiederholung und Spielende fehlt. |
+| Verborgene Informationen | Vollständige Hand-/Trapdaten beider Seiten lokal | UI-Verdeckung ist kein Vertraulichkeitsmodell für einen gegnerischen Client. |
+| Ereignisordnung | Frameflags, coalesced Checks, parallele Runner | Verbindliche Reihenfolge von Schaden, Tod, Summon, Trap und Reverse fehlt. |
+| Regel-/UI-Trennung | Szenennamen und Animationsabschluss bestimmen Spielwirkung | Ein reiner Server-/Replaypfad kann die Regeln nicht einfach ohne Szene ausführen. |
+| Transport / Synchronisierung | Kein implementierter Netzwerkpfad gefunden | Weder Remote Play noch eine Netzpaketinstallation beweist synchronisierte oder manipulationsgeschützte Matches. |
+| Reconnect / Replay / Audit | Keine Matchsnapshots oder Command-/Eventhistorie | Wiederherstellung und Fehlerrekonstruktion sind nicht vorgesehen. |
+
+Das sind dokumentierte Anforderungen und Grenzen, kein im Onboarding ausgeführter Architekturumbau. Vor einer Technologieentscheidung sollten Turn-/Effektsemantik, vollständige Versionierung und Zustandsverantwortung geklärt werden.
+
+## Durchgeführte und ausstehende Verifikation
+
+Durchgeführt: Git-/Remote-/Upstream-Inspektion und Fast-forward, Inventar und Quelltextanalyse aller eigenen Gameplaybereiche, Paket-/Buildkonfiguration, GUID-Auflösung lokaler Assets, direkte Szenenkomponenten und transitiver Prefab-/Assetgraph ab beiden Build-Szenen, Prüfung von DeckCard-Prefab-Overrides für die beiden Decklisten und Inventarisierung aller relevanten ScriptableObjects. Drittanbieter-Implementierungen, generierte Projekte und Caches wurden nicht zeilenweise auditiert.
+
+Die Assetauswertung verwendet Unity-YAML-Felder und GUID-/fileID-Verweise; sie ist kein Unity-Importer und beweist nicht, dass jedes Objekt im Play Mode erreichbar ist. Inaktive Bibliotheken bleiben im Referenzgraphen sichtbar. Dynamisch erzeugte Runner und statische Services benötigen keine direkte Szenen-Komponentenreferenz.
+
+Unity 6000.2.8f1 ist lokal installiert; es wurde kein Editorprozess gestartet. Kein Build, Compilerlauf oder Play-Mode-Test wurde ausgeführt. Eine installierte Test-Framework-Abhängigkeit ist kein Nachweis eigener Tests. Nicht-Dokumentationsdateien wurden nach dem Fast-forward per SHA-256-Baseline gegen spätere Auditänderungen geprüft; Details zum abschließenden Ergebnis stehen am Ende dieser Datei.
+
+Für einen gesonderten Laufzeittestauftrag sind folgende Fälle besonders aussagekräftig:
+
+1. Reiner Start von TitleScene, beide Anfangshände, erster P1-/P2-Ressourcenfluss und Neustart derselben Szene.
+2. Derselbe Angriff mit/ohne Defense; Schaden ober-/unterhalb Ziel-ATK; Spell-Schaden und direkter Kill.
+3. Zwei angeforderte Angriffe vor erstem Hit, Zielzerstörung während Flug sowie Zugende während Kartenspiel.
+4. Beide Spieler ziehen über denselben SpecialMove; fehlende Zielfarbe; P1/P2-Neuzielwahl bei bereits vorhandenem Ziel.
+5. Passive aktivieren, Quellfigur ersetzen/killen, mehrere Passivlisten-Einträge entfernen; Boni und Flags beobachten.
+6. Feldkarte in belegtem Slot ersetzen; SM0016/17/18-Seiten prüfen; letzte Aktivierung und Reverse nach Ablauf prüfen.
+7. Zwei unterschiedliche Fallen mit verschiedenen Restlebenspunkten; eine auslösen, danach andere ablaufen lassen; Daten-/Kristallidentität prüfen.
+8. Gleichzeitiger tödlicher Schaden, letzte Deckkarte bei noch voller Hand, gestarteter Bot beim Spielende.
+
+Diese Szenarien sind Prüfempfehlungen, keine behaupteten Testergebnisse.
+
+### Abschlussprüfung dieses Onboardings
+
+- `HEAD...origin/main`: 0 lokale und 0 entfernte Zusatzcommits nach Fetch/Fast-forward.
+- Arbeitsbaumänderungen im Repository: ausschließlich das neue `AGENTS.md` und die sechs `docs/*.md`; alle uncommitted. Zusätzlich liegt ein Markdown-Einstieg im Unity-Projektroot außerhalb von Git.
+- SHA-256-Abgleich der nach dem Pull erfassten 1.098 Dateien unter Scripts, Editor, ScriptableObjects, Scenes, Prefabs, ProjectSettings und Packages: keine geänderten oder fehlenden Dateien, keine neuen Nicht-Dokumentationsdateien in diesen Bereichen. `.git`, Dokumentation und AGENTS wurden vom Vergleich ausgenommen.
+- Zusätzlicher Scan aller übrigen `.asset`-Dateien unter Assets: keine weiteren Assets mit eigenen Gameplay-Skripttypen außerhalb der katalogisierten Datenordner gefunden.
+- Skriptinventar: alle 102 eigenen C#-Dateien enthalten; beide aufgelösten Decklisten summieren sich auf 52. Dokumentationspfade und lokale Markdownverweise geprüft. `git diff --check` ohne Befund; neue Dokumente zusätzlich auf Whitespace/Konfliktmarker geprüft.
+- Kein Commit, kein Build und kein Laufzeittest. Die beiden durch den autorisierten Fast-forward eingegangenen Quellcodeänderungen gehören zur Remotehistorie, nicht zu eigenen Implementierungsänderungen dieses Audits.
+
+
+## Effektfeedback im Code · Stand 24.11.2026
+
+Die Feldcontroller melden gestartete Artefakt-, Figuren- und Falleneffekte für P1 und P2. Jeder zugehörige SpecialMove-Runner vergibt beim Start über seinen Callback genau eine Anzeige für einen Move mit Regelbefehlen. Das passiert nach der Prüfung auf eine leere Schrittliste und vor dem ersten Schritt. Dadurch erhält die Quelle ihre Nummer vor einem von ihr verursachten Folgeeffekt. Zwei getrennt gestartete Moves derselben Karte bleiben zwei Ereignisse. Bedingungsprüfungen, Platzieren einer Falle und Moves ohne Spielbefehl erzeugen keinen Eintrag.
+
+Die gemeldete Aktivierung bedeutet, dass die Karte ihren Effekt gestartet hat. Die Kurzbeschreibung verwendet die Schritte des konfigurierten Moves und dessen Zielperspektive. Ob später ein bestimmtes Ziel noch existiert oder die HP-/Managrenze greift, entscheidet der vorhandene Runner. Beispielsweise kann eine ausgelöste und verbrauchte Falle einen Eintrag erhalten, auch wenn eine ihrer Zielfiguren fehlt. Beim nächsten UI-Update erscheinen die neuen Einträge oben. Die mittigen Vorschauen laufen unabhängig davon vom ältesten zum jüngsten Ereignis.
+
+### Angriff als Auslöser
+
+Alle vier Fallen im Kartenkatalog und die Passiven von Braccius, Thrakun und Rokkar verwenden einen gegnerischen Figurenangriff als Teil ihrer Bedingungen. Beide Feldcontroller behalten jede Angriffsmeldung bis zu einer eigenen Auswertung einschließlich Fallenauswahl. Danach löschen sie das Angriffssignal. Zwei aufeinanderfolgende Angriffe derselben Figur können dadurch jeweils eine Aktivierung auslösen. Läuft schon eine Fallensequenz, wartet das ausstehende Angriffssignal auf die nächste verfügbare Auswertung. Die übrigen Bedingungen (z. B. aktive Figurenfarben) werden wie bisher zum Prüfzeitpunkt ausgewertet. Die in H05 beschriebenen Zeitrisiken für andere kurzlebige Trigger sind davon getrennt.
+
+Der Connector prüft registrierte Figurenpassive anhand der tatsächlichen Quellfigur. Das betrifft insbesondere Aureum und Helios, die denselben FieldCard-Payload verwenden. Beim Entfernen werden die Aktivmerker am passenden Listenindex entfernt. Die Frage der Rücknahme bereits gewährter Statboni aus H02 bleibt offen.
+
+### Darstellung und Bedienung
+
+- Das transparente Log liegt rechts im bestehenden `GUI-Canvas-P1`. Es umfasst höchstens 280 × 470 Einheiten bei einer Referenzauflösung von 1600 × 900, maximal 18,5 % Breite und 54 % Höhe. Mit dem ersten Eintrag erscheint das Log aufgeklappt. Ein Klick auf die Überschrift „Effektlog“ klappt die Liste zu oder wieder auf. Zugeklappt empfängt nur die Überschrift Zeigereingaben. Neue Ereignisse werden weiter erfasst und behalten den gewählten Klappzustand bei.
+- Jede Zeile zeigt eine gerahmte Kartenminiatur, eine Meldung wie „Feldeffekt aktiviert – Spade Club Bond“ und darunter den Besitzer und die Effektbeschreibung. Die Texthöhe richtet sich nach dem tatsächlichen Umbruch. Nach 80 Einträgen fällt die älteste Zeile heraus. Ein Klick öffnet die vorhandenen Board-Prefabs über die gespeicherten Kartenassets, auch nach dem Entfernen der Karte.
+- In der `SampleScene` liegen die Vorschauparameter am Objekt `SpecialMoveController` unter **Karteneinblendung**. `Start Scale` und `End Scale` reichen von 0,05 bis 10. Der Wert 1 entspricht der Vorschaugröße von maximal 330 × 420, der Wert 10 dem Zehnfachen. Bei hohen Werten reicht die Karte über den Bildschirmrand hinaus. `Start Screen Position` gibt den Startpunkt relativ zum Bildschirm an. (0, 0) ist links unten, (1, 1) rechts oben. Der Standard (0,5 / 0,5) liegt in der Mitte. Während des Einblendens wandert die Karte zur Mitte.
+- Die große Vorschau verwendet die Spriteform der Artwork-Maske als unsichtbare Schablone mit voller Deckkraft. Damit übernimmt die Maske beim Fade nur die Transparenz des Overlays. In `DeckCard.prefab` beträgt die eigene Deckkraft des Maskenbildes 1/255.
+- Die Karte bewegt sich über die gesamte Anzeigedauer von `Start Scale` zu `End Scale`. Während der Haltezeit bleibt die Deckkraft konstant. Die Endgröße wird am Ende des Ausblendens erreicht. `Fade Out Rise Percent` legt die Aufwärtsbewegung beim Ausblenden als Anteil der Bildschirmhöhe fest. Die Vorgabe ist 2 %, bei 0 % bleibt die Karte während des Ausblendens vertikal an derselben Position.
+- Bei wartenden Folgeeffekten läuft die aktuelle Animation ab ihrer erreichten Größe und Deckkraft beschleunigt zu Ende. Pro Karte sind dafür bis zu 0,12 Sekunden vorgesehen, bei größerem Rückstand entsprechend weniger. Pro Bildwechsel erscheint höchstens eine neue Karte. Die letzte Karte der Kette verwendet halbierte Zeiten mit Obergrenzen von 0,10 Sekunden zum Einblenden, 0,18 Sekunden zum Halten und 0,10 Sekunden zum Ausblenden. Alle Zeiten laufen unabhängig von der Zeitskalierung des Spiels.
+
+### Dateien und Verifikation
+
+`GameSystem/EffectFeedbackUI.cs` und `EffectCardPreview.cs` erzeugen Log, Miniaturen und Overlay. `SpecialMoveController.cs` und `SpecialMoveRunner.cs` übergeben den Start der Effektsequenz. Die beiden Feldcontroller, `FigureFieldCardConnector.cs` und `Display_Figure.cs` liefern die Quellidentität. `InformationBoardHandler.cs` zeigt die stabilen Karteninformationen an.
+
+Statisch mit der lokalen SampleScene abgeglichen wurden alle drei Artefakte, vier Fallen und fünf Figuren mit Feldeffekt in der Kartenbibliothek. Ihre Artwork-Referenzen sind gesetzt und ihre zwölf unterschiedlichen Move-Assets enthalten Regelbefehle. Der C#-Compilerlauf verwendet die vorhandenen Unity-Assemblies. Für die SampleScene ist nach dem Skriptimport keine manuelle Verdrahtung erforderlich. Die Änderungen vom 24.11. wurden ohne Editorstart, Play Mode oder Laufzeittests geprüft. Darstellung, Klick, Scrollen und Kettenaktivierungen sind für diese Fassung noch nicht im laufenden Spiel bestätigt.

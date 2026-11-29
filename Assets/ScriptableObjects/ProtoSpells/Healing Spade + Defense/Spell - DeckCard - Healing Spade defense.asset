@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce25b3b4240fda4ab1bbb78def2367d, type: 3}
+  m_Name: Spell - DeckCard - Healing Spade defense
+  m_EditorClassIdentifier: 
+  CardType: 1
+  Figure_ID: 
+  Figure_SO_Data: {fileID: 0}
+  FigurePrefab: {fileID: 0}
+  SpecialMoveData: {fileID: 11400000, guid: 00643910b2c13be4cbf1d529e8177d8b, type: 2}
+  FieldCardData: {fileID: 0}
+  CardVariant: A
+  DisplayNameOverride: Healing Spade Defense
+  ArtworkSprite: {fileID: 21300000, guid: b1081b0d0c40b564aba4b34802cd5a51, type: 3}
+  Description: Your Spade recieves 30HP and goes into defense mode
+  PlayerLoadCost: 25
+  MakeSenseEvaluation_Block_Card: {fileID: 11400000, guid: 0e06a1a7ce7cfd14a8324d45768fc2a9, type: 2}

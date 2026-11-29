@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 70c8a5aa716146c76f4d1af49e81190c
+timeCreated: 1656522038
+TextureImporter:
+  serializedVersion: 4
+  bumpmap:
+    externalNormalMap: 1
+  textureType: 1
+  alphaUsage: 1
+AssetOrigin:
+  serializedVersion: 1
+  productId: 226391
+  packageName: Magic Accessories
+  packageVersion: 1.0
+  assetPath: Assets/3D Asset - Magic Accessories/Textures/Crystal_ball_n.tga
+  uploadId: 510026

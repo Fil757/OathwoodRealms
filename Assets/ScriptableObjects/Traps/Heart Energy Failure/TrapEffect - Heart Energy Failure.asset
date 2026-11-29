@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f83cd0819d1b370498912dab1cd4071a, type: 3}
+  m_Name: TrapEffect - Heart Energy Failure
+  m_EditorClassIdentifier: Assembly-CSharp::FieldCard
+  ID: 
+  Name: Heart Energy Failure
+  Cost: 20
+  Description: Whenever the opponents Heart Figure attacks, the opponent will lose
+    50 Mana.
+  used_as_trap: 1
+  connection_to_figure_ID: 
+  ConditionBlock: {fileID: 11400000, guid: 69ebcadbb8d09a047b6da3d02bb74374, type: 2}
+  Response_Type: 0
+  Action: {fileID: 11400000, guid: ecebb1d9d9b6d2a48938be2d196cc3f7, type: 2}
+  StatChange: {fileID: 0}
+  ReverseStatChange: {fileID: 0}
+  cristal_prefab: {fileID: 0}
+  cristals_load_particle_index: 13
+  cristals_circle_particle_index: 14
+  artwork: {fileID: 21300000, guid: 978c55c37fa3d5c4cb0d2479558c356b, type: 3}

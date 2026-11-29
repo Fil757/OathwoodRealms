@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91ed2bab5d9c02b4eaa5da32b7282ae7, type: 3}
+  m_Name: ConditionBlock - Players Destruction Advantage
+  m_EditorClassIdentifier: Assembly-CSharp::ConditionBlock
+  Is_pure_stat_validaton: 0
+  Groups:
+  - InGroupOperator: 1
+    Items:
+    - {fileID: 11400000, guid: 7a47f234836ad9a429682d426ea6b1c7, type: 2}
+    - {fileID: 11400000, guid: a3c7ed62407b4494a98064f4cc305d19, type: 2}
+    - {fileID: 11400000, guid: a4bcb9d21448f024ab0a6ec3d5092bc9, type: 2}
+    - {fileID: 11400000, guid: ff7e9ec96c39d554f9d8d86e175bf82e, type: 2}
+    - {fileID: 11400000, guid: 3cd6e51abe539bf468d1a6a3294681e9, type: 2}
+    - {fileID: 11400000, guid: 37c4c6e42d6cb6448b61fa1ad8a493a8, type: 2}
+  GroupConnectors: 

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70b21758a1e06d7478685ea24634ee0f, type: 3}
+  m_Name: SM1_2_3 - AudioTrack - Part 1
+  m_EditorClassIdentifier: Assembly-CSharp::SoundProfile
+  profileName: 
+  layers:
+  - clip: {fileID: 8300000, guid: 2cda47037d0b44fffa4d42e8e4c1e1be, type: 3}
+    startTime: 0
+    volume: 0.317
+    pitch: 0
+    loop: 0
+    mixerGroupOverride: {fileID: 0}
+  - clip: {fileID: 8300000, guid: 118c4d43c091f4268b5ee7242ca49b97, type: 3}
+    startTime: 0
+    volume: 0.116
+    pitch: 0
+    loop: 0
+    mixerGroupOverride: {fileID: 0}
+  masterVolume: 1
+  autoCleanup: 1
+  notes: 

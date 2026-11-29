@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a1f36652444a164284fe5646593662f, type: 3}
+  m_Name: SpecialMove - Wickkeepers Bargain
+  m_EditorClassIdentifier: Assembly-CSharp::SpecialMove
+  SPECIALMOVE_ID: WICKKEEPERS_BARGAIN
+  SPECIALMOVE_TITLE: The Wickkeeper's Bargain
+  SPECIALMOVE_DESCRIPTION: Return a card from your graveyard to your hand. If you do, your base loses 8 HP.
+  SPECIALMOVE_LOAD_COST: 15
+  SPECIALMOVE_SOUND: {fileID: 0}
+  MakeSenseEvaluation_Block: {fileID: 0}
+  Stats:
+  - editor_NodePosition: {x: 0, y: 0}
+    editor_NodeSize: {x: 0, y: 0}
+    description: 
+    useStats: 0
+    SPECIALMOVE_TARGET_SIGN: 0
+    SPECIALMOVE_TARGET_PLAYER: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: 0
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 1
+    graveyardRecipient: 0
+    afterSelectionOK: {fileID: 11400000, guid: 0f93837ae56a4688b97abf889987cb49, type: 2}
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations: []

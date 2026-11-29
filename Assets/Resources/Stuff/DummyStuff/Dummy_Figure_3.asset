@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fbd19addd380304aae039608a48fbe0, type: 3}
+  m_Name: Dummy_Figure_3
+  m_EditorClassIdentifier: 
+  FIGURE_ID: 0
+  FIGURE_NAME: Dummy_Club
+  FIGURE_TYPE: Club
+  FIGURE_LEVEL: D
+  FIGURE_ATK: 10
+  FIGURE_DEF: 10
+  FIGURE_COST: 16
+  FIGURE_HEALTH: 110
+  FIGURE_LOAD: 0
+  FIGURE_TARGET: 
+  FIGURE_TARGET_SEGMENT_1: H
+  FIGURE_TARGET_SEGMENT_2: C
+  FIGURE_TARGET_SEGMENT_3: S
+  FIGURE_TARGET_SEGMENT_4: D
+  FIGURE_SPRITE: {fileID: 21300000, guid: 4d11588846b89cf4392fe87f1e0808de, type: 3}
+  SPECIAL_A: {fileID: 0}
+  SPECIAL_B: {fileID: 0}

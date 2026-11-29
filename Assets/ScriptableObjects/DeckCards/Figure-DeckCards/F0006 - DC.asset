@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce25b3b4240fda4ab1bbb78def2367d, type: 3}
+  m_Name: F0006 - DC
+  m_EditorClassIdentifier: 
+  CardType: 0
+  Figure_ID: F0006
+  Figure_SO_Data: {fileID: 11400000, guid: faaaf4cd83a3bff42aeb8fc119432323, type: 2}
+  FigurePrefab: {fileID: 3001387426571594743, guid: 7ac9c27f1543f6d42b8edad46f235ccd, type: 3}
+  SpecialMoveData: {fileID: 0}
+  FieldCardData: {fileID: 0}
+  CardVariant: "\u2663"
+  DisplayNameOverride: Liora
+  ArtworkSprite: {fileID: 21300000, guid: ee1f9e7a4d98729498b3451d2cb04112, type: 3}
+  Description: Novice
+  PlayerLoadCost: 28
+  MakeSenseEvaluation_Block_Card: {fileID: 11400000, guid: 32eee3f65860a844188b0050d8b13717, type: 2}

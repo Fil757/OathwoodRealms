@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f83cd0819d1b370498912dab1cd4071a, type: 3}
+  m_Name: TrapEffect - Club Attack Failure
+  m_EditorClassIdentifier: Assembly-CSharp::FieldCard
+  ID: 
+  Name: Club Attack Failure
+  Cost: 50
+  Description: Whenever an opponents Club Figure attacks, the Opponent deals 50 Damage.
+  used_as_trap: 1
+  connection_to_figure_ID: 
+  ConditionBlock: {fileID: 11400000, guid: 0a544f246c8d1d34f975aed26d972f49, type: 2}
+  Response_Type: 0
+  Action: {fileID: 11400000, guid: 53d69e292df6ce144925e78d82e469ee, type: 2}
+  StatChange: {fileID: 0}
+  ReverseStatChange: {fileID: 0}
+  cristal_prefab: {fileID: 0}
+  cristals_load_particle_index: 13
+  cristals_circle_particle_index: 14
+  artwork: {fileID: 21300000, guid: 60e4e162db57311449f45b0715fa2e8d, type: 3}

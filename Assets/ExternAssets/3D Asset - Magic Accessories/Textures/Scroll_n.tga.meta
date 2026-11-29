@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: ecaf7992286f694127e4dbd9f8f34978
+timeCreated: 1656522041
+TextureImporter:
+  serializedVersion: 4
+  bumpmap:
+    externalNormalMap: 1
+  textureType: 1
+  alphaUsage: 1
+AssetOrigin:
+  serializedVersion: 1
+  productId: 226391
+  packageName: Magic Accessories
+  packageVersion: 1.0
+  assetPath: Assets/3D Asset - Magic Accessories/Textures/Scroll_n.tga
+  uploadId: 510026

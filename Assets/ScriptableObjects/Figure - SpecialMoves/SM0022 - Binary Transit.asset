@@ -1,0 +1,331 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a1f36652444a164284fe5646593662f, type: 3}
+  m_Name: SM0022 - Binary Transit
+  m_EditorClassIdentifier: Assembly-CSharp::SpecialMove
+  SPECIALMOVE_ID: SM0022
+  SPECIALMOVE_TITLE: Binary Transit
+  SPECIALMOVE_DESCRIPTION: Deal 18 damage to the opposing base. If you have a Heart
+    figure in play, it gains 12 Mana from the returning star.
+  SPECIALMOVE_LOAD_COST: 24
+  SPECIALMOVE_SOUND: {fileID: 11400000, guid: 4dd04c0da2650734bbe74fd84edfd947, type: 2}
+  MakeSenseEvaluation_Block: {fileID: 11400000, guid: b25164a00218c3542a282cb26a7409f1, type: 2}
+  Stats:
+  - editor_NodePosition: {x: 100, y: 100}
+    editor_NodeSize: {x: 520, y: 209}
+    description: Sight the star and launch it across the board.
+    useStats: 0
+    SPECIALMOVE_TARGET_SIGN: 0
+    SPECIALMOVE_TARGET_PLAYER: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: 0
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations:
+    - useFigure: 1
+      SPECIALMOVE_ANIMATION_TARGETED_PLAYER: 1
+      SPECIALMOVE_ANIMATION_TARGETED_SIGN: 2
+      useParticle: 1
+      SPECIALMOVE_ANIMATION: {fileID: 0}
+      use_pos_mirror_effect_for_other_side: 1
+      use_rot_mirror_effect_for_other_side: 0
+      SPECIALMOVE_PARTICLE_ROOT: 1
+      SPECIALMOVE_ANIMATION_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_ANIMATION_SCALE_BY: {x: 36, y: 36, z: 36}
+      SPECIALMOVE_ANIMATION_ROTATION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVEMENT: 1
+      SPECIALMOVE_PARTICLE_FROM_ROOT: 0
+      SPECIALMOVE_PARTICLE_FROM_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVE_TIME: 0.38
+      SPECIALMOVE_PARTICLE_MOVE_TWEEN: 2
+      SPECIALMOVE_ANIMATION_FIGURE_ANIMATION: 1
+      FIGURE_ct_targetPosition: {x: -260, y: -180, z: -600}
+      FIGURE_ct_targetScale: {x: 1, y: 1, z: 1}
+      FIGURE_ct_targetEuler: {x: 0, y: 0, z: -18}
+      FIGURE_ct_time: 1
+      FIGURE_ct_tweenType: 2
+      FIGURE_hoverDistance: -75
+      FIGURE_hoverTime: 1
+      FIGURE_hover_stayTime: 0
+      FIGURE_hover_swayMagnitude: 1
+      FIGURE_hover_swayTime: 0
+      FIGURE_stompHeight: 0
+      FIGURE_stompTime: 0
+      FIGURE_attackDistance: 0
+      FIGURE_attackTime: 0
+      FIGURE_shakeMagnitude: 0
+      FIGURE_shakeTime: 0
+      SPECIALMOVE_USE_SHAKE: 0
+      SPECIALMOVE_SHAKE_INTENSITY: 0
+      SPECIALMOVE_SHAKE_DURATION: 0
+      SPECIALMOVE_ANIMATION_TIMEGAP: 1
+      useSound: 0
+      SPECIALMOVE_SOUNDPROFILE: {fileID: 0}
+      attachSoundToFigure: 0
+    - useFigure: 1
+      SPECIALMOVE_ANIMATION_TARGETED_PLAYER: 1
+      SPECIALMOVE_ANIMATION_TARGETED_SIGN: 2
+      useParticle: 1
+      SPECIALMOVE_ANIMATION: {fileID: 150085152850757194, guid: bdcd0e9512d14e9fb2cbc53f512b3ea0, type: 3}
+      use_pos_mirror_effect_for_other_side: 1
+      use_rot_mirror_effect_for_other_side: 0
+      SPECIALMOVE_PARTICLE_ROOT: 3
+      SPECIALMOVE_ANIMATION_POSITION: {x: 0, y: 810, z: -180}
+      SPECIALMOVE_ANIMATION_SCALE_BY: {x: 58, y: 58, z: 58}
+      SPECIALMOVE_ANIMATION_ROTATION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVEMENT: 2
+      SPECIALMOVE_PARTICLE_FROM_ROOT: 1
+      SPECIALMOVE_PARTICLE_FROM_POSITION: {x: 0, y: 0, z: -30}
+      SPECIALMOVE_PARTICLE_MOVE_TIME: 1
+      SPECIALMOVE_PARTICLE_MOVE_TWEEN: 2
+      SPECIALMOVE_ANIMATION_FIGURE_ANIMATION: 0
+      FIGURE_ct_targetPosition: {x: -260, y: -180, z: -320}
+      FIGURE_ct_targetScale: {x: 1, y: 1, z: 1}
+      FIGURE_ct_targetEuler: {x: 0, y: 0, z: -18}
+      FIGURE_ct_time: 0.31
+      FIGURE_ct_tweenType: 2
+      FIGURE_hoverDistance: -75
+      FIGURE_hoverTime: 1
+      FIGURE_hover_stayTime: 0
+      FIGURE_hover_swayMagnitude: 1
+      FIGURE_hover_swayTime: 0
+      FIGURE_stompHeight: 0
+      FIGURE_stompTime: 0
+      FIGURE_attackDistance: 0
+      FIGURE_attackTime: 0
+      FIGURE_shakeMagnitude: 0
+      FIGURE_shakeTime: 0
+      SPECIALMOVE_USE_SHAKE: 0
+      SPECIALMOVE_SHAKE_INTENSITY: 0
+      SPECIALMOVE_SHAKE_DURATION: 0
+      SPECIALMOVE_ANIMATION_TIMEGAP: 1
+      useSound: 0
+      SPECIALMOVE_SOUNDPROFILE: {fileID: 0}
+      attachSoundToFigure: 0
+  - editor_NodePosition: {x: 670, y: 100}
+    editor_NodeSize: {x: 520, y: 209}
+    description: Impact at the opposing base. Return to formation.
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 0
+    SPECIALMOVE_TARGET_PLAYER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: -1
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations:
+    - useFigure: 0
+      SPECIALMOVE_ANIMATION_TARGETED_PLAYER: 2
+      SPECIALMOVE_ANIMATION_TARGETED_SIGN: 0
+      useParticle: 1
+      SPECIALMOVE_ANIMATION: {fileID: 6625120398197841786, guid: a31a76029e7c4873a038acc23eb79892, type: 3}
+      use_pos_mirror_effect_for_other_side: 1
+      use_rot_mirror_effect_for_other_side: 0
+      SPECIALMOVE_PARTICLE_ROOT: 3
+      SPECIALMOVE_ANIMATION_POSITION: {x: 0, y: 810, z: -180}
+      SPECIALMOVE_ANIMATION_SCALE_BY: {x: 85, y: 85, z: 85}
+      SPECIALMOVE_ANIMATION_ROTATION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVEMENT: 1
+      SPECIALMOVE_PARTICLE_FROM_ROOT: 0
+      SPECIALMOVE_PARTICLE_FROM_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVE_TIME: 0.38
+      SPECIALMOVE_PARTICLE_MOVE_TWEEN: 2
+      SPECIALMOVE_ANIMATION_FIGURE_ANIMATION: 0
+      FIGURE_ct_targetPosition: {x: -260, y: -180, z: -320}
+      FIGURE_ct_targetScale: {x: 1, y: 1, z: 1}
+      FIGURE_ct_targetEuler: {x: 0, y: 0, z: -18}
+      FIGURE_ct_time: 0.31
+      FIGURE_ct_tweenType: 2
+      FIGURE_hoverDistance: -75
+      FIGURE_hoverTime: 1
+      FIGURE_hover_stayTime: 0
+      FIGURE_hover_swayMagnitude: 1
+      FIGURE_hover_swayTime: 0
+      FIGURE_stompHeight: 0
+      FIGURE_stompTime: 0
+      FIGURE_attackDistance: 0
+      FIGURE_attackTime: 0
+      FIGURE_shakeMagnitude: 0
+      FIGURE_shakeTime: 0
+      SPECIALMOVE_USE_SHAKE: 1
+      SPECIALMOVE_SHAKE_INTENSITY: 0.8
+      SPECIALMOVE_SHAKE_DURATION: 0.14
+      SPECIALMOVE_ANIMATION_TIMEGAP: 0
+      useSound: 1
+      SPECIALMOVE_SOUNDPROFILE: {fileID: 11400000, guid: 9895f0f1d80c7d544aad59de530ed704, type: 2}
+      attachSoundToFigure: 0
+    - useFigure: 1
+      SPECIALMOVE_ANIMATION_TARGETED_PLAYER: 1
+      SPECIALMOVE_ANIMATION_TARGETED_SIGN: 2
+      useParticle: 0
+      SPECIALMOVE_ANIMATION: {fileID: 0}
+      use_pos_mirror_effect_for_other_side: 1
+      use_rot_mirror_effect_for_other_side: 0
+      SPECIALMOVE_PARTICLE_ROOT: 1
+      SPECIALMOVE_ANIMATION_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_ANIMATION_SCALE_BY: {x: 35, y: 35, z: 35}
+      SPECIALMOVE_ANIMATION_ROTATION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVEMENT: 1
+      SPECIALMOVE_PARTICLE_FROM_ROOT: 0
+      SPECIALMOVE_PARTICLE_FROM_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVE_TIME: 0.38
+      SPECIALMOVE_PARTICLE_MOVE_TWEEN: 2
+      SPECIALMOVE_ANIMATION_FIGURE_ANIMATION: 2
+      FIGURE_ct_targetPosition: {x: -260, y: -180, z: -320}
+      FIGURE_ct_targetScale: {x: 1, y: 1, z: 1}
+      FIGURE_ct_targetEuler: {x: 0, y: 0, z: -18}
+      FIGURE_ct_time: 0.33
+      FIGURE_ct_tweenType: 2
+      FIGURE_hoverDistance: -75
+      FIGURE_hoverTime: 1
+      FIGURE_hover_stayTime: 0
+      FIGURE_hover_swayMagnitude: 1
+      FIGURE_hover_swayTime: 0
+      FIGURE_stompHeight: 0
+      FIGURE_stompTime: 0
+      FIGURE_attackDistance: 0
+      FIGURE_attackTime: 0
+      FIGURE_shakeMagnitude: 0
+      FIGURE_shakeTime: 0
+      SPECIALMOVE_USE_SHAKE: 1
+      SPECIALMOVE_SHAKE_INTENSITY: 10
+      SPECIALMOVE_SHAKE_DURATION: 1
+      SPECIALMOVE_ANIMATION_TIMEGAP: 0.35
+      useSound: 0
+      SPECIALMOVE_SOUNDPROFILE: {fileID: 0}
+      attachSoundToFigure: 0
+    - useFigure: 1
+      SPECIALMOVE_ANIMATION_TARGETED_PLAYER: 1
+      SPECIALMOVE_ANIMATION_TARGETED_SIGN: 1
+      useParticle: 1
+      SPECIALMOVE_ANIMATION: {fileID: 150085152850757194, guid: bdcd0e9512d14e9fb2cbc53f512b3ea0, type: 3}
+      use_pos_mirror_effect_for_other_side: 1
+      use_rot_mirror_effect_for_other_side: 0
+      SPECIALMOVE_PARTICLE_ROOT: 1
+      SPECIALMOVE_ANIMATION_POSITION: {x: 0, y: 0, z: -25}
+      SPECIALMOVE_ANIMATION_SCALE_BY: {x: 39, y: 39, z: 39}
+      SPECIALMOVE_ANIMATION_ROTATION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVEMENT: 2
+      SPECIALMOVE_PARTICLE_FROM_ROOT: 3
+      SPECIALMOVE_PARTICLE_FROM_POSITION: {x: 0, y: 810, z: -180}
+      SPECIALMOVE_PARTICLE_MOVE_TIME: 0.34
+      SPECIALMOVE_PARTICLE_MOVE_TWEEN: 2
+      SPECIALMOVE_ANIMATION_FIGURE_ANIMATION: 0
+      FIGURE_ct_targetPosition: {x: -260, y: -180, z: -320}
+      FIGURE_ct_targetScale: {x: 1, y: 1, z: 1}
+      FIGURE_ct_targetEuler: {x: 0, y: 0, z: -18}
+      FIGURE_ct_time: 0.31
+      FIGURE_ct_tweenType: 2
+      FIGURE_hoverDistance: -75
+      FIGURE_hoverTime: 1
+      FIGURE_hover_stayTime: 0
+      FIGURE_hover_swayMagnitude: 1
+      FIGURE_hover_swayTime: 0
+      FIGURE_stompHeight: 0
+      FIGURE_stompTime: 0
+      FIGURE_attackDistance: 0
+      FIGURE_attackTime: 0
+      FIGURE_shakeMagnitude: 0
+      FIGURE_shakeTime: 0
+      SPECIALMOVE_USE_SHAKE: 0
+      SPECIALMOVE_SHAKE_INTENSITY: 0
+      SPECIALMOVE_SHAKE_DURATION: 0
+      SPECIALMOVE_ANIMATION_TIMEGAP: 0.36
+      useSound: 0
+      SPECIALMOVE_SOUNDPROFILE: {fileID: 0}
+      attachSoundToFigure: 0
+  - editor_NodePosition: {x: 1240, y: 100}
+    editor_NodeSize: {x: 520, y: 209}
+    description: Deliver the returning starlight to your Heart figure.
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 1
+    SPECIALMOVE_TARGET_PLAYER: 1
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 3
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: 12
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations:
+    - useFigure: 1
+      SPECIALMOVE_ANIMATION_TARGETED_PLAYER: 1
+      SPECIALMOVE_ANIMATION_TARGETED_SIGN: 1
+      useParticle: 1
+      SPECIALMOVE_ANIMATION: {fileID: 6625120398197841786, guid: a31a76029e7c4873a038acc23eb79892, type: 3}
+      use_pos_mirror_effect_for_other_side: 1
+      use_rot_mirror_effect_for_other_side: 0
+      SPECIALMOVE_PARTICLE_ROOT: 1
+      SPECIALMOVE_ANIMATION_POSITION: {x: 0, y: 0, z: -25}
+      SPECIALMOVE_ANIMATION_SCALE_BY: {x: 34, y: 34, z: 34}
+      SPECIALMOVE_ANIMATION_ROTATION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVEMENT: 1
+      SPECIALMOVE_PARTICLE_FROM_ROOT: 0
+      SPECIALMOVE_PARTICLE_FROM_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVE_TIME: 0.38
+      SPECIALMOVE_PARTICLE_MOVE_TWEEN: 2
+      SPECIALMOVE_ANIMATION_FIGURE_ANIMATION: 0
+      FIGURE_ct_targetPosition: {x: -260, y: -180, z: -320}
+      FIGURE_ct_targetScale: {x: 1, y: 1, z: 1}
+      FIGURE_ct_targetEuler: {x: 0, y: 0, z: -18}
+      FIGURE_ct_time: 0.31
+      FIGURE_ct_tweenType: 2
+      FIGURE_hoverDistance: -75
+      FIGURE_hoverTime: 1
+      FIGURE_hover_stayTime: 0
+      FIGURE_hover_swayMagnitude: 1
+      FIGURE_hover_swayTime: 0
+      FIGURE_stompHeight: 0
+      FIGURE_stompTime: 0
+      FIGURE_attackDistance: 0
+      FIGURE_attackTime: 0
+      FIGURE_shakeMagnitude: 0
+      FIGURE_shakeTime: 0
+      SPECIALMOVE_USE_SHAKE: 0
+      SPECIALMOVE_SHAKE_INTENSITY: 0
+      SPECIALMOVE_SHAKE_DURATION: 0
+      SPECIALMOVE_ANIMATION_TIMEGAP: 0.12
+      useSound: 0
+      SPECIALMOVE_SOUNDPROFILE: {fileID: 11400000, guid: 4dd04c0da2650734bbe74fd84edfd947, type: 2}
+      attachSoundToFigure: 1

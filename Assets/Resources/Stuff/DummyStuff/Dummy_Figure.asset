@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fbd19addd380304aae039608a48fbe0, type: 3}
+  m_Name: Dummy_Figure
+  m_EditorClassIdentifier: 
+  FIGURE_ID: 0
+  FIGURE_NAME: Dummy_Spade
+  FIGURE_TYPE: Spade
+  FIGURE_LEVEL: D
+  FIGURE_ATK: 21
+  FIGURE_DEF: 10
+  FIGURE_COST: 12
+  FIGURE_HEALTH: 100
+  FIGURE_LOAD: 0
+  FIGURE_TARGET: 
+  FIGURE_TARGET_SEGMENT_1: S
+  FIGURE_TARGET_SEGMENT_2: H
+  FIGURE_TARGET_SEGMENT_3: C
+  FIGURE_TARGET_SEGMENT_4: D
+  FIGURE_SPRITE: {fileID: 21300000, guid: 0ebeb0d27774b10488062ec0b9409692, type: 3}
+  SPECIAL_A: {fileID: 11400000, guid: 5324669cbe6e77d4a968962b609bd788, type: 2}
+  SPECIAL_B: {fileID: 11400000, guid: f2e653e0b8e238d48b5c791c130fedb0, type: 2}

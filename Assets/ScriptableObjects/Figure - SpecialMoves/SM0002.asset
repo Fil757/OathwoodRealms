@@ -1,0 +1,359 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a1f36652444a164284fe5646593662f, type: 3}
+  m_Name: SM0002
+  m_EditorClassIdentifier: 
+  SPECIALMOVE_ID: SM0002
+  SPECIALMOVE_TITLE: SM0002
+  SPECIALMOVE_DESCRIPTION: "Each of the opponent\u2019s active Figures takes 20 damage.
+    You draw 1 deck card and gain 20 HP as the player. Your opponent draws 2 deck
+    cards and 1 mana card."
+  SPECIALMOVE_LOAD_COST: 17
+  SPECIALMOVE_SOUND: {fileID: 11400000, guid: 4dd04c0da2650734bbe74fd84edfd947, type: 2}
+  MakeSenseEvaluation_Block: {fileID: 11400000, guid: 65f6552ab09ea6049815b5013de9d572, type: 2}
+  Stats:
+  - editor_NodePosition: {x: 100, y: 100}
+    editor_NodeSize: {x: 520, y: 1041}
+    description: 
+    useStats: 0
+    SPECIALMOVE_TARGET_SIGN: 0
+    SPECIALMOVE_TARGET_PLAYER: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: 0
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations:
+    - useFigure: 1
+      SPECIALMOVE_ANIMATION_TARGETED_PLAYER: 1
+      SPECIALMOVE_ANIMATION_TARGETED_SIGN: 1
+      useParticle: 1
+      SPECIALMOVE_ANIMATION: {fileID: 198220379293217532, guid: d8f0099df63275647a8bcf646df1ca00, type: 3}
+      use_pos_mirror_effect_for_other_side: 0
+      use_rot_mirror_effect_for_other_side: 0
+      SPECIALMOVE_PARTICLE_ROOT: 1
+      SPECIALMOVE_ANIMATION_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_ANIMATION_SCALE_BY: {x: 30, y: 30, z: 30}
+      SPECIALMOVE_ANIMATION_ROTATION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVEMENT: 2
+      SPECIALMOVE_PARTICLE_FROM_ROOT: 1
+      SPECIALMOVE_PARTICLE_FROM_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVE_TIME: 0.5
+      SPECIALMOVE_PARTICLE_MOVE_TWEEN: 2
+      SPECIALMOVE_ANIMATION_FIGURE_ANIMATION: 4
+      FIGURE_ct_targetPosition: {x: 0, y: 0, z: 0}
+      FIGURE_ct_targetScale: {x: 1, y: 1, z: 1}
+      FIGURE_ct_targetEuler: {x: 0, y: 0, z: 0}
+      FIGURE_ct_time: 0.35
+      FIGURE_ct_tweenType: 2
+      FIGURE_hoverDistance: -2000
+      FIGURE_hoverTime: 0.05
+      FIGURE_hover_stayTime: 2
+      FIGURE_hover_swayMagnitude: 0
+      FIGURE_hover_swayTime: 0
+      FIGURE_stompHeight: 100
+      FIGURE_stompTime: 0.2
+      FIGURE_attackDistance: 0
+      FIGURE_attackTime: 0
+      FIGURE_shakeMagnitude: 0
+      FIGURE_shakeTime: 0
+      SPECIALMOVE_USE_SHAKE: 1
+      SPECIALMOVE_SHAKE_INTENSITY: 5
+      SPECIALMOVE_SHAKE_DURATION: 0.5
+      SPECIALMOVE_ANIMATION_TIMEGAP: 1
+      useSound: 0
+      SPECIALMOVE_SOUNDPROFILE: {fileID: 0}
+      attachSoundToFigure: 1
+  - editor_NodePosition: {x: 720, y: 100}
+    editor_NodeSize: {x: 520, y: 641}
+    description: 
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 1
+    SPECIALMOVE_TARGET_PLAYER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 1
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: -20
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    TIME_GAP_TO_NEXT: 0.2
+    SpecialAnimations:
+    - useFigure: 0
+      SPECIALMOVE_ANIMATION_TARGETED_PLAYER: 2
+      SPECIALMOVE_ANIMATION_TARGETED_SIGN: 1
+      useParticle: 0
+      SPECIALMOVE_ANIMATION: {fileID: 0}
+      use_pos_mirror_effect_for_other_side: 0
+      use_rot_mirror_effect_for_other_side: 0
+      SPECIALMOVE_PARTICLE_ROOT: 1
+      SPECIALMOVE_ANIMATION_POSITION: {x: 0, y: 105, z: 0}
+      SPECIALMOVE_ANIMATION_SCALE_BY: {x: 30, y: 30, z: 30}
+      SPECIALMOVE_ANIMATION_ROTATION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVEMENT: 1
+      SPECIALMOVE_PARTICLE_FROM_ROOT: 0
+      SPECIALMOVE_PARTICLE_FROM_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVE_TIME: 0.5
+      SPECIALMOVE_PARTICLE_MOVE_TWEEN: 2
+      SPECIALMOVE_ANIMATION_FIGURE_ANIMATION: 0
+      FIGURE_ct_targetPosition: {x: 0, y: 0, z: 0}
+      FIGURE_ct_targetScale: {x: 1, y: 1, z: 1}
+      FIGURE_ct_targetEuler: {x: 0, y: 0, z: 0}
+      FIGURE_ct_time: 0.35
+      FIGURE_ct_tweenType: 2
+      FIGURE_hoverDistance: -2000
+      FIGURE_hoverTime: 0.05
+      FIGURE_hover_stayTime: 2
+      FIGURE_hover_swayMagnitude: 0
+      FIGURE_hover_swayTime: 0
+      FIGURE_stompHeight: 100
+      FIGURE_stompTime: 0.2
+      FIGURE_attackDistance: 0
+      FIGURE_attackTime: 0
+      FIGURE_shakeMagnitude: 0
+      FIGURE_shakeTime: 0
+      SPECIALMOVE_USE_SHAKE: 1
+      SPECIALMOVE_SHAKE_INTENSITY: 5
+      SPECIALMOVE_SHAKE_DURATION: 0.5
+      SPECIALMOVE_ANIMATION_TIMEGAP: 0
+      useSound: 0
+      SPECIALMOVE_SOUNDPROFILE: {fileID: 0}
+      attachSoundToFigure: 1
+  - editor_NodePosition: {x: 1340, y: 100}
+    editor_NodeSize: {x: 520, y: 641}
+    description: 
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 2
+    SPECIALMOVE_TARGET_PLAYER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 1
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: -20
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    TIME_GAP_TO_NEXT: 0.2
+    SpecialAnimations:
+    - useFigure: 0
+      SPECIALMOVE_ANIMATION_TARGETED_PLAYER: 2
+      SPECIALMOVE_ANIMATION_TARGETED_SIGN: 2
+      useParticle: 0
+      SPECIALMOVE_ANIMATION: {fileID: 0}
+      use_pos_mirror_effect_for_other_side: 0
+      use_rot_mirror_effect_for_other_side: 0
+      SPECIALMOVE_PARTICLE_ROOT: 1
+      SPECIALMOVE_ANIMATION_POSITION: {x: 0, y: 105, z: 0}
+      SPECIALMOVE_ANIMATION_SCALE_BY: {x: 30, y: 30, z: 30}
+      SPECIALMOVE_ANIMATION_ROTATION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVEMENT: 1
+      SPECIALMOVE_PARTICLE_FROM_ROOT: 0
+      SPECIALMOVE_PARTICLE_FROM_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVE_TIME: 0.5
+      SPECIALMOVE_PARTICLE_MOVE_TWEEN: 2
+      SPECIALMOVE_ANIMATION_FIGURE_ANIMATION: 0
+      FIGURE_ct_targetPosition: {x: 0, y: 0, z: 0}
+      FIGURE_ct_targetScale: {x: 1, y: 1, z: 1}
+      FIGURE_ct_targetEuler: {x: 0, y: 0, z: 0}
+      FIGURE_ct_time: 0.35
+      FIGURE_ct_tweenType: 2
+      FIGURE_hoverDistance: -2000
+      FIGURE_hoverTime: 0.05
+      FIGURE_hover_stayTime: 2
+      FIGURE_hover_swayMagnitude: 0
+      FIGURE_hover_swayTime: 0
+      FIGURE_stompHeight: 100
+      FIGURE_stompTime: 0.2
+      FIGURE_attackDistance: 0
+      FIGURE_attackTime: 0
+      FIGURE_shakeMagnitude: 0
+      FIGURE_shakeTime: 0
+      SPECIALMOVE_USE_SHAKE: 1
+      SPECIALMOVE_SHAKE_INTENSITY: 5
+      SPECIALMOVE_SHAKE_DURATION: 0.5
+      SPECIALMOVE_ANIMATION_TIMEGAP: 0
+      useSound: 0
+      SPECIALMOVE_SOUNDPROFILE: {fileID: 0}
+      attachSoundToFigure: 1
+  - editor_NodePosition: {x: 1960, y: 100}
+    editor_NodeSize: {x: 520, y: 641}
+    description: 
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 3
+    SPECIALMOVE_TARGET_PLAYER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 1
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: -18
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    TIME_GAP_TO_NEXT: 0.65
+    SpecialAnimations:
+    - useFigure: 0
+      SPECIALMOVE_ANIMATION_TARGETED_PLAYER: 2
+      SPECIALMOVE_ANIMATION_TARGETED_SIGN: 3
+      useParticle: 0
+      SPECIALMOVE_ANIMATION: {fileID: 0}
+      use_pos_mirror_effect_for_other_side: 0
+      use_rot_mirror_effect_for_other_side: 0
+      SPECIALMOVE_PARTICLE_ROOT: 1
+      SPECIALMOVE_ANIMATION_POSITION: {x: 0, y: 105, z: 0}
+      SPECIALMOVE_ANIMATION_SCALE_BY: {x: 30, y: 30, z: 30}
+      SPECIALMOVE_ANIMATION_ROTATION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVEMENT: 1
+      SPECIALMOVE_PARTICLE_FROM_ROOT: 0
+      SPECIALMOVE_PARTICLE_FROM_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVE_TIME: 0.5
+      SPECIALMOVE_PARTICLE_MOVE_TWEEN: 2
+      SPECIALMOVE_ANIMATION_FIGURE_ANIMATION: 0
+      FIGURE_ct_targetPosition: {x: 0, y: 0, z: 0}
+      FIGURE_ct_targetScale: {x: 1, y: 1, z: 1}
+      FIGURE_ct_targetEuler: {x: 0, y: 0, z: 0}
+      FIGURE_ct_time: 0.35
+      FIGURE_ct_tweenType: 2
+      FIGURE_hoverDistance: -2000
+      FIGURE_hoverTime: 0.05
+      FIGURE_hover_stayTime: 2
+      FIGURE_hover_swayMagnitude: 0
+      FIGURE_hover_swayTime: 0
+      FIGURE_stompHeight: 100
+      FIGURE_stompTime: 0.2
+      FIGURE_attackDistance: 0
+      FIGURE_attackTime: 0
+      FIGURE_shakeMagnitude: 0
+      FIGURE_shakeTime: 0
+      SPECIALMOVE_USE_SHAKE: 1
+      SPECIALMOVE_SHAKE_INTENSITY: 5
+      SPECIALMOVE_SHAKE_DURATION: 0.5
+      SPECIALMOVE_ANIMATION_TIMEGAP: 0
+      useSound: 0
+      SPECIALMOVE_SOUNDPROFILE: {fileID: 0}
+      attachSoundToFigure: 1
+  - editor_NodePosition: {x: 2580, y: 100}
+    editor_NodeSize: {x: 520, y: 1167}
+    description: 
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 0
+    SPECIALMOVE_TARGET_PLAYER: 1
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 1
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: 20
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 1
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations:
+    - useFigure: 1
+      SPECIALMOVE_ANIMATION_TARGETED_PLAYER: 1
+      SPECIALMOVE_ANIMATION_TARGETED_SIGN: 1
+      useParticle: 0
+      SPECIALMOVE_ANIMATION: {fileID: 0}
+      use_pos_mirror_effect_for_other_side: 0
+      use_rot_mirror_effect_for_other_side: 0
+      SPECIALMOVE_PARTICLE_ROOT: 1
+      SPECIALMOVE_ANIMATION_POSITION: {x: 0, y: 105, z: 0}
+      SPECIALMOVE_ANIMATION_SCALE_BY: {x: 30, y: 30, z: 30}
+      SPECIALMOVE_ANIMATION_ROTATION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVEMENT: 1
+      SPECIALMOVE_PARTICLE_FROM_ROOT: 0
+      SPECIALMOVE_PARTICLE_FROM_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVE_TIME: 0.5
+      SPECIALMOVE_PARTICLE_MOVE_TWEEN: 2
+      SPECIALMOVE_ANIMATION_FIGURE_ANIMATION: 4
+      FIGURE_ct_targetPosition: {x: 0, y: 0, z: 0}
+      FIGURE_ct_targetScale: {x: 1, y: 1, z: 1}
+      FIGURE_ct_targetEuler: {x: 0, y: 0, z: 0}
+      FIGURE_ct_time: 0.35
+      FIGURE_ct_tweenType: 2
+      FIGURE_hoverDistance: 2000
+      FIGURE_hoverTime: 0.05
+      FIGURE_hover_stayTime: 0
+      FIGURE_hover_swayMagnitude: 0
+      FIGURE_hover_swayTime: 0
+      FIGURE_stompHeight: 0
+      FIGURE_stompTime: 0
+      FIGURE_attackDistance: 0
+      FIGURE_attackTime: 0
+      FIGURE_shakeMagnitude: 0
+      FIGURE_shakeTime: 0
+      SPECIALMOVE_USE_SHAKE: 0
+      SPECIALMOVE_SHAKE_INTENSITY: 0
+      SPECIALMOVE_SHAKE_DURATION: 0
+      SPECIALMOVE_ANIMATION_TIMEGAP: 0.05
+      useSound: 1
+      SPECIALMOVE_SOUNDPROFILE: {fileID: 11400000, guid: f4ba70f79bc97f2428c6e773b1a946cf, type: 2}
+      attachSoundToFigure: 1
+    - useFigure: 1
+      SPECIALMOVE_ANIMATION_TARGETED_PLAYER: 1
+      SPECIALMOVE_ANIMATION_TARGETED_SIGN: 1
+      useParticle: 1
+      SPECIALMOVE_ANIMATION: {fileID: 198220379293217532, guid: d8f0099df63275647a8bcf646df1ca00, type: 3}
+      use_pos_mirror_effect_for_other_side: 0
+      use_rot_mirror_effect_for_other_side: 0
+      SPECIALMOVE_PARTICLE_ROOT: 1
+      SPECIALMOVE_ANIMATION_POSITION: {x: 0, y: 50, z: 0}
+      SPECIALMOVE_ANIMATION_SCALE_BY: {x: 30, y: 30, z: 30}
+      SPECIALMOVE_ANIMATION_ROTATION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVEMENT: 1
+      SPECIALMOVE_PARTICLE_FROM_ROOT: 0
+      SPECIALMOVE_PARTICLE_FROM_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVE_TIME: 0.5
+      SPECIALMOVE_PARTICLE_MOVE_TWEEN: 2
+      SPECIALMOVE_ANIMATION_FIGURE_ANIMATION: 0
+      FIGURE_ct_targetPosition: {x: 0, y: 0, z: 0}
+      FIGURE_ct_targetScale: {x: 1, y: 1, z: 1}
+      FIGURE_ct_targetEuler: {x: 0, y: 0, z: 0}
+      FIGURE_ct_time: 0.35
+      FIGURE_ct_tweenType: 2
+      FIGURE_hoverDistance: 2000
+      FIGURE_hoverTime: 0.05
+      FIGURE_hover_stayTime: 0
+      FIGURE_hover_swayMagnitude: 0
+      FIGURE_hover_swayTime: 0
+      FIGURE_stompHeight: 0
+      FIGURE_stompTime: 0
+      FIGURE_attackDistance: 0
+      FIGURE_attackTime: 0
+      FIGURE_shakeMagnitude: 0
+      FIGURE_shakeTime: 0
+      SPECIALMOVE_USE_SHAKE: 1
+      SPECIALMOVE_SHAKE_INTENSITY: 5
+      SPECIALMOVE_SHAKE_DURATION: 0.5
+      SPECIALMOVE_ANIMATION_TIMEGAP: 0
+      useSound: 0
+      SPECIALMOVE_SOUNDPROFILE: {fileID: 0}
+      attachSoundToFigure: 1
+  - editor_NodePosition: {x: 2580, y: 100}
+    editor_NodeSize: {x: 520, y: 1167}
+    description: 
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 0
+    SPECIALMOVE_TARGET_PLAYER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: 20
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 1
+    SPECIALMOVE_DECKCARDS_DRAWING: 2
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations: []

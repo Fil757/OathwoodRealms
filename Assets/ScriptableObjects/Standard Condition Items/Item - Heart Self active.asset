@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbb52f19eb63d14478e3eecfaa642c96, type: 3}
+  m_Name: Item - Heart Self active
+  m_EditorClassIdentifier: Assembly-CSharp::ConditionItem
+  ID: 
+  DESCRIPTION: 
+  Main_Object: 1
+  Player_Variant: 0
+  Player_Stat: 0
+  Player_Condition: 0
+  Player_Integer_Value: 0
+  Player_Bool_Value: 0
+  Player_Is_Trigger_Condition: 0
+  Player_Trigger: 0
+  Player_Trigger_Condition: 0
+  Player_Trigger_Integer_Value: 0
+  Player_Trigger_ByHolder: 0
+  Player_Trigger_Figure_Variant: 0
+  Player_Trigger_Fieldcard_Variant: 0
+  Player_Trigger_Spellcard_Variant: 0
+  Player_Trigger_Figure_Stat: 0
+  Player_Trigger_Spellcard_Stat: 0
+  Player_Trigger_Fieldcard_Stat: 0
+  Player_Trigger_Figure_Stat_Condition: 0
+  Player_Trigger_Figure_Stat_Value: 0
+  Player_Trigger_Figure_Stat_Word: 
+  Player_Trigger_Figure_Stat_Bool: 0
+  Figure_Variant: 0
+  Figure_Stat: 8
+  Figure_Condition_Int: 0
+  Figure_Value_Int: 0
+  Figure_Value_String: 
+  Figure_Value_Bool: 1
+  Figure_Is_Trigger_Condition: 0
+  Figure_Trigger: 0
+  Figure_Trigger_Condition_Int: 0
+  Figure_Trigger_Value_Int: 0
+  Figure_Trigger_Value_String: 
+  Figure_Trigger_Value_Bool: 0
+  Figure_Trigger_ByHolder: 0
+  Figure_Trigger_Figure_Variant: 0
+  Figure_Trigger_Spell_Variant: 0
+  Figure_Trigger_Field_Variant: 0
+  Figure_Trigger_Figure_Stat: 0
+  Figure_Trigger_Spell_Stat: 0
+  Figure_Trigger_Field_Stat: 0
+  Figure_Trigger_Figure_Stat_Condition: 0
+  Figure_Trigger_Figure_Stat_Value_Int: 0
+  Figure_Trigger_Figure_Stat_Value_String: 
+  Figure_Trigger_Figure_Stat_Value_Bool: 0
+  Figure_Trigger_Spell_Stat_Condition: 0
+  Figure_Trigger_Spell_Stat_Value_Int: 0
+  Figure_Trigger_Field_Stat_Condition: 0
+  Figure_Trigger_Field_Stat_Value_Int: 0
+  Figure_Trigger_Field_Stat_Value_Bool: 0
+  Field_Variant: 0
+  Field_Stat: 0
+  Field_Condition_Int: 0
+  Field_Value_Int: 0
+  Field_Value_Bool: 0
+  Field_Is_Trigger_Condition: 0
+  Field_Trigger: 0
+  Field_Trigger_Value_Bool: 0
+  Field_Trigger_ByHolder: 0
+  Field_Trigger_Figure_Variant: 0
+  Field_Trigger_Field_Variant: 0
+  Field_Trigger_Spell_Variant: 0
+  Field_Trigger_Figure_Stat: 0
+  Field_Trigger_Field_Stat: 0
+  Field_Trigger_Spell_Stat: 0
+  Field_Trigger_Deck_Stat: 0
+  Field_Trigger_Figure_Stat_Condition: 0
+  Field_Trigger_Figure_Stat_Value_Int: 0
+  Field_Trigger_Figure_Stat_Value_String: 
+  Field_Trigger_Figure_Stat_Value_Bool: 0
+  Field_Trigger_Field_Stat_Condition: 0
+  Field_Trigger_Field_Stat_Value_Int: 0
+  Field_Trigger_Field_Stat_Value_Bool: 0
+  Field_Trigger_Spell_Stat_Condition: 0
+  Field_Trigger_Spell_Stat_Value_Int: 0
+  Field_Trigger_Spell_Stat_Value_String: 
+  Field_Trigger_Deck_Stat_Condition: 0
+  Field_Trigger_Deck_Stat_Value_Int: 0
+  Field_Trigger_Deck_Stat_Value_String: 
+  Spell_Variant: 0
+  Spell_Stat: 0
+  Spell_Condition_Int: 0
+  Spell_Value_Int: 0
+  Spell_Value_String: 
+  Spell_Is_Trigger_Condition: 0
+  Spell_Trigger: 0
+  Spell_Trigger_Value_Bool: 0
+  Spell_Trigger_ByHolder: 5
+  Spell_Trigger_Player_Variant: 0
+  Spell_Trigger_Player_Stat: 0
+  Spell_Trigger_Player_Stat_Condition: 0
+  Spell_Trigger_Player_Stat_Value_Int: 0
+  Spell_Trigger_Player_Stat_Value_Bool: 0

@@ -1,0 +1,84 @@
+# Heart
+Linen Oath|Choose another allied figure. Put it in defense and clear its target.
+Half a Blanket|Move defense from this figure to an ally. Heal both for 8 HP.
+Seal the Cleft|Prevent the next spill damage to your base before your next turn.
+Bring Them Home|Return one allied figure with 20 HP or less to hand if space permits.
+Quiet Lantern|Reveal a random opposing trap to yourself. Heal an allied figure for 8 HP.
+White Thread|Choose a figure in your graveyard. Put its card back into your deck and heal your base for 10 HP.
+Triage Bell|Heal your lowest-HP ally for 16. If it remains below half HP, put it in defense. You break ties.
+Shelter the Seed|Your next summon into an empty slot this turn enters in defense.
+Rose Compass|Choose an opposing figure targeting another ally. It targets this figure instead.
+Stand Together|If two allies are defending, draw one card. Otherwise put this figure in defense.
+Warm Wax|Restore one life to an allied artifact up to five. This figure loses 6 HP.
+Kindling Watch|Choose an allied trap. The next time it triggers before your next turn, heal your base for 15 HP.
+Pale Return|Choose a different ally. If it dies before your next turn, put its card back into your deck.
+Measured Mercy|Heal the opposing base for 6 HP and heal your base for 18 HP.
+Turn the Lining|Choose an ally with no target. Give it 8 mana and set its target to the opposing Heart if present.
+Bell at Dusk|At end of turn, heal each ally still in defense for 10 HP.
+Grace Period|Choose an ally. Its next normal attack this turn leaves it in defense after the hit.
+Root Dressing|Remove one temporary action restriction from another ally. It loses 5 mana.
+Even Keel|Choose two allied figures. Heal the one missing more HP for 18. The other enters defense. You break ties.
+Hearth Census|Draw one poker card for each defending ally. Resolve draws in order.
+Quiet Hand|Return one hand card to your deck to heal your base for 15 HP and draw one card.
+Last Wick|Destroy an allied trap with one life left. Return a figure card from your graveyard to hand.
+Open Palms|Choose an enemy. Give it 6 mana. Until your next turn its first normal attack deals 15 less damage, minimum zero.
+Name the Heir|The next time this figure is replaced this turn, heal its successor for 12 and give it 8 mana.
+Wing of Linen|Your base loses 8 HP. Choose an ally to ignore the next 16 damage it would take before your next turn.
+Dew Ledger|If your base was healed this turn, choose a spent trap from your graveyard and put it back in your deck.
+Safe Passage|Put another ally in defense. If it is your Club, restore one life to your oldest trap up to three.
+# Spade
+Notched Aim|Choose an enemy figure as this figure's target. If it is defending, it loses 8 figure mana.
+Cut the Tether|An opposing figure targeting this figure loses its target and takes 12 damage.
+Ash Collector|Destroy an opposing artifact with one life remaining. Draw one poker card.
+Crimson Fork|Deal 10 damage to each of two enemy figures with different suits.
+Feint at Noon|This figure leaves defense. Its next normal attack this turn costs 6 less mana.
+Knock the Hinge|One defending enemy leaves defense. This figure targets it.
+Hunter's Tithe|Deal 14 damage to a figure. If it survives, gain 8 player mana.
+Cinder Step|Clear this figure's target to deal 12 damage to the opposing base.
+Unlace the Ward|Remove one life from an opposing artifact. Deal 6 damage to the opposing Heart if present.
+Sign the Quarry|Choose an enemy. The next allied normal attack against it this turn draws one card after damage.
+Shatter the Wick|Destroy one allied trap. Deal 18 damage to an opposing figure.
+Red Hook|Set an allied Club's target to this figure's current target. The Club gains 8 mana.
+Call the Duel|This figure and one enemy target each other. This figure gains 8 HP.
+Cut Across|Deal 8 damage to the enemy base for each opposing figure without a target, up to 16.
+Spare the Branch|Deal 22 damage to an enemy figure without generating spill.
+Blade Receipt|Return a spell from your hand to your deck to deal 18 damage to an enemy.
+Ruined Survey|Choose an enemy trap. It loses one life. This figure targets the enemy Club if present.
+Final Bell|If a figure died this turn, deal 14 damage to the opposing base. Otherwise draw a poker card.
+Hollow Stance|This figure enters defense. Its next hit against a defending figure this turn grants 8 player mana.
+Red Lodestone|An enemy figure with more mana than this one loses 14 mana. Set this figure's target to it.
+Noonday Cut|If this is your only figure, deal 18 damage to an opposing figure and enter defense.
+Soot Veil|An enemy trap cannot trigger during this figure's next normal attack this turn.
+Bent Nail|After this figure next hits its current target this turn, remove one life from an opposing artifact.
+Chisel Mark|Deal 8 damage to an enemy figure. If it is at full mana before the hit, deal 10 more.
+Open the Road|Choose an enemy. If it has no target, it takes 16 damage. Otherwise clear its target.
+Split Standard|Destroy one allied artifact to deal 12 damage to each opposing figure.
+Red Shift|Set this figure's target to an enemy with the lowest current HP. You break ties. Draw one poker card.
+# Club
+Counterwheel|Swap the targets of two allies with valid targets. Draw one poker card.
+Glean the Husk|Return a hand card to your deck. Gain 12 player mana.
+Threefold Measure|Draw three poker cards. If all three suits differ, draw one deck card.
+Buried Dividend|Return an artifact from your graveyard to your hand. Your base loses 8 HP.
+Green Circuit|Move up to 15 figure mana from this figure to another ally, respecting its cap.
+Count the Rings|Restore one life to an allied artifact below five. Gain 4 player mana for each other allied artifact.
+Spring the Latch|Return an allied trap to your hand if space permits. Gain 6 player mana.
+Gather the Pips|Draw two poker cards. Choose to redirect the second card's rank to your Heart instead.
+Absent Branch|If one of your suit slots is empty, draw one random figure of that suit from your deck. You choose among empty suits.
+Graft Ledger|If you replaced an ally this turn, draw one deck card and give the successor 5 mana.
+Weight of Brass|An enemy artifact loses one life. Your oldest allied trap gains one life, up to three.
+Loose Change|Give each side 10 player mana. Draw two poker cards.
+Hinge Account|The next artifact you play this turn costs 8 less player mana, minimum zero.
+Shuffle the Tithe|Put one trap from your graveyard into your deck. Draw one card at random.
+Green Fuse|Choose an ally. Its next Special this turn costs 6 less figure mana, minimum one.
+Clover Lantern|Reveal one random opposing hand card to yourself. Draw a poker card if it is a spell.
+Root Reserve|Set aside 10 player mana now. At the start of your next turn after regeneration, gain 18 player mana.
+Reed Valuation|Choose an ally in defense. It loses defense and gains 12 figure mana.
+Last Tally|If you have fewer hand cards than your opponent, draw one. Otherwise draw two poker cards.
+Fallow Socket|For each empty allied artifact slot, give this figure 4 mana after paying its Special cost.
+Miller's Knot|Return a spell from your graveyard to your deck. Give this figure's current target 5 mana if it exists.
+Cross the Sluice|Move up to 12 mana from your Heart to your Spade, respecting capacity. Heal your Heart for 8 HP.
+Three Receipts|If you control all suits, draw one deck card. Otherwise give each occupied allied suit 6 mana.
+Acorn Bond|The next time an allied trap triggers before your next turn, give this figure 15 mana if it remains in play.
+Winding Key|Set the next poker card you draw this turn to the suit of a chosen ally. Keep its rank.
+Keep the Copper|Choose two of your hand cards. Return one to your deck and reduce the other's next play cost by 6, minimum zero.
+Silent Counter|Choose an allied artifact. If it is removed before your next turn, draw a random trap from your deck if available.

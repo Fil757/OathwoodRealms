@@ -1,0 +1,29 @@
+fileFormatVersion: 2
+guid: 55c5fb7c500849940ba43c076cc71fd5
+AudioImporter:
+  externalObjects: {}
+  serializedVersion: 6
+  defaultSettings:
+    loadType: 1
+    sampleRateSetting: 0
+    sampleRateOverride: 0
+    compressionFormat: 0
+    quality: 1
+    conversionMode: 0
+  platformSettingOverrides: {}
+  forceToMono: 0
+  normalize: 1
+  preloadAudioData: 1
+  loadInBackground: 0
+  ambisonic: 0
+  3D: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 133563
+  packageName: Playing Cards Sounds
+  packageVersion: 1.0
+  assetPath: Assets/no9_Game_Sounds/playing_cards_sounds/card_throw_strong_type_2/008.wav
+  uploadId: 516933

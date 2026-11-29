@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce25b3b4240fda4ab1bbb78def2367d, type: 3}
+  m_Name: F0013 - DC
+  m_EditorClassIdentifier: Assembly-CSharp::TCG.DeckCard
+  CardType: 0
+  Figure_ID: F0013
+  Figure_SO_Data: {fileID: 11400000, guid: dcd25554f422dce44a8239e27d449ef2, type: 2}
+  FigurePrefab: {fileID: 8709401478282077181, guid: faf569442c38894428a268615c0df254, type: 3}
+  SpecialMoveData: {fileID: 0}
+  FieldCardData: {fileID: 0}
+  CardVariant: "\u2660"
+  DisplayNameOverride: Nifiltris
+  ArtworkSprite: {fileID: 21300000, guid: 53d78ca063dc80d4db8f8a3608908290, type: 3}
+  Description: Adept
+  PlayerLoadCost: 28
+  MakeSenseEvaluation_Block_Card: {fileID: 11400000, guid: 3c50e16c29cb775489c816e34fa141f3, type: 2}

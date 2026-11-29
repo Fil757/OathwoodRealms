@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f83cd0819d1b370498912dab1cd4071a, type: 3}
+  m_Name: Empty FieldEffect
+  m_EditorClassIdentifier: Assembly-CSharp::FieldCard
+  ID: 
+  Name: 
+  Cost: 0
+  Description: This Figure does not possess a Field Effect.
+  used_as_trap: 0
+  ConditionBlock: {fileID: 11400000, guid: e628c02311ea0584dba7391977506c04, type: 2}
+  Response_Type: 0
+  Action: {fileID: 11400000, guid: bdd7a75aa1df023499bad55bd22e8fe3, type: 2}
+  StatChange: {fileID: 0}
+  ReverseStatChange: {fileID: 0}
+  cristal_prefab: {fileID: 0}
+  cristals_load_particle_index: 0
+  cristals_circle_particle_index: 0
+  artwork: {fileID: 0}

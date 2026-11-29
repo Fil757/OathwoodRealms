@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: a4c0fbb6cbd5a07a188943c85054cce5
+timeCreated: 1656522030
+TextureImporter:
+  serializedVersion: 4
+  bumpmap:
+    externalNormalMap: 1
+  textureType: 1
+  alphaUsage: 1
+AssetOrigin:
+  serializedVersion: 1
+  productId: 226391
+  packageName: Magic Accessories
+  packageVersion: 1.0
+  assetPath: Assets/3D Asset - Magic Accessories/Textures/Crystal_01_n.tga
+  uploadId: 510026

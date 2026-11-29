@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fbd19addd380304aae039608a48fbe0, type: 3}
+  m_Name: F0012
+  m_EditorClassIdentifier: Assembly-CSharp::Figure
+  FIGURE_ID: F0012
+  FIGURE_NAME: Club Novice Gincalo
+  FIGURE_TYPE: Club
+  FIGURE_LEVEL: Novice
+  FIGURE_PREFAB: {fileID: 3444993356461613712, guid: 02178e36ca6fd6648a5c5731418cf92d, type: 3}
+  FIGURE_ATK: 22
+  FIGURE_DEF: 35
+  FIGURE_COST: 18
+  FIGURE_COST_SPC: 24
+  FIGURE_HEALTH: 53
+  FIGURE_LOAD: 0
+  FIGURE_COST_CAST: 28
+  SPECIAL_A: {fileID: 11400000, guid: fe84f98f14299ba4ea2ce1a22fa06d49, type: 2}
+  SPECIAL_B: {fileID: 0}
+  Figure_FieldEffect: {fileID: 0}
+  FigurePortraitSprite: {fileID: 21300000, guid: 261876e93ff3a3d47aa5a214954599f4, type: 3}

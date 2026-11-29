@@ -1,0 +1,34 @@
+Javik|a lean watchman in a split riding coat|an antler-handled bow|a triangular notch above the grip
+Fenlor|a broad-shouldered herbalist in quilted linen|a copper seed press|three bandaged knuckles
+Bromar|a stocky carver in a hide apron|a mallet with a hollow head|shavings caught in a braided beard
+Evelora|a tall pathfinder in a hood of stitched leaves|a folding sight|a pale feather above the brow
+Aradia|a slender cantor in a pleated traveling robe|a small rose bell|ribbons tied in descending lengths
+Liora|a compact surveyor in a waxed rain cape|a forked measuring rod|brass knee guards
+Blargsch|a hunched marsh runner in patched waders|a hooked oar|a strip of red sailcloth
+Fizzrak|a wiry lamp maker in smoke-dark overalls|a caged firefly lantern|round goggles on a cord
+Grolok|a heavy quarry keeper in a chalk-stained smock|a slate chisel|a belt of smooth stones
+Francolo|a long-limbed duelist in a cropped coat|an oak-handled foil|a split white cuff
+Venisto|a narrow-shouldered apothecary in a layered vest|a corked vial cane|a green-stained glove
+Gincalo|a short toll keeper in a broad felt hat|a folding coin scale|a chain of punched tokens
+Nifiltris|a tall nocturnal scout wrapped in woven reeds|a moth-wing fan|silver stitches at the collar
+Juvenitis|a lithe beekeeper in a gauze mantle|a honey dipper staff|an amber veil pin
+Orphnelis|a stooped scribe in ink-dark sleeves|a slate folio|a brush tucked behind one ear
+Braccius|a stout bridge tender in a sleeveless jerkin|a chain windlass|a key stitched into the hem
+Thrakun|a broad stone mason in a padded apron|a rosewood plumb line|a white thumbprint at the temple
+Rokkar|a square-built kiln worker in a leather bib|a pair of iron tongs|a fired clay token
+Aureum|a tall oath bearer in a layered gold mantle|a ring-headed staff|a sunburst clasp
+Solar|a narrow-faced herald in a pale hood|a faceted sun disk|a fringe of small bells
+Helios|a broad archivist in bronze lamellar plates|a hinged orrery|three orbiting engraved rings
+Vesper|a slight astronomer in a divided night cape|a two-star astrolabe|a twin-star clasp
+Marrin|a compact ferryman in an oilskin smock|a flat-bladed punt pole|a loop of blue towrope
+Tessel|a long-armed weaver in a sleeveless tunic|a bone shuttle|a sash of three unfinished stripes
+Corven|a hunched rook keeper in a feathered hood|a brass bird whistle|a white rook feather
+Yslet|a wiry salt runner in a salt-crusted cloak|a scoop with a pierced bowl|a square blue satchel
+Oriel|a tall bell founder in a scorched apron|a wooden clapper|a hair braid bound in copper
+Darrow|a stout boundary walker in a lichen cape|a stone survey stake|an asymmetrical boot
+Nettlewick|a small candle maker in a waxed vest|a dipping frame|a twist of green wick
+Senn|a lean beekeeper in a wide-brimmed veil|a wicker hive|a hexagonal brass badge
+Velin|a broad grave tender in a patched frock|a two-toothed spade|a ribbon of recorded names
+Perrin|a slim miller in flour-dusted sleeves|a toothed mill wheel|a blue grain measure
+Asterin|a round-shouldered lens grinder in a canvas coat|a lap wheel|one polished glass eyepiece
+Brindle|a narrow river guide in a reed vest|a knotted sounding line|a carved fish at the belt

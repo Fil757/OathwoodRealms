@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f83cd0819d1b370498912dab1cd4071a, type: 3}
+  m_Name: FieldEffect - SM0019
+  m_EditorClassIdentifier: Assembly-CSharp::FieldCard
+  ID: 
+  Name: 
+  Cost: 0
+  Description: There shall be none beside him when the battle is fought
+  used_as_trap: 0
+  connection_to_figure_ID: F0019
+  ConditionBlock: {fileID: 11400000, guid: b650a08d8a437e842993e244577e342e, type: 2}
+  Response_Type: 1
+  Action: {fileID: 11400000, guid: 83055ba98810ca543a18990618a9e34f, type: 2}
+  StatChange: {fileID: 11400000, guid: 83055ba98810ca543a18990618a9e34f, type: 2}
+  ReverseStatChange: {fileID: 11400000, guid: 83055ba98810ca543a18990618a9e34f, type: 2}
+  cristal_prefab: {fileID: 0}
+  cristals_load_particle_index: 0
+  cristals_circle_particle_index: 0
+  artwork: {fileID: 0}

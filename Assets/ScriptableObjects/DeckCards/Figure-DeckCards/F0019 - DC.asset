@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce25b3b4240fda4ab1bbb78def2367d, type: 3}
+  m_Name: F0019 - DC
+  m_EditorClassIdentifier: Assembly-CSharp::TCG.DeckCard
+  CardType: 0
+  Figure_ID: F0019
+  Figure_SO_Data: {fileID: 11400000, guid: a6c48a6177848ca49ba69db1e0baad00, type: 2}
+  FigurePrefab: {fileID: 9197105394964291908, guid: e4b2e910de760b543b4cd6de48e525a7, type: 3}
+  SpecialMoveData: {fileID: 0}
+  FieldCardData: {fileID: 0}
+  CardVariant: "\u2660"
+  DisplayNameOverride: Aureum
+  ArtworkSprite: {fileID: 21300000, guid: b37c01f9fb689fb4ba8c3ababa9bb923, type: 3}
+  Description: Master
+  PlayerLoadCost: 75
+  MakeSenseEvaluation_Block_Card: {fileID: 11400000, guid: 3c50e16c29cb775489c816e34fa141f3, type: 2}

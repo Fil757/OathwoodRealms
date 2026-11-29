@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce25b3b4240fda4ab1bbb78def2367d, type: 3}
+  m_Name: Spell - DeckCard - Heart Spade Exchange
+  m_EditorClassIdentifier: 
+  CardType: 1
+  Figure_ID: 
+  Figure_SO_Data: {fileID: 0}
+  FigurePrefab: {fileID: 0}
+  SpecialMoveData: {fileID: 11400000, guid: d839ec9938cb2dc4bbce8e42ca27a2a7, type: 2}
+  FieldCardData: {fileID: 0}
+  CardVariant: B
+  DisplayNameOverride: Heart Spade Exchange
+  ArtworkSprite: {fileID: 21300000, guid: 47470c33c37393540ae7e4efda615dd7, type: 3}
+  Description: Your opponents Spade Figure will be healed by 30 HP. Your Heart Figure
+    will get 30 Mana.
+  PlayerLoadCost: 20
+  MakeSenseEvaluation_Block_Card: {fileID: 11400000, guid: 615add61719828f4ca52809050c769ef, type: 2}

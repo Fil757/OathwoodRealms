@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 6be2e592204d0cf499c78c84c0aa0362
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 625f186215c104763be7675aa2d941aa, type: 3}
+AssetOrigin:
+  serializedVersion: 1
+  productId: 281049
+  packageName: Magic Cristal Mega Pack
+  packageVersion: 1.0
+  assetPath: Assets/Crystals Mega Pack/Shaders/Specials/Screen.shadergraph
+  uploadId: 678662

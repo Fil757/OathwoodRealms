@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fbd19addd380304aae039608a48fbe0, type: 3}
+  m_Name: F0013
+  m_EditorClassIdentifier: Assembly-CSharp::Figure
+  FIGURE_ID: F0013
+  FIGURE_NAME: Spade Adept Nifiltris
+  FIGURE_TYPE: Spade
+  FIGURE_LEVEL: Adept
+  FIGURE_PREFAB: {fileID: 8709401478282077181, guid: faf569442c38894428a268615c0df254, type: 3}
+  FIGURE_ATK: 49
+  FIGURE_DEF: 20
+  FIGURE_COST: 11
+  FIGURE_COST_SPC: 18
+  FIGURE_HEALTH: 88
+  FIGURE_LOAD: 0
+  FIGURE_COST_CAST: 28
+  SPECIAL_A: {fileID: 11400000, guid: 3b31f71286eb9044ba114f18fee72616, type: 2}
+  SPECIAL_B: {fileID: 11400000, guid: c95ec93b523aa8544815d35773d1637e, type: 2}
+  Figure_FieldEffect: {fileID: 0}
+  FigurePortraitSprite: {fileID: 21300000, guid: 53d78ca063dc80d4db8f8a3608908290, type: 3}

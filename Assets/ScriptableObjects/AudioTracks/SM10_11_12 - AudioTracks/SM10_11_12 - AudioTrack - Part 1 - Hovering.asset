@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70b21758a1e06d7478685ea24634ee0f, type: 3}
+  m_Name: SM10_11_12 - AudioTrack - Part 1 - Hovering
+  m_EditorClassIdentifier: Assembly-CSharp::SoundProfile
+  profileName: 
+  layers:
+  - clip: {fileID: 8300000, guid: a5ac14b3ad9954325ba5c93b588cb0fb, type: 3}
+    startTime: 0
+    volume: 0.612
+    pitch: 0
+    loop: 0
+    mixerGroupOverride: {fileID: 0}
+  masterVolume: 1
+  autoCleanup: 1
+  notes: 

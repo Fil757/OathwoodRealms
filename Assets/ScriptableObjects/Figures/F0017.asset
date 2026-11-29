@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fbd19addd380304aae039608a48fbe0, type: 3}
+  m_Name: F0017
+  m_EditorClassIdentifier: Assembly-CSharp::Figure
+  FIGURE_ID: F0017
+  FIGURE_NAME: Heart Adept Thrakun
+  FIGURE_TYPE: Heart
+  FIGURE_LEVEL: Adept
+  FIGURE_PREFAB: {fileID: 1197427026220884011, guid: de51150cc748b5343b91a714baf09803, type: 3}
+  FIGURE_ATK: 33
+  FIGURE_DEF: 11
+  FIGURE_COST: 12
+  FIGURE_COST_SPC: 24
+  FIGURE_HEALTH: 112
+  FIGURE_LOAD: 0
+  FIGURE_COST_CAST: 31
+  SPECIAL_A: {fileID: 11400000, guid: 39c4b876c0e25664280fc99c720d4300, type: 2}
+  SPECIAL_B: {fileID: 0}
+  Figure_FieldEffect: {fileID: 11400000, guid: b6f271d4644df6a4b85cc9b36f30d3db, type: 2}
+  FigurePortraitSprite: {fileID: 21300000, guid: 5eb6cfe86fdad534bb744424bbf78274, type: 3}

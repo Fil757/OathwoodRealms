@@ -1,0 +1,16 @@
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Bb]uild/
+/[Bb]uilds/
+/UserSettings/
+/.vs/
+/*.csproj
+/*.sln
+/*.slnx
+*.userprefs
+.DS_Store
+Thumbs.db
+__pycache__/
+/Documentation/.gdd-build/*.err

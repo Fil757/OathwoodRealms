@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce25b3b4240fda4ab1bbb78def2367d, type: 3}
+  m_Name: DeckCard - Heart Energy Failure
+  m_EditorClassIdentifier: Assembly-CSharp::TCG.DeckCard
+  CardType: 2
+  Figure_ID: 
+  Figure_SO_Data: {fileID: 0}
+  FigurePrefab: {fileID: 0}
+  SpecialMoveData: {fileID: 0}
+  FieldCardData: {fileID: 11400000, guid: 007ec370310f7104b9a2050cf2d5a5a1, type: 2}
+  CardVariant: A
+  DisplayNameOverride: Heart Energy Failure
+  ArtworkSprite: {fileID: 21300000, guid: 978c55c37fa3d5c4cb0d2479558c356b, type: 3}
+  Description: Whenever the opponents Heart Figure attacks, the opponent will lose
+    50 Mana.
+  PlayerLoadCost: 20
+  MakeSenseEvaluation_Block_Card: {fileID: 11400000, guid: b25164a00218c3542a282cb26a7409f1, type: 2}

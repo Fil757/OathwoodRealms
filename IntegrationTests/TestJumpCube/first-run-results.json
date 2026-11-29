@@ -1,0 +1,98 @@
+{
+  "completed": true,
+  "passed": false,
+  "utc": "2026-11-15T19:39:43.2906814Z",
+  "error": null,
+  "firstFrame": 4645,
+  "lastFrame": 5717,
+  "acceptedP1": 4,
+  "acceptedP2": 3,
+  "checks": [
+    {
+      "name": "Initial hand contains four cards",
+      "passed": true,
+      "evidence": "Required scene state"
+    },
+    {
+      "name": "Both starting figures spawned",
+      "passed": true,
+      "evidence": "Required scene state"
+    },
+    {
+      "name": "Cube inside game camera",
+      "passed": true,
+      "evidence": "(0.57, 0.48, 1771.70)"
+    },
+    {
+      "name": "No automatic jump during initial spawning",
+      "passed": true,
+      "evidence": "P1 paid-card events = 0"
+    },
+    {
+      "name": "Unaffordable card rejected without jump",
+      "passed": true,
+      "evidence": "events=0, jumps=0, hand=4"
+    },
+    {
+      "name": "Paid figure card triggers exactly one jump",
+      "passed": true,
+      "evidence": "events=1, jumps=1"
+    },
+    {
+      "name": "Jump height and duration",
+      "passed": false,
+      "evidence": "peak=0,6414121 local units, landing=0,5262451 s, samples=41"
+    },
+    {
+      "name": "Figure cast and mirrored mana payment",
+      "passed": true,
+      "evidence": "P1 mana=75, hand=3"
+    },
+    {
+      "name": "Exact return after first jump",
+      "passed": true,
+      "evidence": "(0.00000000, 0.00000000, 0.00000000)"
+    },
+    {
+      "name": "Spell heals through existing runner and jumps",
+      "passed": true,
+      "evidence": "heart HP=60/60, events=2"
+    },
+    {
+      "name": "Rapid artifact and trap queue two complete jumps",
+      "passed": true,
+      "evidence": "events=4, jumps=2, peak=0,6960573"
+    },
+    {
+      "name": "Artifact and trap really installed",
+      "passed": true,
+      "evidence": "Existing field-controller lists contain both payloads"
+    },
+    {
+      "name": "All four cards paid once and removed from hand",
+      "passed": true,
+      "evidence": "expected/actual mana=23/23, hand=0"
+    },
+    {
+      "name": "Actual P2 bot cards trigger jumps",
+      "passed": true,
+      "evidence": "P2 paid-card events=3, observed peak=0,6991857"
+    },
+    {
+      "name": "Bot turn returns to P1 and cube rests",
+      "passed": true,
+      "evidence": "active=P1, position=(0.00000000, 0.00000000, 0.00000000)"
+    },
+    {
+      "name": "Player loop advanced during test",
+      "passed": true,
+      "evidence": "frames=1072"
+    },
+    {
+      "name": "No runtime errors during checks",
+      "passed": true,
+      "evidence": "error count=0"
+    }
+  ],
+  "errors": []
+}

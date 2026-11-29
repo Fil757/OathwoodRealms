@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: b4b0bf7aeb3d67daa9b35191dd77bc8d
+timeCreated: 1656522034
+TextureImporter:
+  serializedVersion: 4
+  bumpmap:
+    externalNormalMap: 1
+  textureType: 1
+  alphaUsage: 1
+AssetOrigin:
+  serializedVersion: 1
+  productId: 226391
+  packageName: Magic Accessories
+  packageVersion: 1.0
+  assetPath: Assets/3D Asset - Magic Accessories/Textures/Candles_n.tga
+  uploadId: 510026

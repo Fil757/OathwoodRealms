@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fbd19addd380304aae039608a48fbe0, type: 3}
+  m_Name: Dummy_Figure_2
+  m_EditorClassIdentifier: 
+  FIGURE_ID: Dummy_Heart
+  FIGURE_NAME: Dummy_Heart
+  FIGURE_TYPE: Heart
+  FIGURE_LEVEL: D
+  FIGURE_PREFAB: {fileID: 5235058587812666440, guid: 9b18df3ba492afb4d9bceb6c40cfdc29, type: 3}
+  FIGURE_ATK: 60
+  FIGURE_DEF: 10
+  FIGURE_COST: 10
+  FIGURE_HEALTH: 150
+  FIGURE_LOAD: 0
+  FIGURE_TARGET: 
+  FIGURE_TARGET_SEGMENT_1: H
+  FIGURE_TARGET_SEGMENT_2: S
+  FIGURE_TARGET_SEGMENT_3: D
+  FIGURE_TARGET_SEGMENT_4: D
+  SPECIAL_A: {fileID: 0}
+  SPECIAL_B: {fileID: 0}

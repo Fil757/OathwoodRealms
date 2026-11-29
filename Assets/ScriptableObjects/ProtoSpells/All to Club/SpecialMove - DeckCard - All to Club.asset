@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a1f36652444a164284fe5646593662f, type: 3}
+  m_Name: SpecialMove - DeckCard - All to Club
+  m_EditorClassIdentifier: 
+  SPECIALMOVE_ID: DeckCard - 0005 - Prototype
+  SPECIALMOVE_TITLE: All to Club
+  SPECIALMOVE_DESCRIPTION: Each of your Figures, wich are able to, will target the
+    opponents Club
+  SPECIALMOVE_LOAD_COST: 20
+  SPECIALMOVE_SOUND: {fileID: 0}
+  MakeSenseEvaluation_Block: {fileID: 0}
+  Stats:
+  - editor_NodePosition: {x: 0, y: 0}
+    editor_NodeSize: {x: 0, y: 0}
+    description: 
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 1
+    SPECIALMOVE_TARGET_PLAYER: 1
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: 0
+    SPECIALMOVE_CHANGE_STATS_STRING: 1
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: Club
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    TIME_GAP_TO_NEXT: 0.1
+    SpecialAnimations: []
+  - editor_NodePosition: {x: 0, y: 0}
+    editor_NodeSize: {x: 0, y: 0}
+    description: 
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 2
+    SPECIALMOVE_TARGET_PLAYER: 1
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: 0
+    SPECIALMOVE_CHANGE_STATS_STRING: 1
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: Club
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    TIME_GAP_TO_NEXT: 0.1
+    SpecialAnimations: []
+  - editor_NodePosition: {x: 0, y: 0}
+    editor_NodeSize: {x: 0, y: 0}
+    description: 
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 3
+    SPECIALMOVE_TARGET_PLAYER: 1
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: 0
+    SPECIALMOVE_CHANGE_STATS_STRING: 1
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: Club
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    TIME_GAP_TO_NEXT: 0.1
+    SpecialAnimations: []

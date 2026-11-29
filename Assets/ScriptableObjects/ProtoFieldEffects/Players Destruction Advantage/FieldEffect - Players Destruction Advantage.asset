@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f83cd0819d1b370498912dab1cd4071a, type: 3}
+  m_Name: FieldEffect - Players Destruction Advantage
+  m_EditorClassIdentifier: Assembly-CSharp::FieldCard
+  ID: Field - 0002
+  Name: Players Destruction Advantage
+  Cost: 40
+  Description: Whenever a Figure on the field gets killed, you gain 50 HP and +30
+    Mana as a Player.
+  used_as_trap: 0
+  connection_to_figure_ID: 
+  ConditionBlock: {fileID: 11400000, guid: 75f355c35aba2a64d8b97d183d21b8ea, type: 2}
+  Response_Type: 0
+  Action: {fileID: 11400000, guid: 5a052027f862e064b89bff62dfd3217c, type: 2}
+  StatChange: {fileID: 0}
+  ReverseStatChange: {fileID: 0}
+  cristal_prefab: {fileID: 5846680205638950299, guid: 25fe63ce49daeac4f88bbc995d5ebfda, type: 3}
+  cristals_load_particle_index: 13
+  cristals_circle_particle_index: 14
+  artwork: {fileID: 21300000, guid: 1fc416a9db2014f45b1e7f188859e86e, type: 3}

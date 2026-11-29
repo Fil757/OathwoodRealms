@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce25b3b4240fda4ab1bbb78def2367d, type: 3}
+  m_Name: F0005 - DC
+  m_EditorClassIdentifier: 
+  CardType: 0
+  Figure_ID: F0005
+  Figure_SO_Data: {fileID: 11400000, guid: 88c2927cd520d9d41b9453a26dc6df3a, type: 2}
+  FigurePrefab: {fileID: 3001387426571594743, guid: 215e0bdc0d90ce84b90c32e1f529bb3e, type: 3}
+  SpecialMoveData: {fileID: 0}
+  FieldCardData: {fileID: 0}
+  CardVariant: "\u2665"
+  DisplayNameOverride: Aradia
+  ArtworkSprite: {fileID: 21300000, guid: 5fbd076136fa7eb468153426ad1907d7, type: 3}
+  Description: Novice
+  PlayerLoadCost: 24
+  MakeSenseEvaluation_Block_Card: {fileID: 11400000, guid: fda2a3b1a44a277448afd92c2625fde9, type: 2}

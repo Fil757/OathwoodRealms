@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a1f36652444a164284fe5646593662f, type: 3}
+  m_Name: SpecialMove - Spell - A Heart for a Spade
+  m_EditorClassIdentifier: 
+  SPECIALMOVE_ID: DeckCard - 0009 - Prototype
+  SPECIALMOVE_TITLE: A Heart for a Spade
+  SPECIALMOVE_DESCRIPTION: Destroy your Heart Figure and the opponents Spade Figure.
+    Draw 3 Pokercards.
+  SPECIALMOVE_LOAD_COST: 40
+  SPECIALMOVE_SOUND: {fileID: 0}
+  MakeSenseEvaluation_Block: {fileID: 0}
+  Stats:
+  - editor_NodePosition: {x: 0, y: 0}
+    editor_NodeSize: {x: 0, y: 0}
+    description: 
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 1
+    SPECIALMOVE_TARGET_PLAYER: 1
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: 0
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 2
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 1
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    TIME_GAP_TO_NEXT: 0.75
+    SpecialAnimations: []
+  - editor_NodePosition: {x: 0, y: 0}
+    editor_NodeSize: {x: 0, y: 0}
+    description: 
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 2
+    SPECIALMOVE_TARGET_PLAYER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: 0
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 2
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 1
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    TIME_GAP_TO_NEXT: 0.3
+    SpecialAnimations: []
+  - editor_NodePosition: {x: 0, y: 0}
+    editor_NodeSize: {x: 0, y: 0}
+    description: 
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 0
+    SPECIALMOVE_TARGET_PLAYER: 1
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: 0
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 3
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations: []

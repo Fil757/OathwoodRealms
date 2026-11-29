@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce25b3b4240fda4ab1bbb78def2367d, type: 3}
+  m_Name: Spell - DeckCard - Life for Cards
+  m_EditorClassIdentifier: 
+  CardType: 1
+  Figure_ID: 
+  Figure_SO_Data: {fileID: 0}
+  FigurePrefab: {fileID: 0}
+  SpecialMoveData: {fileID: 11400000, guid: fd4e767abf0f1d04eb73c3dd3d339a8a, type: 2}
+  FieldCardData: {fileID: 0}
+  CardVariant: 
+  DisplayNameOverride: Life for Cards
+  ArtworkSprite: {fileID: 21300000, guid: ab6b348b509c78b4a9cc48961317a032, type: 3}
+  Description: Sacrifice 20HP and draw 2 Manacards
+  PlayerLoadCost: 14
+  MakeSenseEvaluation_Block_Card: {fileID: 11400000, guid: 4445727731423c943a59849e4a88a88a, type: 2}

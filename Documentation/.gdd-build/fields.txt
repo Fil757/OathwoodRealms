@@ -1,0 +1,63 @@
+# Artifact
+Widow's Thimble|an ivory thimble full of moss|an allied Heart finishes healing a different figure|give the healed figure 6 figure mana
+Carved Arrow Rest|a notched antler bow stand|your Spade retargets to an occupied suit|deal 6 damage to the new target
+Pip Abacus|three clover beads on a cord|two consecutive poker cards you draw share a suit|draw one deck card
+Bell of Soft Landings|a tiny bell padded with felt|you replace an allied figure|put the incoming figure in defense after its summon effect resolves
+Slate of Pursuit|a slate scratched with a forked trail|an allied normal attack defeats its target|give the attacker a new valid target of your choice
+Sap Escrow|a stoppered jar with a brass scale|you finish a turn with at least 25 player mana|give your lowest-mana figure 10 figure mana, choosing among ties
+Cairn of Names|a stack of engraved river stones|a figure returns from your graveyard to your hand|heal your base for 12 HP
+Forked Sundial|a sundial with two broken shadows|two different allied suits attack the same figure in one turn|remove one life from an enemy artifact of your choice
+Sifter of Aces|a punched silver sieve|you draw a poker ace|return one hand card of your choice to your deck, then draw two deck cards if you returned one
+Rosewater Ampoule|a rose hip floating in clear glass|an allied figure enters defense with less than half HP|heal it for 14 HP
+Slate Fang|a stone fang in a leather collar|an enemy leaves defense|give your Spade 8 figure mana if present
+Clockwork Bur|a bur with numbered brass spines|you set a trap while another allied trap is in play|restore one life to the older trap with the least life, up to three, choosing among ties
+Wick of Remembrance|a folded wick bearing an old name|an allied trap expires without triggering|put that trap card back in your deck
+Quarry Lens|a smoked lens in an ash frame|an allied attack would deal spill damage|add 4 to that spill damage
+Tallyman's Walnut|a cracked walnut cut into counting cups|you spend your last player mana on a card|draw two poker cards
+Keeper's Lintel|a lintel carved with rose petals|your opponent summons into an empty slot|give your Heart defense if present
+Ashen Whetstone|a blade-shaped vein in river rock|your Spade attacks a defending target|give the attacker 6 mana after the hit
+Tiller's Fork|a three-pronged bronze tiller|your Club gains mana from a poker card ranked 10 or higher|give your Heart 6 mana if present
+Quiet Reliquary|a velvet-lined medallion case|your opponent plays a spell while your Heart defends|heal your base for 8 HP
+Windup Jackdaw|a black wooden bird with a brass beak|an opposing artifact is destroyed|draw one poker card and give your Spade 4 figure mana
+Fourfold Tray|a tray with four hand-shaped recesses|you end your turn with exactly one card in hand|gain 10 player mana before your next turn's normal regeneration
+Bandage Reel|a reel of narrow green silk|your base takes spill damage|heal the figure struck by the same attack for 8 HP if it survives
+Duelist's Peg|a red peg carved like a boot|your only figure makes a normal attack|put it in defense after the attack
+Cutpurse's Balance|a two-pan balance hanging sideways|your opponent draws a deck card outside normal turn refill|give your Club 9 figure mana if present
+Lark's Hospice|a small carved birdhouse|an allied figure dies during your opponent's turn|heal your allied figure with the lowest HP for 12, choosing among ties
+Weathered Oarlock|a black iron ring wound with rope|your Spade's attack hits the opposing base directly|clear your Spade's target and draw one poker card
+Glass Pip Kiln|a glass furnace with three slots|you play a spell costing at least 30 printed player mana|draw two poker cards
+Hinged Rose|a brass flower that opens inward|you play a trap with an empty Heart slot|heal your base for 10 HP
+Red Surveyor's Pin|a surveyor's pin with a red flag|you summon a Spade while an enemy Heart is in play|set the Spade's target to that Heart
+Charter Chest|a shallow coffer sealed with clover|you return a hand card to your deck during your turn|give your lowest-mana ally 8 figure mana, choosing among ties
+Hearth Gauze|a strip of linen stretched across two stakes|your base reaches full HP through healing|draw one card
+Charred Effigy|a wood figurine with a single ember eye|an enemy figure is revived|deal 12 damage to that figure
+Counterweight Stone|a split counterweight on knotted twine|an allied figure spends at least 20 figure mana on a Special|restore one life to another allied artifact, up to five
+Keeper's Ladle|a long silver spoon with a bark handle|an allied Heart ends your turn in defense|transfer up to 6 of its figure mana to your lowest-mana other ally, respecting capacity
+Nail of Witness|a long nail through two color ribbons|your opponent replaces a figure|deal 8 damage to the opposing base
+Acorn Press|a screw press filled with hollow acorns|your first played card of the turn is an artifact other than this one|reduce the next spell's cost this turn by 6 player mana, to a minimum of zero
+# Trap
+Folded Canopy|a shutter of stitched leaves|an enemy normal attack would deal spill damage|prevent that spill damage
+Loose Footing|a root snare under a red boot|an enemy Spade retargets to your Heart|clear its new target after the retarget resolves
+Tax Collector's String|a clover coin threaded on green silk|your opponent plays their second spell in one turn|make their base lose 15 player mana after that spell resolves
+Orphan's Candle|a wick in an overturned helmet|your last allied figure dies|return its card from your graveyard to your hand if space permits
+Miscast Shadow|a blade shadow pointing the wrong way|an enemy figure enters defense|set your Spade's target to it if your Spade is in play
+Green Counterseal|a green stamp under a card corner|an enemy artifact enters the board|remove two life from that artifact
+Honeyed Decoy|an amber figure hollow at the back|an enemy locks a normal attack on your Heart|put your Heart in defense before damage
+Briar Rejoinder|a red thorn coiled like a spring|an enemy normal attack defeats an ally|deal 16 damage to the attacker after the hit
+Crooked Tally|an abacus with a missing bead|your opponent draws a poker ace|give your Club the ace's rank in figure mana after its normal payout
+Pale Catch|a pale hand under a shattered crystal|another allied trap expires|return the expired card to your hand if space permits
+Sudden Crosswind|a taut pennant snapped to one side|an enemy figure uses a Special targeting your Spade|give your Spade 12 HP before its first stat step, up to max HP
+Seal of Short Change|a copper disc with a cutout center|your opponent gains player mana from a spell|draw one card after the gain
+Closed Ward|a hinged gate over a mossy gravestone|your opponent revives a figure|put one ally of your choice in defense and heal your base for 10 HP
+Ash Countermark|a soot print across a clean crest|your opponent replaces a defending figure|deal 14 damage to the incoming figure after its summon effect
+Ledger Wasp|a wasp nested in a folded account slip|your opponent returns a card from graveyard to hand|make their base lose 12 player mana
+Bent Reed|a reed bent across a narrow ford|your opponent targets your only figure with a normal attack|reduce the incoming damage by 15, to a minimum of zero
+Splintered Plinth|a plinth with a concealed red wedge|an opponent's effect destroys an allied artifact|remove two life from an opposing artifact of your choice if one exists
+Winter Receipt|a receipt folded around an ice chip|your opponent ends a turn with at least 60 player mana|draw three poker cards
+Spare Hearth|a second flame behind a clay mask|your base first falls to 60 HP or less from nonlethal damage|heal your base for 20 HP after the damage
+Closing Argument|a wax seal over a dark opening|your opponent plays a spell while their hand is otherwise empty|deal 12 damage to their base after resolution
+Silt Screen|a thin curtain of green sand|your opponent would reveal one of your hand cards|prevent that reveal and give your Club 6 figure mana if present
+Rose Alarm|a wire wound around a rose bell|your opponent summons a Heart while you control a Heart|heal yours for 16 HP and give it defense
+Redoubt Key|a red key balanced on a hinge|your opponent makes a second normal attack with the same figure this turn|make that attacker lose 12 figure mana after damage
+Broken Measure|two pip rulers of unequal length|your opponent draws a third poker card outside normal turn-start poker this turn|return one of your hand cards of your choice to your deck, then draw two cards if you returned one
+Last Lintel|a tiny lintel balanced on one stone|your opponent plays a figure into their third occupied suit|give each allied figure 6 mana and put your Heart in defense if present

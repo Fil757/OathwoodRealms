@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce25b3b4240fda4ab1bbb78def2367d, type: 3}
+  m_Name: F0010 - DC
+  m_EditorClassIdentifier: Assembly-CSharp::TCG.DeckCard
+  CardType: 0
+  Figure_ID: F0010
+  Figure_SO_Data: {fileID: 11400000, guid: b5e7cdb6b82cd4041bcdeb7c956fbc0a, type: 2}
+  FigurePrefab: {fileID: 3444993356461613712, guid: 84748f5ca2d630f469ff4db06056b2a3, type: 3}
+  SpecialMoveData: {fileID: 0}
+  FieldCardData: {fileID: 0}
+  CardVariant: "\u2660"
+  DisplayNameOverride: Francolo
+  ArtworkSprite: {fileID: 21300000, guid: fdcef10dab1e2234fb3ed75d15b5e4d8, type: 3}
+  Description: Novice
+  PlayerLoadCost: 27
+  MakeSenseEvaluation_Block_Card: {fileID: 11400000, guid: 3c50e16c29cb775489c816e34fa141f3, type: 2}

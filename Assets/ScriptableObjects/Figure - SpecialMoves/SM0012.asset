@@ -1,0 +1,414 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a1f36652444a164284fe5646593662f, type: 3}
+  m_Name: SM0012
+  m_EditorClassIdentifier: Assembly-CSharp::SpecialMove
+  SPECIALMOVE_ID: SM0012
+  SPECIALMOVE_TITLE: SM0012
+  SPECIALMOVE_DESCRIPTION: "Each of the opponent\u2019s active Figures loses 15 Mana,
+    and the opponent takes 15 damage. You draw 2 Mana Cards."
+  SPECIALMOVE_LOAD_COST: 24
+  SPECIALMOVE_SOUND: {fileID: 11400000, guid: a14f730fddd33f9429042ba38d330f7b, type: 2}
+  MakeSenseEvaluation_Block: {fileID: 11400000, guid: 90b1c51bd048e1248ad558c5aae68e1a, type: 2}
+  Stats:
+  - editor_NodePosition: {x: 100, y: 100}
+    editor_NodeSize: {x: 520, y: 1539}
+    description: Knight is hovering and loading
+    useStats: 0
+    SPECIALMOVE_TARGET_SIGN: 0
+    SPECIALMOVE_TARGET_PLAYER: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: 20
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations:
+    - useFigure: 1
+      SPECIALMOVE_ANIMATION_TARGETED_PLAYER: 1
+      SPECIALMOVE_ANIMATION_TARGETED_SIGN: 3
+      useParticle: 1
+      SPECIALMOVE_ANIMATION: {fileID: 198220379293217532, guid: d8f0099df63275647a8bcf646df1ca00, type: 3}
+      use_pos_mirror_effect_for_other_side: 0
+      use_rot_mirror_effect_for_other_side: 0
+      SPECIALMOVE_PARTICLE_ROOT: 1
+      SPECIALMOVE_ANIMATION_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_ANIMATION_SCALE_BY: {x: 100, y: 100, z: 100}
+      SPECIALMOVE_ANIMATION_ROTATION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVEMENT: 0
+      SPECIALMOVE_PARTICLE_FROM_ROOT: 0
+      SPECIALMOVE_PARTICLE_FROM_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVE_TIME: 0
+      SPECIALMOVE_PARTICLE_MOVE_TWEEN: 0
+      SPECIALMOVE_ANIMATION_FIGURE_ANIMATION: 0
+      FIGURE_ct_targetPosition: {x: 0, y: 0, z: 0}
+      FIGURE_ct_targetScale: {x: 0, y: 0, z: 0}
+      FIGURE_ct_targetEuler: {x: 0, y: 0, z: 0}
+      FIGURE_ct_time: 0
+      FIGURE_ct_tweenType: 0
+      FIGURE_hoverDistance: -100
+      FIGURE_hoverTime: 2
+      FIGURE_hover_stayTime: 0
+      FIGURE_hover_swayMagnitude: 0
+      FIGURE_hover_swayTime: 0
+      FIGURE_stompHeight: 0
+      FIGURE_stompTime: 0
+      FIGURE_attackDistance: 0
+      FIGURE_attackTime: 0
+      FIGURE_shakeMagnitude: 0
+      FIGURE_shakeTime: 0
+      SPECIALMOVE_USE_SHAKE: 0
+      SPECIALMOVE_SHAKE_INTENSITY: 3
+      SPECIALMOVE_SHAKE_DURATION: 2
+      SPECIALMOVE_ANIMATION_TIMEGAP: 0
+      useSound: 0
+      SPECIALMOVE_SOUNDPROFILE: {fileID: 0}
+      attachSoundToFigure: 0
+    - useFigure: 1
+      SPECIALMOVE_ANIMATION_TARGETED_PLAYER: 1
+      SPECIALMOVE_ANIMATION_TARGETED_SIGN: 3
+      useParticle: 1
+      SPECIALMOVE_ANIMATION: {fileID: 6810471105834413002, guid: 611d25b62f939dc44b73729527546da0, type: 3}
+      use_pos_mirror_effect_for_other_side: 1
+      use_rot_mirror_effect_for_other_side: 0
+      SPECIALMOVE_PARTICLE_ROOT: 2
+      SPECIALMOVE_ANIMATION_POSITION: {x: 0, y: 0, z: -100}
+      SPECIALMOVE_ANIMATION_SCALE_BY: {x: 80, y: 80, z: 80}
+      SPECIALMOVE_ANIMATION_ROTATION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVEMENT: 1
+      SPECIALMOVE_PARTICLE_FROM_ROOT: 0
+      SPECIALMOVE_PARTICLE_FROM_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVE_TIME: 0
+      SPECIALMOVE_PARTICLE_MOVE_TWEEN: 0
+      SPECIALMOVE_ANIMATION_FIGURE_ANIMATION: 1
+      FIGURE_ct_targetPosition: {x: 0, y: 250, z: -1000}
+      FIGURE_ct_targetScale: {x: 1, y: 1, z: 1}
+      FIGURE_ct_targetEuler: {x: -10, y: 0, z: 30}
+      FIGURE_ct_time: 1
+      FIGURE_ct_tweenType: 2
+      FIGURE_hoverDistance: -30
+      FIGURE_hoverTime: 2
+      FIGURE_hover_stayTime: 0
+      FIGURE_hover_swayMagnitude: 0
+      FIGURE_hover_swayTime: 0
+      FIGURE_stompHeight: 0
+      FIGURE_stompTime: 0
+      FIGURE_attackDistance: 0
+      FIGURE_attackTime: 0
+      FIGURE_shakeMagnitude: 0
+      FIGURE_shakeTime: 0
+      SPECIALMOVE_USE_SHAKE: 0
+      SPECIALMOVE_SHAKE_INTENSITY: 3
+      SPECIALMOVE_SHAKE_DURATION: 2
+      SPECIALMOVE_ANIMATION_TIMEGAP: 1.1
+      useSound: 0
+      SPECIALMOVE_SOUNDPROFILE: {fileID: 0}
+      attachSoundToFigure: 0
+  - editor_NodePosition: {x: 720, y: 100}
+    editor_NodeSize: {x: 520, y: 659}
+    description: Knight attacks
+    useStats: 0
+    SPECIALMOVE_TARGET_SIGN: 0
+    SPECIALMOVE_TARGET_PLAYER: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: 0
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations:
+    - useFigure: 1
+      SPECIALMOVE_ANIMATION_TARGETED_PLAYER: 1
+      SPECIALMOVE_ANIMATION_TARGETED_SIGN: 3
+      useParticle: 0
+      SPECIALMOVE_ANIMATION: {fileID: 198220379293217532, guid: d8f0099df63275647a8bcf646df1ca00, type: 3}
+      use_pos_mirror_effect_for_other_side: 0
+      use_rot_mirror_effect_for_other_side: 0
+      SPECIALMOVE_PARTICLE_ROOT: 1
+      SPECIALMOVE_ANIMATION_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_ANIMATION_SCALE_BY: {x: 30, y: 30, z: 30}
+      SPECIALMOVE_ANIMATION_ROTATION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVEMENT: 0
+      SPECIALMOVE_PARTICLE_FROM_ROOT: 0
+      SPECIALMOVE_PARTICLE_FROM_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVE_TIME: 0
+      SPECIALMOVE_PARTICLE_MOVE_TWEEN: 0
+      SPECIALMOVE_ANIMATION_FIGURE_ANIMATION: 1
+      FIGURE_ct_targetPosition: {x: 0, y: 600, z: -30}
+      FIGURE_ct_targetScale: {x: 1, y: 1, z: 1}
+      FIGURE_ct_targetEuler: {x: 40, y: 0, z: 0}
+      FIGURE_ct_time: 0.15
+      FIGURE_ct_tweenType: 24
+      FIGURE_hoverDistance: -100
+      FIGURE_hoverTime: 2
+      FIGURE_hover_stayTime: 0
+      FIGURE_hover_swayMagnitude: 0
+      FIGURE_hover_swayTime: 0
+      FIGURE_stompHeight: 0
+      FIGURE_stompTime: 0
+      FIGURE_attackDistance: 0
+      FIGURE_attackTime: 0
+      FIGURE_shakeMagnitude: 0
+      FIGURE_shakeTime: 0
+      SPECIALMOVE_USE_SHAKE: 0
+      SPECIALMOVE_SHAKE_INTENSITY: 3
+      SPECIALMOVE_SHAKE_DURATION: 2
+      SPECIALMOVE_ANIMATION_TIMEGAP: 0.1
+      useSound: 0
+      SPECIALMOVE_SOUNDPROFILE: {fileID: 0}
+      attachSoundToFigure: 0
+  - editor_NodePosition: {x: 1340, y: 100}
+    editor_NodeSize: {x: 520, y: 2199}
+    description: Player Opp deals 20 damage
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 0
+    SPECIALMOVE_TARGET_PLAYER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: -15
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    TIME_GAP_TO_NEXT: 0.1
+    SpecialAnimations:
+    - useFigure: 1
+      SPECIALMOVE_ANIMATION_TARGETED_PLAYER: 1
+      SPECIALMOVE_ANIMATION_TARGETED_SIGN: 3
+      useParticle: 0
+      SPECIALMOVE_ANIMATION: {fileID: 0}
+      use_pos_mirror_effect_for_other_side: 0
+      use_rot_mirror_effect_for_other_side: 0
+      SPECIALMOVE_PARTICLE_ROOT: 0
+      SPECIALMOVE_ANIMATION_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_ANIMATION_SCALE_BY: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_ANIMATION_ROTATION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVEMENT: 0
+      SPECIALMOVE_PARTICLE_FROM_ROOT: 0
+      SPECIALMOVE_PARTICLE_FROM_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVE_TIME: 0
+      SPECIALMOVE_PARTICLE_MOVE_TWEEN: 0
+      SPECIALMOVE_ANIMATION_FIGURE_ANIMATION: 2
+      FIGURE_ct_targetPosition: {x: 0, y: 0, z: 0}
+      FIGURE_ct_targetScale: {x: 1, y: 1, z: 1}
+      FIGURE_ct_targetEuler: {x: 0, y: 0, z: 0}
+      FIGURE_ct_time: 0.05
+      FIGURE_ct_tweenType: 2
+      FIGURE_hoverDistance: 0
+      FIGURE_hoverTime: 0
+      FIGURE_hover_stayTime: 0
+      FIGURE_hover_swayMagnitude: 0
+      FIGURE_hover_swayTime: 0
+      FIGURE_stompHeight: 0
+      FIGURE_stompTime: 0
+      FIGURE_attackDistance: 0
+      FIGURE_attackTime: 0
+      FIGURE_shakeMagnitude: 0
+      FIGURE_shakeTime: 0
+      SPECIALMOVE_USE_SHAKE: 0
+      SPECIALMOVE_SHAKE_INTENSITY: 5
+      SPECIALMOVE_SHAKE_DURATION: 2
+      SPECIALMOVE_ANIMATION_TIMEGAP: 0
+      useSound: 0
+      SPECIALMOVE_SOUNDPROFILE: {fileID: 0}
+      attachSoundToFigure: 0
+    - useFigure: 0
+      SPECIALMOVE_ANIMATION_TARGETED_PLAYER: 0
+      SPECIALMOVE_ANIMATION_TARGETED_SIGN: 0
+      useParticle: 1
+      SPECIALMOVE_ANIMATION: {fileID: 1111793306440779180, guid: 9be93845a739889489ea490826d67d18, type: 3}
+      use_pos_mirror_effect_for_other_side: 1
+      use_rot_mirror_effect_for_other_side: 0
+      SPECIALMOVE_PARTICLE_ROOT: 3
+      SPECIALMOVE_ANIMATION_POSITION: {x: 0, y: 1000, z: -500}
+      SPECIALMOVE_ANIMATION_SCALE_BY: {x: 60, y: 60, z: 60}
+      SPECIALMOVE_ANIMATION_ROTATION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVEMENT: 0
+      SPECIALMOVE_PARTICLE_FROM_ROOT: 0
+      SPECIALMOVE_PARTICLE_FROM_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVE_TIME: 0
+      SPECIALMOVE_PARTICLE_MOVE_TWEEN: 0
+      SPECIALMOVE_ANIMATION_FIGURE_ANIMATION: 0
+      FIGURE_ct_targetPosition: {x: 0, y: 0, z: 0}
+      FIGURE_ct_targetScale: {x: 0, y: 0, z: 0}
+      FIGURE_ct_targetEuler: {x: 0, y: 0, z: 0}
+      FIGURE_ct_time: 0
+      FIGURE_ct_tweenType: 0
+      FIGURE_hoverDistance: 0
+      FIGURE_hoverTime: 0
+      FIGURE_hover_stayTime: 0
+      FIGURE_hover_swayMagnitude: 0
+      FIGURE_hover_swayTime: 0
+      FIGURE_stompHeight: 0
+      FIGURE_stompTime: 0
+      FIGURE_attackDistance: 0
+      FIGURE_attackTime: 0
+      FIGURE_shakeMagnitude: 0
+      FIGURE_shakeTime: 0
+      SPECIALMOVE_USE_SHAKE: 1
+      SPECIALMOVE_SHAKE_INTENSITY: 5
+      SPECIALMOVE_SHAKE_DURATION: 2
+      SPECIALMOVE_ANIMATION_TIMEGAP: 1
+      useSound: 0
+      SPECIALMOVE_SOUNDPROFILE: {fileID: 0}
+      attachSoundToFigure: 0
+    - useFigure: 0
+      SPECIALMOVE_ANIMATION_TARGETED_PLAYER: 0
+      SPECIALMOVE_ANIMATION_TARGETED_SIGN: 0
+      useParticle: 1
+      SPECIALMOVE_ANIMATION: {fileID: 4642848129145531053, guid: 4f2852d41b2aad04f91b26075c5a173a, type: 3}
+      use_pos_mirror_effect_for_other_side: 1
+      use_rot_mirror_effect_for_other_side: 0
+      SPECIALMOVE_PARTICLE_ROOT: 3
+      SPECIALMOVE_ANIMATION_POSITION: {x: 0, y: 1000, z: -1000}
+      SPECIALMOVE_ANIMATION_SCALE_BY: {x: 200, y: 200, z: 200}
+      SPECIALMOVE_ANIMATION_ROTATION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVEMENT: 0
+      SPECIALMOVE_PARTICLE_FROM_ROOT: 0
+      SPECIALMOVE_PARTICLE_FROM_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVE_TIME: 0
+      SPECIALMOVE_PARTICLE_MOVE_TWEEN: 0
+      SPECIALMOVE_ANIMATION_FIGURE_ANIMATION: 0
+      FIGURE_ct_targetPosition: {x: 0, y: 0, z: 0}
+      FIGURE_ct_targetScale: {x: 0, y: 0, z: 0}
+      FIGURE_ct_targetEuler: {x: 0, y: 0, z: 0}
+      FIGURE_ct_time: 0
+      FIGURE_ct_tweenType: 0
+      FIGURE_hoverDistance: 0
+      FIGURE_hoverTime: 0
+      FIGURE_hover_stayTime: 0
+      FIGURE_hover_swayMagnitude: 0
+      FIGURE_hover_swayTime: 0
+      FIGURE_stompHeight: 0
+      FIGURE_stompTime: 0
+      FIGURE_attackDistance: 0
+      FIGURE_attackTime: 0
+      FIGURE_shakeMagnitude: 0
+      FIGURE_shakeTime: 0
+      SPECIALMOVE_USE_SHAKE: 1
+      SPECIALMOVE_SHAKE_INTENSITY: 5
+      SPECIALMOVE_SHAKE_DURATION: 2
+      SPECIALMOVE_ANIMATION_TIMEGAP: 0
+      useSound: 1
+      SPECIALMOVE_SOUNDPROFILE: {fileID: 11400000, guid: 9895f0f1d80c7d544aad59de530ed704, type: 2}
+      attachSoundToFigure: 0
+    - useFigure: 0
+      SPECIALMOVE_ANIMATION_TARGETED_PLAYER: 0
+      SPECIALMOVE_ANIMATION_TARGETED_SIGN: 0
+      useParticle: 1
+      SPECIALMOVE_ANIMATION: {fileID: 695575066966120518, guid: 9675dd7a6709e8e4fa46b4831ef702c0, type: 3}
+      use_pos_mirror_effect_for_other_side: 1
+      use_rot_mirror_effect_for_other_side: 1
+      SPECIALMOVE_PARTICLE_ROOT: 3
+      SPECIALMOVE_ANIMATION_POSITION: {x: 0, y: 800, z: -500}
+      SPECIALMOVE_ANIMATION_SCALE_BY: {x: 200, y: 200, z: 200}
+      SPECIALMOVE_ANIMATION_ROTATION: {x: -90, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVEMENT: 0
+      SPECIALMOVE_PARTICLE_FROM_ROOT: 0
+      SPECIALMOVE_PARTICLE_FROM_POSITION: {x: 0, y: 0, z: 0}
+      SPECIALMOVE_PARTICLE_MOVE_TIME: 0
+      SPECIALMOVE_PARTICLE_MOVE_TWEEN: 0
+      SPECIALMOVE_ANIMATION_FIGURE_ANIMATION: 0
+      FIGURE_ct_targetPosition: {x: 0, y: 0, z: 0}
+      FIGURE_ct_targetScale: {x: 0, y: 0, z: 0}
+      FIGURE_ct_targetEuler: {x: 0, y: 0, z: 0}
+      FIGURE_ct_time: 0
+      FIGURE_ct_tweenType: 0
+      FIGURE_hoverDistance: 0
+      FIGURE_hoverTime: 0
+      FIGURE_hover_stayTime: 0
+      FIGURE_hover_swayMagnitude: 0
+      FIGURE_hover_swayTime: 0
+      FIGURE_stompHeight: 0
+      FIGURE_stompTime: 0
+      FIGURE_attackDistance: 0
+      FIGURE_attackTime: 0
+      FIGURE_shakeMagnitude: 0
+      FIGURE_shakeTime: 0
+      SPECIALMOVE_USE_SHAKE: 1
+      SPECIALMOVE_SHAKE_INTENSITY: 5
+      SPECIALMOVE_SHAKE_DURATION: 2
+      SPECIALMOVE_ANIMATION_TIMEGAP: 0
+      useSound: 0
+      SPECIALMOVE_SOUNDPROFILE: {fileID: 0}
+      attachSoundToFigure: 0
+  - editor_NodePosition: {x: 1928, y: 100}
+    editor_NodeSize: {x: 520, y: 389}
+    description: Spade Opp deals 20 damage
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 2
+    SPECIALMOVE_TARGET_PLAYER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 3
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: -15
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    TIME_GAP_TO_NEXT: 0.1
+    SpecialAnimations: []
+  - editor_NodePosition: {x: 2505, y: 100}
+    editor_NodeSize: {x: 520, y: 389}
+    description: Club Opp deals 20 damage
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 3
+    SPECIALMOVE_TARGET_PLAYER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 3
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: -15
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    TIME_GAP_TO_NEXT: 0.1
+    SpecialAnimations: []
+  - editor_NodePosition: {x: 3162, y: 100}
+    editor_NodeSize: {x: 520, y: 440}
+    description: Club Opp deals 20 damage
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 1
+    SPECIALMOVE_TARGET_PLAYER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 3
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: -15
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    TIME_GAP_TO_NEXT: 0.1
+    SpecialAnimations: []
+  - editor_NodePosition: {x: 3162, y: 100}
+    editor_NodeSize: {x: 520, y: 440}
+    description: 
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 0
+    SPECIALMOVE_TARGET_PLAYER: 1
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: -15
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 2
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations: []

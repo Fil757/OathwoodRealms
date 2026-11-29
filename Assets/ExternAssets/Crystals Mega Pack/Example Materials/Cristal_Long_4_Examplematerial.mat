@@ -1,0 +1,160 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Cristal_Long_4_Examplematerial
+  m_Shader: {fileID: -6465566751694194690, guid: 8dcde74fa64a74643ae7be81c41b0938, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _EMISSION
+  m_LightmapFlags: 2
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses:
+  - MOTIONVECTORS
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Masks:
+        m_Texture: {fileID: 2800000, guid: 116a91c58b434ab4a90945556f7d29c9, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Normal:
+        m_Texture: {fileID: 2800000, guid: 69fae528e199586418989ab6e43bcc1f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMap:
+        m_Texture: {fileID: 2800000, guid: ffb982d91dbb83e4680cc7853b6a4351, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Normal_Map:
+        m_Texture: {fileID: 2800000, guid: 69fae528e199586418989ab6e43bcc1f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ParallaxTexture:
+        m_Texture: {fileID: 2800000, guid: caaa94f5faecebc4fac59ec25080d755, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Roughness_1:
+        m_Texture: {fileID: 2800000, guid: 3d239e6ba0e2458499969ff5d4548e7a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Roughness_Texture:
+        m_Texture: {fileID: 2800000, guid: 3d239e6ba0e2458499969ff5d4548e7a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_21e0d16826b940eba2e286c44a798d6c_Texture_1:
+        m_Texture: {fileID: 2800000, guid: e1f17db362ccaae44a030166c76cdfba, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_9474455dd8d84e7db9b9b13e1bd6d42c_Texture_1:
+        m_Texture: {fileID: 2800000, guid: a67558356f02b7245aca18a23e276160, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_ef1c985ad7d24ccebb05f7cf17a21199_Texture_1:
+        m_Texture: {fileID: 2800000, guid: 101dc0ce9dfe29b43a05c10fb953faf2, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_f8c141225f1c4e23939b2808056f456d_Texture_1:
+        m_Texture: {fileID: 2800000, guid: 523ea28afeb106c42a734e3d1a1554b1, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SmoothnessTexture:
+        m_Texture: {fileID: 2800000, guid: 24e58bd71af20d444b55bacbc7f9ba45, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Smoothness_Texture:
+        m_Texture: {fileID: 2800000, guid: 3d239e6ba0e2458499969ff5d4548e7a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AmbientOclusion: 1
+    - _Ambient_Oclusion: 1
+    - _Amplitude: 10
+    - _BUILTIN_QueueControl: -1
+    - _BUILTIN_QueueOffset: 0
+    - _DetailsIntensity: 1
+    - _EdgeIntensity: 0
+    - _Edge_Intensity: 1
+    - _Float: 1
+    - _FresnelActivated: 0
+    - _FresnelIntensity: 0
+    - _FresnelPower: 0
+    - _InteriorContrast: 1
+    - _InteriorIntensity: 1
+    - _LerpColorIntensity: 0
+    - _Metalic: 0
+    - _NormalIntensity: 1
+    - _NormalMask: 1
+    - _NormalStrength: 1
+    - _Normal_Intensity: 1
+    - _Parallax: 1
+    - _ParallaxFreselContrast: 1
+    - _ParallaxFreselPower: 1
+    - _ParallaxLOD: 0
+    - _ParallaxLODThreshold: 0
+    - _QueueControl: 0
+    - _QueueOffset: 0
+    - _Roughness: 0.75
+    - _Roughness_Intensity: 0
+    - _Smoothness: 0.7
+    - _Steps: 200
+    - _Strength: 4.91
+    m_Colors:
+    - _BaseColor: {r: 0.9137255, g: 0.6031686, b: 0.21960783, a: 0}
+    - _DetailsColor: {r: 0.34, g: 0.30552113, b: 0.08140843, a: 0}
+    - _EdgesColor: {r: 1.3361027, g: 1.4980392, b: 0.26666665, a: 0}
+    - _FresnelColor: {r: 0, g: 0, b: 0, a: 0}
+    - _InteriorColor: {r: 0.039546248, g: 0.039546248, b: 0.039546248, a: 1}
+    - _ParallaxTiling: {r: 1, g: 1, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!114 &3332274582525458072
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 639247ca83abc874e893eb93af2b5e44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 0
+--- !u!114 &7069734233674538537
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 10

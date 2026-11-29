@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 87a343faa03a8ff2a70e3dae45fe349a
+timeCreated: 1656522040
+TextureImporter:
+  serializedVersion: 4
+  bumpmap:
+    externalNormalMap: 1
+  textureType: 1
+  alphaUsage: 1
+AssetOrigin:
+  serializedVersion: 1
+  productId: 226391
+  packageName: Magic Accessories
+  packageVersion: 1.0
+  assetPath: Assets/3D Asset - Magic Accessories/Textures/Books_n.tga
+  uploadId: 510026

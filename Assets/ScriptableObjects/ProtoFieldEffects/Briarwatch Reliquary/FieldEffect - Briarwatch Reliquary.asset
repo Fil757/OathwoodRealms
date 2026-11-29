@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f83cd0819d1b370498912dab1cd4071a, type: 3}
+  m_Name: FieldEffect - Briarwatch Reliquary
+  m_EditorClassIdentifier: Assembly-CSharp::FieldCard
+  ID: Field - Briarwatch
+  Name: Briarwatch Reliquary
+  Cost: 20
+  Description: Whenever your opponent summons a figure, heal your Spade figure for 20 HP.
+  used_as_trap: 0
+  connection_to_figure_ID: 
+  ConditionBlock: {fileID: 11400000, guid: 6ddcd7c1d481430ab30f38f7828b2a5a, type: 2}
+  Response_Type: 0
+  Action: {fileID: 11400000, guid: 905127c4c82b4da19319ce7067a892a2, type: 2}
+  StatChange: {fileID: 0}
+  ReverseStatChange: {fileID: 0}
+  cristal_prefab: {fileID: 4877479113280282513, guid: f1ca3031ef4f44c096db8f55c80c1203, type: 3}
+  cristals_load_particle_index: 13
+  cristals_circle_particle_index: 14
+  artwork: {fileID: 21300000, guid: 58ac950836e046e2a889e8d32fd6e837, type: 3}

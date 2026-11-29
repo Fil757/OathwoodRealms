@@ -1,0 +1,190 @@
+{
+  "success": true,
+  "command": "recompile",
+  "data": {
+    "status": "completed",
+    "compiling": false,
+    "failed": false,
+    "compilationFailed": false,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\Sortify\\Sample\\SortifyCustomAttributeSample.cs(53,23): warning CS0108: 'SortifyCustomAttributeSample.tag' hides inherited member 'Component.tag'. Use the new keyword if hiding was intended.",
+        "file": "Assets\\Sortify\\Sample\\SortifyCustomAttributeSample.cs",
+        "line": 53,
+        "column": 23,
+        "code": "CS0108",
+        "message": "'SortifyCustomAttributeSample.tag' hides inherited member 'Component.tag'. Use the new keyword if hiding was intended."
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\ExternAssets\\HeroEditorWorkshop\\Common\\Scripts\\Utils\\TextureImporter.cs(23,13): warning CS0618: 'TextureImporter.spritePackingTag' is obsolete: 'Support for packing sprites through spritePackingTag has been removed. Please use SpriteAtlas instead.'",
+        "file": "Assets\\ExternAssets\\HeroEditorWorkshop\\Common\\Scripts\\Utils\\TextureImporter.cs",
+        "line": 23,
+        "column": 13,
+        "code": "CS0618",
+        "message": "'TextureImporter.spritePackingTag' is obsolete: 'Support for packing sprites through spritePackingTag has been removed. Please use SpriteAtlas instead.'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\Scripts\\DeckCardSystem\\SpellCaster.cs(13,41): warning CS0618: 'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'",
+        "file": "Assets\\Scripts\\DeckCardSystem\\SpellCaster.cs",
+        "line": 13,
+        "column": 41,
+        "code": "CS0618",
+        "message": "'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\Scripts\\DeckCardSystem\\FigureCaster.cs(56,39): warning CS0618: 'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'",
+        "file": "Assets\\Scripts\\DeckCardSystem\\FigureCaster.cs",
+        "line": 56,
+        "column": 39,
+        "code": "CS0618",
+        "message": "'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\Scripts\\DeckCardSystem\\DeckCardDisplay.cs(129,45): warning CS0618: 'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'",
+        "file": "Assets\\Scripts\\DeckCardSystem\\DeckCardDisplay.cs",
+        "line": 129,
+        "column": 45,
+        "code": "CS0618",
+        "message": "'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\Scripts\\DeckCardSystem\\DeckCardDisplay.cs(130,47): warning CS0618: 'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'",
+        "file": "Assets\\Scripts\\DeckCardSystem\\DeckCardDisplay.cs",
+        "line": 130,
+        "column": 47,
+        "code": "CS0618",
+        "message": "'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\Scripts\\FieldCardSystem\\FieldCardController_P2.cs(59,19): warning CS0618: 'Object.FindObjectsOfType<T>(bool)' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'",
+        "file": "Assets\\Scripts\\FieldCardSystem\\FieldCardController_P2.cs",
+        "line": 59,
+        "column": 19,
+        "code": "CS0618",
+        "message": "'Object.FindObjectsOfType<T>(bool)' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\Scripts\\FieldCardSystem\\FieldCardController.cs(59,19): warning CS0618: 'Object.FindObjectsOfType<T>(bool)' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'",
+        "file": "Assets\\Scripts\\FieldCardSystem\\FieldCardController.cs",
+        "line": 59,
+        "column": 19,
+        "code": "CS0618",
+        "message": "'Object.FindObjectsOfType<T>(bool)' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\Scripts\\DeckCardSystem\\CardFlightConfig.cs(197,27): warning CS0618: 'Object.FindObjectsOfType<T>(bool)' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'",
+        "file": "Assets\\Scripts\\DeckCardSystem\\CardFlightConfig.cs",
+        "line": 197,
+        "column": 27,
+        "code": "CS0618",
+        "message": "'Object.FindObjectsOfType<T>(bool)' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\Scripts\\FieldCardSystem\\FigureFieldCardConnector.cs(88,16): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'",
+        "file": "Assets\\Scripts\\FieldCardSystem\\FigureFieldCardConnector.cs",
+        "line": 88,
+        "column": 16,
+        "code": "CS0618",
+        "message": "'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\Scripts\\FieldCardSystem\\FigureFieldCardConnector.cs(99,16): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'",
+        "file": "Assets\\Scripts\\FieldCardSystem\\FigureFieldCardConnector.cs",
+        "line": 99,
+        "column": 16,
+        "code": "CS0618",
+        "message": "'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\Scripts\\Figure\\ClickableFigure.cs(127,27): warning CS0618: 'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'",
+        "file": "Assets\\Scripts\\Figure\\ClickableFigure.cs",
+        "line": 127,
+        "column": 27,
+        "code": "CS0618",
+        "message": "'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\Scripts\\GameSystem\\ArrayRefresher.cs(19,9): warning CS0618: 'PokerCard_Animation.RefreshFiguresFromScene_PC()' is obsolete: 'Use RefreshFiguresFromScene(PlayerSide side) instead.'",
+        "file": "Assets\\Scripts\\GameSystem\\ArrayRefresher.cs",
+        "line": 19,
+        "column": 9,
+        "code": "CS0618",
+        "message": "'PokerCard_Animation.RefreshFiguresFromScene_PC()' is obsolete: 'Use RefreshFiguresFromScene(PlayerSide side) instead.'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\Scripts\\GameSystem\\GameProcessController.cs(458,25): warning CS0618: 'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'",
+        "file": "Assets\\Scripts\\GameSystem\\GameProcessController.cs",
+        "line": 458,
+        "column": 25,
+        "code": "CS0618",
+        "message": "'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\Scripts\\Helper\\ParticleCleaner.cs(14,38): warning CS0618: 'Object.FindObjectsOfType<T>(bool)' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'",
+        "file": "Assets\\Scripts\\Helper\\ParticleCleaner.cs",
+        "line": 14,
+        "column": 38,
+        "code": "CS0618",
+        "message": "'Object.FindObjectsOfType<T>(bool)' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\Scripts\\SpecialMove\\SpecialMoveController.cs(65,27): warning CS0618: 'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'",
+        "file": "Assets\\Scripts\\SpecialMove\\SpecialMoveController.cs",
+        "line": 65,
+        "column": 27,
+        "code": "CS0618",
+        "message": "'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\Scripts\\DeckCardSystem\\DeckCardDisplay.cs(94,39): warning CS0414: The field 'DeckCardDisplay.mirrorRotateDuringFlight' is assigned but its value is never used",
+        "file": "Assets\\Scripts\\DeckCardSystem\\DeckCardDisplay.cs",
+        "line": 94,
+        "column": 39,
+        "code": "CS0414",
+        "message": "The field 'DeckCardDisplay.mirrorRotateDuringFlight' is assigned but its value is never used"
+      }
+    ],
+    "summary": {
+      "errors": 0,
+      "warnings": 17
+    }
+  },
+  "errors": [],
+  "warnings": [
+    "Assets\\Sortify\\Sample\\SortifyCustomAttributeSample.cs(53,23): 'SortifyCustomAttributeSample.tag' hides inherited member 'Component.tag'. Use the new keyword if hiding was intended.",
+    "Assets\\ExternAssets\\HeroEditorWorkshop\\Common\\Scripts\\Utils\\TextureImporter.cs(23,13): 'TextureImporter.spritePackingTag' is obsolete: 'Support for packing sprites through spritePackingTag has been removed. Please use SpriteAtlas instead.'",
+    "Assets\\Scripts\\DeckCardSystem\\SpellCaster.cs(13,41): 'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'",
+    "Assets\\Scripts\\DeckCardSystem\\FigureCaster.cs(56,39): 'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'",
+    "Assets\\Scripts\\DeckCardSystem\\DeckCardDisplay.cs(129,45): 'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'",
+    "Assets\\Scripts\\DeckCardSystem\\DeckCardDisplay.cs(130,47): 'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'",
+    "Assets\\Scripts\\FieldCardSystem\\FieldCardController_P2.cs(59,19): 'Object.FindObjectsOfType<T>(bool)' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'",
+    "Assets\\Scripts\\FieldCardSystem\\FieldCardController.cs(59,19): 'Object.FindObjectsOfType<T>(bool)' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'",
+    "Assets\\Scripts\\DeckCardSystem\\CardFlightConfig.cs(197,27): 'Object.FindObjectsOfType<T>(bool)' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'",
+    "Assets\\Scripts\\FieldCardSystem\\FigureFieldCardConnector.cs(88,16): 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'",
+    "Assets\\Scripts\\FieldCardSystem\\FigureFieldCardConnector.cs(99,16): 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'",
+    "Assets\\Scripts\\Figure\\ClickableFigure.cs(127,27): 'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'",
+    "Assets\\Scripts\\GameSystem\\ArrayRefresher.cs(19,9): 'PokerCard_Animation.RefreshFiguresFromScene_PC()' is obsolete: 'Use RefreshFiguresFromScene(PlayerSide side) instead.'",
+    "Assets\\Scripts\\GameSystem\\GameProcessController.cs(458,25): 'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'",
+    "Assets\\Scripts\\Helper\\ParticleCleaner.cs(14,38): 'Object.FindObjectsOfType<T>(bool)' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'",
+    "Assets\\Scripts\\SpecialMove\\SpecialMoveController.cs(65,27): 'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'",
+    "Assets\\Scripts\\DeckCardSystem\\DeckCardDisplay.cs(94,39): The field 'DeckCardDisplay.mirrorRotateDuringFlight' is assigned but its value is never used"
+  ]
+}

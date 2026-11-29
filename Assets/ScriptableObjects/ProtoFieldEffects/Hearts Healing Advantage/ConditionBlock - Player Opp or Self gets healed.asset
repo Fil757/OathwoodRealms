@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91ed2bab5d9c02b4eaa5da32b7282ae7, type: 3}
+  m_Name: ConditionBlock - Player Opp or Self gets healed
+  m_EditorClassIdentifier: Assembly-CSharp::ConditionBlock
+  Is_pure_stat_validaton: 0
+  Groups:
+  - InGroupOperator: 1
+    Items:
+    - {fileID: 11400000, guid: 94db003ae68d5264285ab506f9d6e84f, type: 2}
+    - {fileID: 11400000, guid: 395165730fcb051468c49e02008e8d6c, type: 2}
+  GroupConnectors: 

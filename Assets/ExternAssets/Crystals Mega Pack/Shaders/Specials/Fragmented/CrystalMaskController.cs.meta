@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: dfd1d791db73aaa42bdd01b6e8f07e94
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 281049
+  packageName: Magic Cristal Mega Pack
+  packageVersion: 1.0
+  assetPath: Assets/Crystals Mega Pack/Shaders/Specials/Fragmented/CrystalMaskController.cs
+  uploadId: 678662
