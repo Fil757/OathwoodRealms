@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class TurnManager : MonoBehaviour
@@ -30,6 +31,16 @@ public class TurnManager : MonoBehaviour
     public GameObject current_figure_P1;
     public GameObject current_figure_P2;
 
+    public GameObject current_token_P1;
+    public GameObject current_token_P2;
+    public List<GameObject> current_tokens_P1 = new List<GameObject>();
+
+    public enum TokenSpend { None, Mana, Health }
+    [Tooltip("Figure selected by the last confirmed P1 token spend.")]
+    public GameObject chosen_by_token_figure_P1;
+    public TokenSpend chosen_token_spend_P1;
+    public GameObject manual_attack_target_P1;
+
     // Aktuelles Target der Figur
     public GameObject current_figures_target_P1;
     public GameObject current_figures_target_P2;
@@ -59,6 +70,16 @@ public class TurnManager : MonoBehaviour
     private bool _refreshScheduled;
 
     public GameObject fullRayCastBlocker;
+    [SerializeField] private GameObject handRaycastBlocker;
+
+    internal bool CanUseP1Hand => CanUseP1Board && !GuardTokenActionPanel.IsChoosingFigure;
+
+    internal bool CanUseP1Board => activePlayer == "P1" &&
+        (!fullRayCastBlocker || !fullRayCastBlocker.activeInHierarchy) &&
+        (!handRaycastBlocker || !handRaycastBlocker.activeInHierarchy) &&
+        (!FieldTargetSelectionMenu.Instance || !FieldTargetSelectionMenu.Instance.IsOpen) &&
+        (!GameOverController.current || !GameOverController.current.HasEnded) &&
+        (!GameProcessController.instance || GameProcessController.instance.P1HandInputEnabled);
 
     // --- ADD: Action Lock ---
     [Header("Action Lock")]
@@ -763,6 +784,7 @@ public class TurnManager : MonoBehaviour
         if (P2_hasZeroCards()){GameOverController.current.TriggerGameOver("P2"); return;}
 
         SetHandRaycast("P1-Hand", true, "P1");
+        ResetGuardTokensForActivePlayer();
 
         // P2 -> P1 : P1 Traps ticken runter (genau 1x)
         TickDownTraps(P1_Traps);
@@ -790,6 +812,7 @@ public class TurnManager : MonoBehaviour
         if (P1_hasZeroCards()){GameOverController.current.TriggerGameOver("P1"); return;}
 
         SetHandRaycast("P1-Hand", false, "P2");
+        ResetGuardTokensForActivePlayer();
 
         // P1 -> P2 : P2 Traps ticken runter (genau 1x)
         TickDownTraps(P2_Traps);
@@ -798,6 +821,20 @@ public class TurnManager : MonoBehaviour
         SetCardFlyCentralPoint("GUI-P2-Central-Point");
 
         fullRayCastBlocker.SetActive(true);
+    }
+
+    private void ResetGuardTokensForActivePlayer()
+    {
+        GuardTokenActionPanel.Close();
+        FigureButtons.Current?.DeactivateButtons();
+        manual_attack_target_P1 = null;
+        if (activePlayer == "P1") PlayerBaseController.current?.ResetGuardTokenSummonsP1();
+        string containerName = activePlayer + "_GuardTokens";
+        foreach (var token in FindObjectsByType<DisplayGuardToken>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (token.transform.parent && token.transform.parent.name == containerName)
+                token.ResetForTurn();
+        }
     }
 
     private bool P1_hasZeroCards()

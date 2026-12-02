@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a1f36652444a164284fe5646593662f, type: 3}
+  m_Name: Eternal Winter
+  m_EditorClassIdentifier: Assembly-CSharp::SpecialMove
+  mode: 1
+  presentation:
+    theme: {fileID: 11400000, guid: 3b152924ac3e403abc80db2cee1366d1, type: 2}
+    cinematicIntroduction: 1
+    introDuration: 0.65
+    portraitAnimation: 2
+    cameraEffect: 1
+    activationSound: {fileID: 11400000, guid: 92384a4b3bdc221499dc379d269667ca, type: 2}
+    impactSound: {fileID: 11400000, guid: 92384a4b3bdc221499dc379d269667ca, type: 2}
+    screenShake: 1
+    sequence:
+    - pattern: 7
+      target: 6
+      apparition: {fileID: 0}
+      sign: 0
+      themeOverride: {fileID: 0}
+      overrideColors: 0
+      primary: {r: 1.0000, g: 1.0000, b: 1.0000, a: 1}
+      secondary: {r: 1.0000, g: 1.0000, b: 1.0000, a: 1}
+      delay: 0
+      duration: 0.54
+      scale: 1.3
+      intensity: 1
+      opacity: 1
+      particles: 10
+      playImpactSound: 0
+    - pattern: 8
+      target: 5
+      apparition: {fileID: 0}
+      sign: 0
+      themeOverride: {fileID: 0}
+      overrideColors: 0
+      primary: {r: 1.0000, g: 1.0000, b: 1.0000, a: 1}
+      secondary: {r: 1.0000, g: 1.0000, b: 1.0000, a: 1}
+      delay: 0
+      duration: 0.32
+      scale: 1
+      intensity: 1
+      opacity: 1
+      particles: 10
+      playImpactSound: 1
+    previewFigure: {fileID: 11400000, guid: 42bd7cc2566edfd4680f29fc7ddae400, type: 2}
+  SPECIALMOVE_ID: MOD_ETERNAL_WINTER
+  SPECIALMOVE_TITLE: Eternal Winter
+  SPECIALMOVE_DESCRIPTION: Each opposing figure loses 7 mana.
+  SPECIALMOVE_LOAD_COST: 18
+  SPECIALMOVE_SOUND: {fileID: 0}
+  MakeSenseEvaluation_Block: {fileID: 11400000, guid: 90b1c51bd048e1248ad558c5aae68e1a, type: 2}
+  Stats:
+  - useStats: 1
+    SPECIALMOVE_TARGET_PLAYER: 2
+    SPECIALMOVE_TARGET_SIGN: 1
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 3
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: -7
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations: []
+  - useStats: 1
+    SPECIALMOVE_TARGET_PLAYER: 2
+    SPECIALMOVE_TARGET_SIGN: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 3
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: -7
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations: []
+  - useStats: 1
+    SPECIALMOVE_TARGET_PLAYER: 2
+    SPECIALMOVE_TARGET_SIGN: 3
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 3
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: -7
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations: []

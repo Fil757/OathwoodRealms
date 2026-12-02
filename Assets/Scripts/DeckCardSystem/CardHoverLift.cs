@@ -3,14 +3,12 @@ using UnityEngine.EventSystems;
 using System.Collections;
 
 /// <summary>
-/// UltraSimpleCardHover
-/// ---------------------------
 /// - OnPointerEnter: Karte leicht nach oben + skaliert.
 /// - OnPointerExit: Zurück in Ausgangsposition/-scale.
 /// - Keine Drag-Unterstützung, kein Layout-/Sorting-Gefummel.
 /// </summary>
 [RequireComponent(typeof(RectTransform))]
-public class UltraSimpleCardHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class CardHoverLift : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [Header("Referenzen")]
     [Tooltip("UI-Element, das bewegt wird. Wenn leer, wird das eigene RectTransform verwendet.")]
@@ -38,10 +36,12 @@ public class UltraSimpleCardHover : MonoBehaviour, IPointerEnterHandler, IPointe
 
     private Coroutine animCo;
     private bool isHovered;
+    private bool inFlight;
 
     private void Awake()
     {
         rt = GetComponent<RectTransform>();
+        if (!visual) visual = TCG.DeckCardDisplay.FrontOf(rt) as RectTransform;
         if (!visual) visual = rt;
 
         rootCanvas = GetComponentInParent<Canvas>();
@@ -57,9 +57,35 @@ public class UltraSimpleCardHover : MonoBehaviour, IPointerEnterHandler, IPointe
         restScale = visual.localScale;
     }
 
+    private void OnDisable()
+    {
+        if (animCo != null) StopCoroutine(animCo);
+        if (visual && (animCo != null || isHovered))
+        {
+            visual.anchoredPosition = restPos;
+            visual.localScale = restScale;
+        }
+        animCo = null;
+        isHovered = inFlight = false;
+    }
+
+    internal void ReleaseForFlight()
+    {
+        inFlight = true;
+        if (!isHovered && animCo == null) return;
+        isHovered = false;
+        if (visual != rt)
+            StartAnim(restPos, restScale);
+        else if (animCo != null)
+        {
+            StopCoroutine(animCo);
+            animCo = null;
+        }
+    }
+
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (isHovered) return;
+        if (inFlight || isHovered) return;
         isHovered = true;
 
         AudioManager.Instance?.PlaySFX2D("Hover_Card");
@@ -97,7 +123,8 @@ public class UltraSimpleCardHover : MonoBehaviour, IPointerEnterHandler, IPointe
         {
             time += Time.unscaledDeltaTime;
             float t = Mathf.Clamp01(time / duration);
-            float e = 1f - (1f - t) * (1f - t); // easeOutQuad
+            float remaining = 1f - t;
+            float e = 1f - remaining * remaining * remaining;
 
             Vector2 pos = Vector2.LerpUnclamped(startPos, targetPos, e);
 
@@ -110,7 +137,8 @@ public class UltraSimpleCardHover : MonoBehaviour, IPointerEnterHandler, IPointe
             }
 
             visual.anchoredPosition = pos;
-            visual.localScale = Vector3.LerpUnclamped(startScale, targetScale, e);
+            float scaleEase = isHovered ? e + 0.85f * t * remaining * remaining : e;
+            visual.localScale = Vector3.LerpUnclamped(startScale, targetScale, scaleEase);
 
             yield return null;
         }

@@ -42,6 +42,16 @@ public class SpecialMoveController : MonoBehaviour
     private EffectFeedbackUI.OverlaySettings karteneinblendung = new EffectFeedbackUI.OverlaySettings();
     public EffectFeedbackUI.OverlaySettings CardOverlay => karteneinblendung;
 
+    [Header("Zauberkarten beim Ausspielen")]
+    [Tooltip("Farb- und Soundprofil für Zauberkarten ohne eigenes Spell Cast Style.")]
+    [SerializeField] private TCG.SpellCastStyle defaultSpellCastStyle;
+
+    [Header("Modular special move presentation")]
+    public MovePlayback modularPlayback = MovePlayback.Full;
+    [Range(0.25f, 4f)] public float modularPlaybackSpeed = 1f;
+    private ModularMovePlayer modularPlayer;
+    private ModularMovePlayer introPlayer;
+
     [Header("Globaler Bezugs-Punkt")]
     [Tooltip("Alle Zielpositionen (Figur & Partikel) werden als Offset relativ zu diesem Transform interpretiert.")]
     public Transform PointZero;
@@ -114,11 +124,14 @@ public class SpecialMoveController : MonoBehaviour
         SpawnAndRun(move, null, owner, owner);
     }
 
-    internal SpecialMoveRunner PlaySelectionMove(SpecialMove move, SpecialMoveRunner parent)
+    internal void PlaySummonMove(SpecialMove move, ActiveSide owner, Figure figure)
+        => SpawnAndRun(move, null, owner, owner, visualFigure: figure);
+
+    internal SpecialMoveRunner PlayLinkedMove(SpecialMove move, SpecialMoveRunner parent, bool sequenceMember)
     {
         if (!parent) return null;
         return SpawnAndRun(move, null, parent.sourceOwner, parent.activeSide,
-            sourceSpell: parent.SourceSpell, parentRunner: parent);
+            sourceSpell: parent.SourceSpell, parentRunner: parent, sequenceMember: sequenceMember);
     }
 
     // Existing stat/animation steps can use a different perspective from the card's owner.
@@ -128,7 +141,8 @@ public class SpecialMoveController : MonoBehaviour
         if (!move) return;
         var perspective = statPerspective ?? activeSide;
         SpawnAndRun(move, null, owner, perspective, () =>
-            EffectFeedbackUI.Record(source, sourceFigure, owner, kind, isReverse, move, perspective));
+            EffectFeedbackUI.Record(source, sourceFigure, owner, kind, isReverse, move, perspective),
+            visualFigure: sourceFigure);
     }
 
     /// <summary>
@@ -191,6 +205,14 @@ public class SpecialMoveController : MonoBehaviour
         TCG.DeckCardDisplay flight = null)
     {
         if (!move) return;
+
+        var castStyle = sourceSpell && sourceSpell.spellCastStyle ? sourceSpell.spellCastStyle : defaultSpellCastStyle;
+        if (castStyle)
+        {
+            // A presentation failure must not consume a paid spell without resolving it.
+            try { castStyle.Play(Central_Effect_Position ? Central_Effect_Position.transform : null); }
+            catch (System.Exception exception) { Debug.LogException(exception, this); }
+        }
 
         // API-CALL an den FieldCardController (FIX: 2. if war bei dir falsch kopiert)
         if (owner == ActiveSide.P1)
@@ -294,7 +316,8 @@ public class SpecialMoveController : MonoBehaviour
     /// </summary>
     private SpecialMoveRunner SpawnAndRun(SpecialMove move, GameObject caster, ActiveSide owner, ActiveSide perspective,
         System.Action onEffectStarted = null, System.Action onFinished = null, TCG.DeckCard sourceSpell = null,
-        TCG.DeckCardDisplay flight = null, SpecialMoveRunner parentRunner = null)
+        TCG.DeckCardDisplay flight = null, SpecialMoveRunner parentRunner = null, Figure visualFigure = null,
+        bool sequenceMember = false)
     {
         if (!move) return null;
 
@@ -316,6 +339,9 @@ public class SpecialMoveController : MonoBehaviour
         runner.sourceOwner = owner;
         runner.SourceSpell = sourceSpell;
         runner.SourceSpellFlight = parentRunner ? parentRunner.SourceSpellFlight : flight;
+        runner.SourceCaster = parentRunner ? parentRunner.SourceCaster : caster;
+        runner.VisualFigure = parentRunner ? parentRunner.VisualFigure : visualFigure;
+        runner.SequenceMember = sequenceMember;
         runner.MoveToPlay = move;
         runner.OnEffectStarted = onEffectStarted;
 
@@ -340,9 +366,8 @@ public class SpecialMoveController : MonoBehaviour
         runner.euleroffset_extraoffset_y = this.euleroffset_extraoffset_y;
         runner.euleroffset_extraoffset_z = this.euleroffset_extraoffset_z;
 
-        // Optional: Sound des SpecialMoves abspielen
-        if (move.SPECIALMOVE_SOUND != null && SoundProfileController.current != null)
-            SoundProfileController.current.PlaySound(move.SPECIALMOVE_SOUND);
+        runner.PresentationController = this;
+        runner.IsLinkedMove = parentRunner != null;
 
         // The caster stays locked while the runner is waiting for a target selection.
         runner.OnFinished = () =>
@@ -355,6 +380,48 @@ public class SpecialMoveController : MonoBehaviour
         // Start
         runner.Begin();
         return runner;
+    }
+
+    internal IEnumerable PlayIntroduction(SpecialMoveRunner runner)
+    {
+        var intro = runner.MoveToPlay.IntroSettings;
+        if (intro == null || !intro.cinematicIntroduction || (intro.skipWhenLinked && runner.IsLinkedMove)) yield break;
+        if (intro is CustomFigureIntro custom && !custom.showWithoutFigure && !runner.SourceCaster && !runner.VisualFigure)
+            yield break;
+        // The intro layer stays reserved until the portrait finishes, even after its move has started.
+        while (this && isActiveAndEnabled && modularPlayback == MovePlayback.Full && introPlayer && introPlayer.IsPlaying)
+            yield return null;
+        if (!this || !isActiveAndEnabled || modularPlayback != MovePlayback.Full) yield break;
+        var view = StartPresentation(runner, ref introPlayer, true);
+        runner.Introduction = view;
+        while (view?.parent != null && view.WaitingForMoveStart) yield return null;
+    }
+
+    internal void StartMoveFeedback(SpecialMoveRunner runner)
+    {
+        var move = runner.MoveToPlay;
+        if (move.IsModular())
+        {
+            if (isActiveAndEnabled && modularPlayback != MovePlayback.Off && move.presentation != null)
+                StartPresentation(runner, ref modularPlayer, false);
+        }
+        else if (move.SPECIALMOVE_SOUND && SoundProfileController.current)
+            SoundProfileController.current.PlaySound(move.SPECIALMOVE_SOUND);
+    }
+
+    private ModularMoveView StartPresentation(SpecialMoveRunner runner, ref ModularMovePlayer player, bool introLayer)
+    {
+        try
+        {
+            if (!player) player = ModularMovePlayer.Create(this, introLayer);
+            return player ? player.Play(runner.MoveToPlay, runner) : null;
+        }
+        catch (System.Exception exception)
+        {
+            if (player) player.gameObject.SetActive(false);
+            Debug.LogException(exception, this);
+            return null;
+        }
     }
 
     #endregion

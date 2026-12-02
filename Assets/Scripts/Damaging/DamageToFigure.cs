@@ -79,7 +79,11 @@ public class DamageToFigure : MonoBehaviour
     /// <summary>
     /// Haupt-API: Schaden anwenden, Trefferfeedback, Healthbar-Update, Kill bei HP <= 0.
     /// </summary>
-    public void ApplyDamage(GameObject defender, int damage)
+    public void ApplyDamage(GameObject defender, int damage) => ApplyDamage(defender, damage, null);
+
+    internal delegate void FigureImpact(Display_Figure defender, bool defending, int damage, int remainingHP);
+
+    internal void ApplyDamage(GameObject defender, int damage, FigureImpact showDuelImpact)
     {
         if (defender == null) return;
 
@@ -120,19 +124,27 @@ public class DamageToFigure : MonoBehaviour
             }
         }
 
-        // === Trefferfeedback (3D-Shake) ===
-        GameObject model3D = defender.transform.Find("Model/3D-Model")?.gameObject;
-        if (model3D != null)
+        int newHp = Mathf.Max(0, hpCurrent - givenDamage);
+        if (showDuelImpact != null)
         {
-            GetShakeSettingsForDefender(defender, out float d, out float m);
-            AnimateDamageToModel3D(model3D, d, m);
+            // Supply the outcome already resolved here, including a complete block.
+            try { showDuelImpact(figureScript, isDef, givenDamage, newHp); }
+            catch (System.Exception error) { Debug.LogException(error, defender); }
+        }
+        else
+        {
+            Transform model3D = defender.transform.Find("Model/3D-Model");
+            if (model3D)
+            {
+                GetShakeSettingsForDefender(defender, out float d, out float m);
+                AnimateDamageToModel3D(model3D.gameObject, d, m);
+            }
         }
 
         // PopUp für den Treffer (zeigt eingehenden Angriffswert an)
         PopUp.current?.FigurePopUp("Damage", givenDamage, defender);
 
         // === Health anwenden & clampen ===
-        int newHp = Mathf.Max(0, hpCurrent - givenDamage);
         figureScript.FIGURE_HEALTH = newHp;
 
         // === Healthbar animieren/updaten ===
@@ -301,8 +313,8 @@ public class DamageToFigure : MonoBehaviour
             float progress = Mathf.Clamp01(elapsed / duration);
             float damper = 1f - progress;
 
-            float ox = (Random.value * 2f - 1f) * magnitude * damper;
-            float oy = (Random.value * 2f - 1f) * magnitude * damper;
+            float ox = Mathf.Cos(elapsed * 64f) * magnitude * damper * damper;
+            float oy = -0.55f * Mathf.Sin(elapsed * 87f) * magnitude * damper;
             float oz = (Random.value * 2f - 1f) * magnitude * 0.5f * damper;
 
             t.localPosition = original + new Vector3(ox, oy, oz);

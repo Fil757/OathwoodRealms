@@ -40,6 +40,7 @@ public class PlayerDeck : MonoBehaviour
     [Header("Deck Count UI")]
     [Tooltip("TMP Text, das die verbleibenden Karten im Deck anzeigt.")]
     public TMP_Text deckCountText;
+    [SerializeField] private TMP_Text mirrorDeckCountText;
 
     [Tooltip("Optionaler Prefix, z.B. 'Deck: '")]
     public string deckCountPrefix = "Deck: ";
@@ -193,10 +194,12 @@ public class PlayerDeck : MonoBehaviour
 
     public void UpdateDeckCountUI()
     {
-        if (!deckCountText) return;
+        if (!deckCountText && !mirrorDeckCountText) return;
 
         int count = (deckCards != null) ? deckCards.Count : 0;
-        deckCountText.text = deckCountPrefix + count.ToString();
+        string label = deckCountPrefix + count.ToString();
+        if (deckCountText) deckCountText.text = label;
+        if (mirrorDeckCountText) mirrorDeckCountText.text = label;
     }
 
     #region Deck Source API
@@ -421,7 +424,9 @@ public class PlayerDeck : MonoBehaviour
         ApplyLayerForHand(instNormal, playerHand);
 
         // Visual/BackFrame umschalten für "offen"
-        SetCardFace(instNormal, faceUp: true);
+        DeckCardDisplay.SetFace(instNormal.transform, true);
+        if (playerHand.name == "P1-Hand" && instNormal.TryGetComponent(out DeckCardDisplay display))
+            display.ShowHandFeedback(playerHand);
 
         // 2) Gespiegelte Karte (verdeckt) in playerHand_mirror
         if (instMirror)
@@ -435,7 +440,7 @@ public class PlayerDeck : MonoBehaviour
             ApplyLayerForHand(instMirror, playerHand_mirror);
 
             // Visual/BackFrame umschalten für "verdeckt"
-            SetCardFace(instMirror, faceUp: false);
+            DeckCardDisplay.SetFace(instMirror.transform, false);
 
             // Mirror-Layer anwenden (rekursiv)
             if (applyMirrorLayer && _mirrorLayer != -1)
@@ -540,6 +545,12 @@ public class PlayerDeck : MonoBehaviour
     }
 
     public void ReOrderCards() => ReflowNow(true);
+
+    internal void ReflowAfterDeparture(Transform previousParent)
+    {
+        if (previousParent && (previousParent == playerHand || previousParent == playerHand_mirror))
+            ReflowInternalForHand((RectTransform)previousParent, animate, _newCards);
+    }
 
     public void ShuffleDeck()
     {
@@ -689,6 +700,7 @@ public class PlayerDeck : MonoBehaviour
                 Quaternion startRot = rt.localRotation;
                 Vector3 startScaleV = rt.localScale;
                 Vector3 endScaleV = Vector3.one;
+                bool settleDrawScale = newCards != null && newCards.Contains(rt);
 
                 var descr = LeanTween.value(rt.gameObject, 0f, 1f, animDuration)
                     .setEase(easeType)
@@ -707,7 +719,7 @@ public class PlayerDeck : MonoBehaviour
                             rt.localPosition = lp;
                         }
 
-                        if (newCards != null && newCards.Contains(rt))
+                        if (settleDrawScale)
                             rt.localScale = Vector3.LerpUnclamped(startScaleV, endScaleV, e);
                     })
                     .setOnComplete(() =>
@@ -716,7 +728,7 @@ public class PlayerDeck : MonoBehaviour
                         rt.localRotation = targetRot;
                         var lp = rt.localPosition; lp.z = targetZ; rt.localPosition = lp;
 
-                        if (newCards != null && newCards.Contains(rt))
+                        if (settleDrawScale)
                             rt.localScale = Vector3.one;
 
                         _layoutTweenId.Remove(rt);
@@ -760,19 +772,6 @@ public class PlayerDeck : MonoBehaviour
             lp.z = baseZ;
             rt.localPosition = lp;
         }
-    }
-
-    /// <summary>
-    /// Schaltet die Kinder "Visual" und "BackFrame" je nach faceUp um.
-    /// </summary>
-    private void SetCardFace(GameObject cardRoot, bool faceUp)
-    {
-        if (!cardRoot) return;
-        Transform visual = cardRoot.transform.Find("Visual");
-        Transform back = cardRoot.transform.Find("BackFrame");
-
-        if (visual) visual.gameObject.SetActive(faceUp);
-        if (back) back.gameObject.SetActive(!faceUp);
     }
 
     /// <summary>
@@ -821,7 +820,7 @@ public class PlayerDeck : MonoBehaviour
         return fallback;
     }
 
-    private void CancelLayoutTween(RectTransform rt)
+    internal void CancelLayoutTween(RectTransform rt)
     {
         if (rt == null) return;
         if (_layoutTweenId.TryGetValue(rt, out int id))

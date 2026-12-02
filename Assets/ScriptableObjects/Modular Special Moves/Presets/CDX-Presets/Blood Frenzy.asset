@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a1f36652444a164284fe5646593662f, type: 3}
+  m_Name: Blood Frenzy
+  m_EditorClassIdentifier: Assembly-CSharp::SpecialMove
+  mode: 1
+  presentation:
+    theme: {fileID: 11400000, guid: 1e1397a00bf94e09bc850babd7f8a003, type: 2}
+    cinematicIntroduction: 1
+    introDuration: 0.65
+    portraitAnimation: 2
+    cameraEffect: 1
+    activationSound: {fileID: 11400000, guid: 92384a4b3bdc221499dc379d269667ca, type: 2}
+    impactSound: {fileID: 11400000, guid: 26a74f63ebb0b6240bb0e89064efdc9c, type: 2}
+    screenShake: 2
+    sequence:
+    - pattern: 4
+      target: 0
+      apparition: {fileID: 0}
+      sign: 0
+      themeOverride: {fileID: 0}
+      overrideColors: 0
+      primary: {r: 1.0000, g: 1.0000, b: 1.0000, a: 1}
+      secondary: {r: 1.0000, g: 1.0000, b: 1.0000, a: 1}
+      delay: 0
+      duration: 0.23
+      scale: 1
+      intensity: 1
+      opacity: 1
+      particles: 10
+      playImpactSound: 0
+    - pattern: 0
+      target: 3
+      apparition: {fileID: 0}
+      sign: 0
+      themeOverride: {fileID: 11400000, guid: ea727aa3a1194ac0ad39e2f406ac1dec, type: 2}
+      overrideColors: 0
+      primary: {r: 1.0000, g: 1.0000, b: 1.0000, a: 1}
+      secondary: {r: 1.0000, g: 1.0000, b: 1.0000, a: 1}
+      delay: 0
+      duration: 0.29
+      scale: 1
+      intensity: 1
+      opacity: 1
+      particles: 10
+      playImpactSound: 0
+    - pattern: 1
+      target: 3
+      apparition: {fileID: 0}
+      sign: 0
+      themeOverride: {fileID: 11400000, guid: ea727aa3a1194ac0ad39e2f406ac1dec, type: 2}
+      overrideColors: 0
+      primary: {r: 1.0000, g: 1.0000, b: 1.0000, a: 1}
+      secondary: {r: 1.0000, g: 1.0000, b: 1.0000, a: 1}
+      delay: 0
+      duration: 0.24
+      scale: 1
+      intensity: 1
+      opacity: 1
+      particles: 10
+      playImpactSound: 1
+    - pattern: 10
+      target: 2
+      apparition: {fileID: 0}
+      sign: 0
+      themeOverride: {fileID: 0}
+      overrideColors: 0
+      primary: {r: 1.0000, g: 1.0000, b: 1.0000, a: 1}
+      secondary: {r: 1.0000, g: 1.0000, b: 1.0000, a: 1}
+      delay: 0
+      duration: 0.21
+      scale: 1
+      intensity: 1
+      opacity: 1
+      particles: 10
+      playImpactSound: 0
+    previewFigure: {fileID: 11400000, guid: 216f8513eb2fce04e833aa89dbc9cc42, type: 2}
+  SPECIALMOVE_ID: MOD_BLOOD_FRENZY
+  SPECIALMOVE_TITLE: Blood Frenzy
+  SPECIALMOVE_DESCRIPTION: Lose 5 base health and deal 20 damage to the opposing base.
+  SPECIALMOVE_LOAD_COST: 18
+  SPECIALMOVE_SOUND: {fileID: 0}
+  MakeSenseEvaluation_Block: {fileID: 11400000, guid: b25164a00218c3542a282cb26a7409f1, type: 2}
+  Stats:
+  - useStats: 1
+    SPECIALMOVE_TARGET_PLAYER: 1
+    SPECIALMOVE_TARGET_SIGN: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: -5
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations: []
+  - useStats: 1
+    SPECIALMOVE_TARGET_PLAYER: 2
+    SPECIALMOVE_TARGET_SIGN: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: -20
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations: []

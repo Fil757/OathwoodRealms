@@ -7,7 +7,6 @@ public class CameraShake : MonoBehaviour
 
     [Header("UI/Canvas, die gemeinsam 'als Kamera' wackeln")]
     [SerializeField] RectTransform[] targetCanvases; // mehrere Canvases im Inspector zuweisen
-    private Vector3[] originalLocalPositions;
 
     [System.Serializable]
     public struct ExtraFollower
@@ -20,137 +19,100 @@ public class CameraShake : MonoBehaviour
 
     [Header("Objekte, die synchron zum Canvas-Offset wackeln")]
     [SerializeField] ExtraFollower[] extraObjects;
-    private Vector3[] extraOriginalLocalPositions;
 
-    void Awake()
+    [Header("Trefferimpuls")]
+    [Min(0f)] public float impactDuration = 0.19f;
+    [Min(0f)] public float impactMagnitude = 9f;
+
+    private Coroutine activeShake;
+    private bool presentationOnly;
+    private int impulseIndex;
+    private OffsetState[] canvasOffsets;
+    private OffsetState[] followerOffsets;
+
+    // A layout or intro can move a target while a shake is active. Remove our old
+    // offset only if that target still has the position we wrote last frame.
+    private struct OffsetState
     {
-        current = this;
+        private Vector3 lastPosition;
+        private Vector3 applied;
+
+        public void Set(Transform target, Vector3 offset)
+        {
+            if (!target) return;
+            Vector3 origin = target.localPosition;
+            if (origin == lastPosition) origin -= applied;
+            lastPosition = origin + offset;
+            target.localPosition = lastPosition;
+            applied = offset;
+        }
     }
 
-    void OnEnable()
-    {
-        // Canvas-Originalpositionen puffern
-        if (targetCanvases != null && targetCanvases.Length > 0)
-        {
-            originalLocalPositions = new Vector3[targetCanvases.Length];
-            for (int i = 0; i < targetCanvases.Length; i++)
-                if (targetCanvases[i] != null)
-                    originalLocalPositions[i] = targetCanvases[i].localPosition;
-        }
+    private void Awake() => current = this;
 
-        // Extra-Objekt-Originalpositionen puffern
-        if (extraObjects != null && extraObjects.Length > 0)
-        {
-            extraOriginalLocalPositions = new Vector3[extraObjects.Length];
-            for (int i = 0; i < extraObjects.Length; i++)
-                if (extraObjects[i].target != null)
-                    extraOriginalLocalPositions[i] = extraObjects[i].target.localPosition;
-        }
+    public void TriggerShake() => Shake(impactDuration, impactMagnitude);
+
+    public void Shake(float duration, float magnitude) => BeginShake(duration, magnitude, false);
+
+    public void ShakePresentation(float duration, float magnitude)
+    {
+        if (activeShake == null || presentationOnly) BeginShake(duration, magnitude, true);
     }
 
-    public void TriggerShake() => Shake(0.75f, 5f);
-
-    /// <summary>
-    /// Canvas teilen sich einen gemeinsamen Offset.
-    /// Extra-Objekte folgen exakt demselben Offset (optional skaliert / gefiltert / invertiert),
-    /// jeweils relativ zur eigenen Ausgangsposition.
-    /// </summary>
-    public void Shake(float duration, float magnitude)
+    public void StopPresentationShake()
     {
-        bool hasCanvasTargets = targetCanvases != null && targetCanvases.Length > 0;
-        bool hasExtraObjects  = extraObjects   != null && extraObjects.Length   > 0;
+        if (presentationOnly) StopShake();
+    }
 
-        if (!hasCanvasTargets && !hasExtraObjects) return;
+    private void BeginShake(float duration, float magnitude, bool presentation)
+    {
+        if (!isActiveAndEnabled || duration <= 0f || magnitude <= 0f) return;
+        StopShake();
+        int canvases = targetCanvases?.Length ?? 0;
+        int followers = extraObjects?.Length ?? 0;
+        if (canvases + followers == 0) return;
+        if (canvasOffsets == null || canvasOffsets.Length != canvases) canvasOffsets = new OffsetState[canvases];
+        if (followerOffsets == null || followerOffsets.Length != followers) followerOffsets = new OffsetState[followers];
+        presentationOnly = presentation;
+        activeShake = StartCoroutine(DoShake(duration, magnitude));
+    }
 
-        StopAllCoroutines();
-        StartCoroutine(DoShake(duration, magnitude));
+    private void OnDisable() => StopShake();
+
+    private void StopShake()
+    {
+        if (activeShake == null) return;
+        StopCoroutine(activeShake);
+        activeShake = null;
+        SetOffset(Vector3.zero);
     }
 
     private IEnumerator DoShake(float duration, float magnitude)
     {
-        float elapsed = 0f;
-
-        EnsureOriginalsBuffered();
-
-        while (elapsed < duration)
+        float angle = (impulseIndex++ % 16) * 2.4f;
+        Vector2 forward = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+        Vector2 across = new Vector2(-forward.y, forward.x);
+        for (float elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
         {
-            elapsed += Time.deltaTime;
-
-            float t = Mathf.Clamp01(elapsed / duration);
-            float damper = 1f - t; // linearer Abklingfaktor (bei Bedarf easing einsetzen)
-
-            // Gemeinsamer Offset für diesen Frame (Kamera-/Canvas-Feeling)
-            float cx = (Random.value * 2f - 1f) * magnitude;
-            float cy = (Random.value * 2f - 1f) * magnitude;
-            Vector3 camOffset = new Vector3(cx * damper, cy * damper, 0f);
-
-            // Canvas anwenden
-            if (targetCanvases != null && originalLocalPositions != null)
-            {
-                for (int i = 0; i < targetCanvases.Length; i++)
-                {
-                    if (targetCanvases[i] == null) continue;
-                    targetCanvases[i].localPosition = originalLocalPositions[i] + camOffset;
-                }
-            }
-
-            // Extra-Objekte exakt diesem Offset folgen lassen (mit Optionen)
-            if (extraObjects != null && extraOriginalLocalPositions != null)
-            {
-                for (int i = 0; i < extraObjects.Length; i++)
-                {
-                    var fol = extraObjects[i];
-                    if (fol.target == null) continue;
-
-                    // Achsen filtern + Intensität + optional invertieren
-                    Vector3 filtered = new Vector3(
-                        camOffset.x * fol.axisMask.x,
-                        camOffset.y * fol.axisMask.y,
-                        0f
-                    );
-
-                    float sign = fol.invert ? -1f : 1f;
-                    Vector3 finalOffset = -filtered * (fol.intensity <= 0f ? 1f : fol.intensity) * sign;
-                    fol.target.localPosition = extraOriginalLocalPositions[i] + finalOffset;
-                }
-            }
-
+            float remaining = 1f - elapsed / duration;
+            Vector2 wave = forward * Mathf.Cos(elapsed * 75f) + across * (0.48f * Mathf.Sin(elapsed * 96f));
+            SetOffset(wave * (magnitude * remaining * remaining));
             yield return null;
         }
-
-        // Positionen zurücksetzen
-        ResetAllToOriginals();
+        SetOffset(Vector3.zero);
+        activeShake = null;
     }
 
-    private void EnsureOriginalsBuffered()
+    private void SetOffset(Vector3 offset)
     {
-        if (targetCanvases != null && (originalLocalPositions == null || originalLocalPositions.Length != targetCanvases.Length))
+        for (int i = 0; i < canvasOffsets.Length; i++)
+            canvasOffsets[i].Set(targetCanvases[i], offset);
+        for (int i = 0; i < followerOffsets.Length; i++)
         {
-            originalLocalPositions = new Vector3[targetCanvases.Length];
-            for (int i = 0; i < targetCanvases.Length; i++)
-                if (targetCanvases[i] != null) originalLocalPositions[i] = targetCanvases[i].localPosition;
-        }
-
-        if (extraObjects != null && (extraOriginalLocalPositions == null || extraOriginalLocalPositions.Length != extraObjects.Length))
-        {
-            extraOriginalLocalPositions = new Vector3[extraObjects.Length];
-            for (int i = 0; i < extraObjects.Length; i++)
-                if (extraObjects[i].target != null) extraOriginalLocalPositions[i] = extraObjects[i].target.localPosition;
-        }
-    }
-
-    private void ResetAllToOriginals()
-    {
-        if (targetCanvases != null && originalLocalPositions != null)
-        {
-            for (int i = 0; i < targetCanvases.Length; i++)
-                if (targetCanvases[i] != null) targetCanvases[i].localPosition = originalLocalPositions[i];
-        }
-
-        if (extraObjects != null && extraOriginalLocalPositions != null)
-        {
-            for (int i = 0; i < extraObjects.Length; i++)
-                if (extraObjects[i].target != null) extraObjects[i].target.localPosition = extraOriginalLocalPositions[i];
+            var follower = extraObjects[i];
+            float gain = follower.intensity <= 0f ? 1f : follower.intensity;
+            Vector2 filtered = Vector2.Scale(offset, follower.axisMask);
+            followerOffsets[i].Set(follower.target, filtered * (follower.invert ? -gain : gain));
         }
     }
 }

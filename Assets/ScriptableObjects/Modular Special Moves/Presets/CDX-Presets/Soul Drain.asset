@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a1f36652444a164284fe5646593662f, type: 3}
+  m_Name: Soul Drain
+  m_EditorClassIdentifier: Assembly-CSharp::SpecialMove
+  mode: 1
+  presentation:
+    theme: {fileID: 11400000, guid: ea727aa3a1194ac0ad39e2f406ac1dec, type: 2}
+    cinematicIntroduction: 1
+    introDuration: 1.3
+    portraitAnimation: 2
+    cameraEffect: 1
+    activationSound: {fileID: 11400000, guid: 92384a4b3bdc221499dc379d269667ca, type: 2}
+    impactSound: {fileID: 11400000, guid: 92384a4b3bdc221499dc379d269667ca, type: 2}
+    screenShake: 6.2
+    sequence:
+    - pattern: 5
+      target: 6
+      apparition: {fileID: 0}
+      sign: 2
+      themeOverride: {fileID: 0}
+      overrideColors: 1
+      primary: {r: 0.8962264, g: 0.88524175, b: 0.17332679, a: 1}
+      secondary: {r: 0.8113208, g: 0.003826994, b: 0.003826994, a: 1}
+      delay: 0
+      duration: 0.52
+      scale: 3
+      intensity: 2
+      opacity: 1
+      particles: 24
+      playImpactSound: 1
+    - pattern: 10
+      target: 2
+      apparition: {fileID: 0}
+      sign: 0
+      themeOverride: {fileID: 11400000, guid: 10a1a1fc019d43a69a0d16ac924a4b66, type: 2}
+      overrideColors: 0
+      primary: {r: 1, g: 1, b: 1, a: 1}
+      secondary: {r: 1, g: 1, b: 1, a: 1}
+      delay: 0
+      duration: 0.37
+      scale: 1
+      intensity: 1
+      opacity: 1
+      particles: 10
+      playImpactSound: 0
+    previewFigure: {fileID: 11400000, guid: ad32fdc4c51e6984ba220ba573367461, type: 2}
+  SPECIALMOVE_ID: MOD_SOUL_DRAIN
+  SPECIALMOVE_TITLE: Soul Drain
+  SPECIALMOVE_DESCRIPTION: Deal 12 damage to the opposing base and restore 8 health
+    to your base.
+  SPECIALMOVE_LOAD_COST: 18
+  SPECIALMOVE_SOUND: {fileID: 0}
+  MakeSenseEvaluation_Block: {fileID: 11400000, guid: b25164a00218c3542a282cb26a7409f1, type: 2}
+  Stats:
+  - editor_NodePosition: {x: 0, y: 0}
+    editor_NodeSize: {x: 0, y: 0}
+    description: 
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 0
+    SPECIALMOVE_TARGET_PLAYER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: -12
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations: []
+  - editor_NodePosition: {x: 0, y: 0}
+    editor_NodeSize: {x: 0, y: 0}
+    description: 
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 0
+    SPECIALMOVE_TARGET_PLAYER: 1
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: 8
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations: []

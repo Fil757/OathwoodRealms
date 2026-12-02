@@ -18,6 +18,7 @@ public enum FigureAnimation { None, CustomTransform, BackToDefault, Attack, Hove
 
 // NEU: Partikelbewegung
 public enum ParticleMovementMode { None, Snap, Move }
+public enum SpecialMoveStepKind { Effects = 0, MoveSequence = 1 }
 
 [System.Serializable]
 public class SpecialMoveStats
@@ -29,6 +30,12 @@ public class SpecialMoveStats
 
     [TextArea]
     public string description = "";
+
+    [LabelSettings("Step Type")]
+    public SpecialMoveStepKind kind;
+
+    [Tooltip("Play these SpecialMove assets from top to bottom, then continue with the next step.")]
+    public SpecialMove[] moves;
 
     [HorizontalLine(1, FixedColor.Green, 2)]
     [Space(3)]
@@ -100,7 +107,7 @@ public class SpecialMoveStats
     public SpecialMove afterSelectionOK;
 
     // Sequenz-Timing
-    [LabelSettings("Next Gap (s)"), ShowIf(nameof(useStats))]
+    [LabelSettings("Next Gap (s)"), ShowIf(nameof(ShowsGap))]
     public float TIME_GAP_TO_NEXT;
 
     // Animationsliste
@@ -108,11 +115,13 @@ public class SpecialMoveStats
     public SpecialMoveAnimations[] SpecialAnimations;
 
     // ---- ShowIf-Gates (nur Logik) ----
+    public bool IsSequence() => kind == SpecialMoveStepKind.MoveSequence;
+    public bool ShowsGap() => IsSequence() || useStats;
     public bool HasIntegerChange() => useStats && SPECIALMOVE_CHANGE_STATS_INTEGER != ChangedIntegerStats.None;
     public bool HasStringChange()  => useStats && SPECIALMOVE_CHANGE_STATS_STRING  != ChangedStringStats.None;
     public bool HasBoolChange()    => useStats && SPECIALMOVE_CHANGE_STATS_BOOL    != ChangedBoolStats.None;
-    public bool HasFieldDestruction() => destroyEnemyCards != FieldDestructionFilter.None;
-    public bool HasGraveyardAction() => graveyardAction != GraveyardAction.None;
+    public bool HasFieldDestruction() => !IsSequence() && destroyEnemyCards != FieldDestructionFilter.None;
+    public bool HasGraveyardAction() => !IsSequence() && graveyardAction != GraveyardAction.None;
     public bool HasCardSelection() => HasFieldDestruction() || HasGraveyardAction();
 }
 
@@ -317,9 +326,17 @@ public class SpecialMoveAnimations
 }
 
 
-[CreateAssetMenu(fileName = "New Specialmove", menuName = "Specialmove")]
 public class SpecialMove : ScriptableObject
 {
+    // Zero is the format of all moves saved before modular presentation existed.
+    public SpecialMoveMode mode;
+    [ShowIf(nameof(IsModular))]
+    public ModularPresentation presentation = new ModularPresentation();
+    [ShowIfNot(nameof(IsModular))]
+    public CustomFigureIntro figureIntro = new CustomFigureIntro { skipWhenLinked = true };
+    public FigureIntroSettings IntroSettings => IsModular() ? presentation : figureIntro;
+    public bool IsModular() => mode == SpecialMoveMode.Modular;
+
     [Header("Base Information")]
     [LabelSettings("ID")]
     public string SPECIALMOVE_ID;
@@ -340,6 +357,27 @@ public class SpecialMove : ScriptableObject
     public ConditionBlock MakeSenseEvaluation_Block;
 
     [Header("Steps")]
-    [LabelSettings("Stats")]
     public SpecialMoveStats[] Stats;
+
+    // Read-only inspection for selection timing, field perspective and the activation log.
+    // The live runner keeps move boundaries so that sounds, animations and choices retain their timing.
+    public IEnumerable<SpecialMoveStats> EffectSteps() => EffectSteps(new HashSet<SpecialMove>());
+
+    private IEnumerable<SpecialMoveStats> EffectSteps(HashSet<SpecialMove> path)
+    {
+        if (Stats == null || !path.Add(this)) yield break;
+        try
+        {
+            foreach (var step in Stats)
+            {
+                if (step == null) continue;
+                if (!step.IsSequence()) { yield return step; continue; }
+                if (step.moves == null) continue;
+                foreach (var child in step.moves)
+                    if (child)
+                        foreach (var effect in child.EffectSteps(path)) yield return effect;
+            }
+        }
+        finally { path.Remove(this); }
+    }
 }

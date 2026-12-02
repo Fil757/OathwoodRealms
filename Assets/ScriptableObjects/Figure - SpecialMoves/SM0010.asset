@@ -12,8 +12,62 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a1f36652444a164284fe5646593662f, type: 3}
   m_Name: SM0010
   m_EditorClassIdentifier: Assembly-CSharp::SpecialMove
+  mode: 0
+  presentation:
+    theme: {fileID: 0}
+    cinematicIntroduction: 1
+    introDuration: 0.65
+    flyInSound: {fileID: 0}
+    moveStart: 0
+    startAtPercent: 50
+    delayAfterIntro: 0
+    skipWhenLinked: 0
+    portraitAnimation: 1
+    cameraEffect: 1
+    previewFigure: {fileID: 0}
+    activationSound: {fileID: 0}
+    impactSound: {fileID: 0}
+    screenShake: 2
+    sequence:
+    - kind: 0
+      customAnimation: {fileID: 0}
+      particlePrefab: {fileID: 0}
+      particlePath: 0
+      faceTravel: 0
+      prefabScale: 35
+      prefabEuler: {x: -90, y: 0, z: 0}
+      prefabOffset: {x: 0, y: 0, z: 0}
+      cueSound: {fileID: 0}
+      pattern: 1
+      target: 3
+      apparition: {fileID: 0}
+      sign: 0
+      themeOverride: {fileID: 0}
+      overrideColors: 0
+      primary: {r: 1, g: 1, b: 1, a: 1}
+      secondary: {r: 1, g: 1, b: 1, a: 1}
+      delay: 0
+      duration: 0.38
+      scale: 1
+      intensity: 1
+      opacity: 1
+      particles: 10
+      playImpactSound: 1
+  figureIntro:
+    theme: {fileID: 11400000, guid: a433aee4fad04405a2f403fafee991f2, type: 2}
+    cinematicIntroduction: 1
+    introDuration: 0.7
+    flyInSound: {fileID: 0}
+    moveStart: 1
+    startAtPercent: 85.3
+    delayAfterIntro: 0
+    skipWhenLinked: 1
+    portraitAnimation: 1
+    cameraEffect: 1
+    previewFigure: {fileID: 11400000, guid: b5e7cdb6b82cd4041bcdeb7c956fbc0a, type: 2}
+    showWithoutFigure: 0
   SPECIALMOVE_ID: SM0010
-  SPECIALMOVE_TITLE: SM0010
+  SPECIALMOVE_TITLE: Lightning Slash
   SPECIALMOVE_DESCRIPTION: "Each of the opponent\u2019s active Figures and the opponent
     take 25 damage. The opponent draws 3 Mana Cards."
   SPECIALMOVE_LOAD_COST: 20
@@ -23,6 +77,8 @@ MonoBehaviour:
   - editor_NodePosition: {x: 100, y: 100}
     editor_NodeSize: {x: 520, y: 1399}
     description: Knight is hovering and loading
+    kind: 0
+    moves: []
     useStats: 0
     SPECIALMOVE_TARGET_SIGN: 0
     SPECIALMOVE_TARGET_PLAYER: 0
@@ -34,6 +90,13 @@ MonoBehaviour:
     SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
     SPECIALMOVE_POKERCARDS_DRAWING: 0
     SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
     TIME_GAP_TO_NEXT: 0
     SpecialAnimations:
     - useFigure: 1
@@ -119,6 +182,8 @@ MonoBehaviour:
   - editor_NodePosition: {x: 720, y: 100}
     editor_NodeSize: {x: 520, y: 659}
     description: Knight attacks
+    kind: 0
+    moves: []
     useStats: 0
     SPECIALMOVE_TARGET_SIGN: 0
     SPECIALMOVE_TARGET_PLAYER: 0
@@ -130,6 +195,13 @@ MonoBehaviour:
     SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
     SPECIALMOVE_POKERCARDS_DRAWING: 0
     SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
     TIME_GAP_TO_NEXT: 0
     SpecialAnimations:
     - useFigure: 1
@@ -175,6 +247,8 @@ MonoBehaviour:
   - editor_NodePosition: {x: 1340, y: 100}
     editor_NodeSize: {x: 520, y: 2159}
     description: Player Opp deals 20 damage
+    kind: 0
+    moves: []
     useStats: 1
     SPECIALMOVE_TARGET_SIGN: 0
     SPECIALMOVE_TARGET_PLAYER: 2
@@ -186,6 +260,13 @@ MonoBehaviour:
     SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
     SPECIALMOVE_POKERCARDS_DRAWING: 0
     SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
     TIME_GAP_TO_NEXT: 0.1
     SpecialAnimations:
     - useFigure: 1
@@ -351,6 +432,8 @@ MonoBehaviour:
   - editor_NodePosition: {x: 1928, y: 100}
     editor_NodeSize: {x: 520, y: 389}
     description: Spade Opp deals 20 damage
+    kind: 0
+    moves: []
     useStats: 1
     SPECIALMOVE_TARGET_SIGN: 2
     SPECIALMOVE_TARGET_PLAYER: 2
@@ -362,11 +445,20 @@ MonoBehaviour:
     SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
     SPECIALMOVE_POKERCARDS_DRAWING: 3
     SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
     TIME_GAP_TO_NEXT: 0.1
     SpecialAnimations: []
   - editor_NodePosition: {x: 2505, y: 100}
     editor_NodeSize: {x: 520, y: 389}
     description: Club Opp deals 20 damage
+    kind: 0
+    moves: []
     useStats: 1
     SPECIALMOVE_TARGET_SIGN: 3
     SPECIALMOVE_TARGET_PLAYER: 2
@@ -378,11 +470,20 @@ MonoBehaviour:
     SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
     SPECIALMOVE_POKERCARDS_DRAWING: 0
     SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
     TIME_GAP_TO_NEXT: 0.1
     SpecialAnimations: []
   - editor_NodePosition: {x: 2505, y: 100}
     editor_NodeSize: {x: 520, y: 389}
     description: Club Opp deals 20 damage
+    kind: 0
+    moves: []
     useStats: 1
     SPECIALMOVE_TARGET_SIGN: 1
     SPECIALMOVE_TARGET_PLAYER: 2
@@ -394,5 +495,12 @@ MonoBehaviour:
     SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
     SPECIALMOVE_POKERCARDS_DRAWING: 0
     SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
     TIME_GAP_TO_NEXT: 0
     SpecialAnimations: []

@@ -24,10 +24,22 @@ Die vier fachlichen Kartengruppen werden technisch durch `TCG.DeckCard` mit `Car
 
 Heilung endet bei Max-HP, Schaden reduziert HP höchstens bis 0. ATK und DEF werden in `Display_Figure.Update` mindestens auf ihre ursprünglichen Werte begrenzt; normale und Special-Anzeigekosten werden auf 0 bis Ausgangswert begrenzt. Damit sind implementierte negative ATK-/DEF-Modifikatoren unter den Basiswert und Kostenerhöhungen nicht dauerhaft wirksam. Es gibt kein allgemeines zeitlich befristetes Modifikatorenregister.
 
+Seit 01.12.2026 kostet die Beschwörung eines GuardTokens 20 Spieler-Mana. P1 kann höchstens zwei Tokens pro eigenem Zug beschwören und maximal sechs Tokens auf dem Feld halten. Der Token-Button und sein öffentlicher Beschwörungsaufruf prüfen diese Grenzen. Der Zähler wird erst beim tatsächlichen Wechsel zum nächsten eigenen Zug zurückgesetzt.
+
+Das P1-GuardToken-Menü vergibt nach Auswahl einer lebenden eigenen Feldfigur mit „Spend Mana“ 10 Figuren-Mana bis maximal 100 bzw. mit „Spend Health“ 15 HP bis Max-HP. Auch eine bestätigte Vergabe an eine bereits volle Figur verbraucht den Token für diesen Zug. `DisplayGuardToken.isUsed` verhindert eine zweite Vergabe. Beim nächsten tatsächlichen Wechsel zum Besitzer wird der Token wieder freigegeben. Abbrechen verbraucht ihn nicht. Ziel und Spend-Art bleiben im TurnManager als letzte bestätigte Wahl verfügbar.
+
+„Defend“ verbraucht die Aktion des Tokens und schützt bis zum Beginn des nächsten eigenen Zuges alle eigenen Feldfiguren. Beim Treffer eines normalen gegnerischen Figurenangriffs wird zufällig ein aktiver verteidigender Token der angegriffenen Seite gewählt. Er verhindert den gesamten Schaden dieses Angriffs und wird zerstört. Der Angreifer zahlt seine normalen Figuren-Mana-Kosten. Spielerbasen und Schadenseffekte außerhalb der normalen Angriffskette nutzen diesen Block nicht.
+
+Für P1 startet seit 01.12.2026 der Linksklick auf eine gegnerische Feldfigur den normalen Angriff der zuvor ausgewählten eigenen Figur. Der Angriffsbutton und die A-Taste im Figurenmenü sind deaktiviert. Bei leerem Gegnerfeld lässt sich die gegnerische Basis über ihr HUD anklicken. Die bestehende Targeting-Aktion, ihre Ziele und Effekte sind weiterhin vorhanden. Die frühere Angriffsvoraussetzung ist über `AttackController.requireAssignedAttackTarget` vorerst ausgeschaltet. Der manuelle Gegnerklick wird getrennt in `TurnManager.manual_attack_target_P1` gehalten. P2 kann bei ausgeschalteter Voraussetzung auch ohne zugewiesenes Ziel angreifen und wählt dann eine zufällige lebende Gegnerfigur.
+
+Nach einem Angriff bleibt die eigene Hauptfigur ausgewählt. Weitere Gegnerklicks starten nach Abschluss des laufenden Angriffs und bei ausreichendem Figuren-Mana jeweils einen weiteren Angriff. Während eines laufenden Angriffs werden zusätzliche Klicks ignoriert. Das Aktionsmenü bleibt dabei verborgen, bis die eigene Figur erneut angeklickt wird. Ein Klick außerhalb, Escape, eine andere Auswahl oder der Zugwechsel beendet die Angriffsauswahl.
+
+GuardTokens lassen sich per Linksklick zur gemeinsamen Auswahl hinzufügen. Ein weiterer Klick auf einen ausgewählten Token entfernt ihn wieder. `TurnManager.current_tokens_P1` enthält die aktuelle Mehrfachauswahl. `current_token_P1` bleibt als Referenz auf den zuletzt ausgewählten Token verfügbar. Ein Klick außerhalb oder Abbrechen leert die Auswahl. „Spend Mana“ und „Spend Health“ wenden nach einer gemeinsamen Figurenwahl den jeweiligen Betrag pro ausgewähltem verfügbarem Token an. Drei Tokens geben beispielsweise 30 Mana bzw. 45 HP und werden alle verwendet. „Defend“ aktiviert alle ausgewählten Tokens gemeinsam. Auswahlringe und Menü zeigen die aktuelle Gruppe, Anzahl und Ressourcenbeträge.
+
 ## Match- und Zugablauf
 
-1. `TitleScene` startet über `SceneSwitcher.SwitchToScene(int)` die Build-Szene 1. Der Tutorial-Toggle wird in `GameSessionSettings` übernommen; Laden erfolgt nach einer Verzögerung. Keine persistente Profileinstellung ist belegt.
-2. `PlayerDeck.Awake` übernimmt Templates; `Start` wählt in der Szene `BackDeck_1`. `Display_Figure.Awake` lädt Basiswerte. `GameProcessController` führt die aktivierte Intro-/Board-/Basis-/Figurenpräsentation aus.
+1. `TitleScene` startet über `SceneSwitcher.SwitchToScene(int)` die Build-Szene 1. Der Tutorial-Schalter im Menü ist ausgeblendet und ausgeschaltet. In der Spielszene sind Tutorialfolien und kontextbezogene Hinweise deaktiviert.
+2. Die Spielszene öffnet direkt in der Spielansicht. `PlayerDeck.Awake` übernimmt die Templates, `PlayerDeck.Start` wählt das konfigurierte Deck und `Display_Figure.Awake` lädt die Basiswerte. Der Direktstart wartet vor der Anfangsausteilung einen Frame, damit beide Decks initialisiert sind.
 3. Startfiguren werden kostenlos über `FigureCaster.CastFigureFromScratch` gesetzt: P1 F0010, P2 F0001. Sie haben volle HP und 0 Figuren-Mana. Dieser Pfad löst kein `SPECIAL_B` über die Deckkartenroutine aus.
 4. P1 erhält eine Hand bis vier Karten und beginnt. Es gibt keine Startspieler-Auslosung. P2 erhält seine erste Hand beim Übergang zu seinem ersten Zug. Der P1-Initialpfad ruft nicht die reguläre Mana-/Pokerkarten-Zugbeginnroutine auf.
 5. Während des Zuges erfolgen Karten- und Figurenaktionen über UI, Controller und Animationen. Es gibt keinen zentralen Phasenautomaten, der jede Regelaktion abwickelt.
@@ -36,6 +48,8 @@ Heilung endet bei Max-HP, Schaden reduziert HP höchstens bis 0. ATK und DEF wer
 8. Der P1-EndTurn-Button startet anschließend den Bot über einen separaten serialisierten UnityEvent-Aufruf. `BotRunner` wählt Aktionen, wartet auf bestimmte Animationen/Specials, versucht bei fehlenden Optionen Wiederholungen und beendet schließlich seinen Zug. `EndTurnFor_P2` führt den entsprechenden P1-Ressourcenpfad aus.
 
 Kartenziehen, Pokerflug und Effekte sind Coroutines; ihr Abschluss wird nicht als gemeinsame Zugbeginn-Transaktion abgewartet. „Ressourcenphase gestartet“ ist deshalb nicht identisch mit „alle Ressourcen sind angekommen“. Insbesondere kann die Niederlagenprüfung erst nach gestarteten Effekten für den anderen Spieler erfolgen.
+
+In der Spielansicht steht die Basis von P1 links unten und die von P2 rechts oben. Herz, Kristall und Kartenstapel zeigen Basis-HP, Spieler-Mana und verbleibende Deckkarten. Der Zugknopf am rechten Rand wechselt während des Botzugs zur Anzeige „Enemy Turn“.
 
 ## Deck, Hand, Spiegel und Abwerfen
 
@@ -79,6 +93,10 @@ Die reguläre UI-Defense bezahlt `FIGURE_COST`. Der Bot prüft zwar die Leistbar
 
 ## Target
 
+Ein Linksklick auf eine eigene Figur öffnet links das Aktionsfeld. Ein goldener Bodenring markiert die Auswahl. Das aktuelle Angriffsziel erhält einen roten Ring mit vier nach innen gerichteten Spitzen. Zielt mindestens eine lebende gegnerische Figur auf die Auswahl, erscheinen am Goldring zusätzliche rote Bögen. Das Aktionsfeld bleibt beim Zielwurf offen und aktualisiert sich, sobald die Zielverbindung feststeht. Ohne lebende gegnerische Figur zeigt es die gegnerische Basis als Angriffsziel an.
+
+[Spielansicht mit beidseitiger Zielbindung](../../../Documentation/FigureActions.png)
+
 `TargetingSystem` wählt gleichverteilt Heart, Spade oder Club über Unity-Random, unabhängig davon, welche Farben der Gegner kontrolliert. Jede normale Neuwahl kostet Figuren-Mana; es gibt kein zusätzliches Zuglimit. Die Verbindung erfolgt nach standardmäßig 2,59 Sekunden und kann entfallen, wenn die ausgewählte Figur inzwischen gewechselt hat; bezahlt wurde vorher.
 
 Gespeichert wird das konkret gefundene GameObject, nicht ein dauerhaftes Farbziel. Wenn die gewählte Farbe fehlt, behält der P1-Autopfad wegen früher Rückkehr ein vorhandenes altes Ziel; P2/generischer Pfad kann null verbinden und das alte Ziel entfernen. Das Ziel überlebt einen Zugwechsel, aber nicht als automatisch neu aufgelöste Farbe die Zerstörung bzw. Ersetzung des Zielobjekts. Effektschritte können Ziele ebenfalls per Farbstring ändern. Die Behandlung fehlender Farben ist als gewünschte Regel noch offen.
@@ -111,7 +129,7 @@ P1 wählt ein Exemplar und bestätigt mit **OK** oder verzichtet mit **Skip**. P
 
 ### Zauberkarte und Effekte während der Auswahl
 
-Ein ausgespielter Zauber mit Friedhofsauswahl oder Artefakt-/Fallenzerstörung startet seinen Move beim Aufprall am Ende der Landeanimation. In der SampleScene durchläuft die Karte vorher 0,18 Sekunden Hinflug, 0,20 Sekunden Haltezeit und 0,16 Sekunden Landeanimation. Der Aufpralleffekt startet vor dem Auswahlfenster. Sobald die Auswahl öffnet, schwebt die Vorderseite des ausgespielten Zaubers halbtransparent in der Tischmitte. Beide Seiten der lokalen Demo sehen dieselbe Karte. Das Auswahlfenster lässt die Mitte frei. Bei einer Botentscheidung zeigt das Spiel den Zauber für 0,9 Sekunden. Die verfügbaren Ziele des Bots bleiben dabei verborgen.
+Ein ausgespielter Zauber mit Friedhofsauswahl oder Artefakt-/Fallenzerstörung startet seinen Move beim Aufprall am Ende der Landeanimation. In der SampleScene durchläuft die Karte vorher 0,17 Sekunden Hinflug, 0,065 Sekunden Haltezeit und 0,13 Sekunden Landeanimation. Der Aufpralleffekt startet vor dem Auswahlfenster. Sobald die Auswahl öffnet, schwebt die Vorderseite des ausgespielten Zaubers halbtransparent in der Tischmitte. Beide Seiten der lokalen Demo sehen dieselbe Karte. Das Auswahlfenster lässt die Mitte frei. Bei einer Botentscheidung zeigt das Spiel den Zauber für 0,9 Sekunden. Die verfügbaren Ziele des Bots bleiben dabei verborgen.
 
 Im **SpecialMove → Stats**-Eintrag mit **Graveyard Action** oder **Destroy Enemy Cards** gibt es drei optionale Felder.
 

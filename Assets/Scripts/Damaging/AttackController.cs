@@ -17,8 +17,19 @@ public class AttackController : MonoBehaviour
     public GameObject[] Figure_P1;
     public GameObject[] Figure_P2;
 
+    [Header("Attack rules")]
+    [Tooltip("Require the existing targeting action before attacking. Disabled for direct enemy selection.")]
+    public bool requireAssignedAttackTarget;
+
     [Header("Optionales Kamera-Shake-Feedback (SOFT)")]
     public CameraShake cameraShake; // SOFT – darf fehlen
+
+    [Header("Contact feedback")]
+    [Range(0f, 0.08f)] public float contactHold = 0.035f;
+    [SerializeField] private Texture contactSlash;
+    [Min(0f), SerializeField] private float slashSize = 160f;
+    [SerializeField] private SoundProfile duelGuardSound;
+    private bool nextDuelFromLeft;
 
     [Header("Target Offsets (Bases)")]
     [Tooltip("Offset (WORLD) der Trefferposition, wenn das Ziel P1-Base ist.")]
@@ -51,20 +62,26 @@ public class AttackController : MonoBehaviour
     [Tooltip("Wie weit die Figur beim Ausholen nach hinten fährt (lokal, in Einheiten deiner Canvas/Scene).")]
     public float windupDistance_p = 150f;
 
-    [Tooltip("Wie stark die Figur beim Ausholen angehoben/abgesenkt wird (lokal). Typisch Canvas: Z positiv Richtung Kamera.")]
+    [Tooltip("Z-Versatz beim Ausholen. Im Figurenduell heben negative Brett-Z-Werte die Miniatur an.")]
     public float windupUpLift_p = -200f;
 
     [Tooltip("Dauer des Ausholens (Sekunden).")]
-    [Min(0f)] public float windupTime_p = 0.40f;
+    [Min(0f)] public float windupTime_p = 0.18f;
 
-    [Tooltip("Vorstoß-Strecke in Richtung Ziel (lokal).")]
+    [Tooltip("Vorstoß ab der Ruheposition in Bretteinheiten. Im Duell kann die Bewegung an der Zielkontur enden.")]
     public float punchDistance_p = 320f;
 
     [Tooltip("Dauer des Vorstoßes / Schlages (Sekunden).")]
-    [Min(0f)] public float punchTime_p = 0.06f;
+    [Min(0f)] public float punchTime_p = 0.075f;
 
     [Tooltip("Dauer des Rückwegs zur Ausgangsposition (Sekunden).")]
     [Min(0f)] public float returnTime_p = 0.10f;
+
+    [Header("Figure Duel – Flugbahn")]
+    [Tooltip("Stoppt die Miniatur spätestens an der nahen Zielkante. Aus: Ein Treffer mit Schaden zieht die übrige Punch Distance nach dem Kontakt durch. Eine vollständige Parade stoppt den Vorstoß.")]
+    public bool duelStopAtTarget = true;
+    [Tooltip("Seitlicher Versatz des Kontrollpunkts der Schlagkurve in Bretteinheiten. 0 ergibt einen geraden Anflug in der Brettansicht.")]
+    [Min(0f)] public float duelArcWidth = 54f;
 
     [Header("Attack Animation – Overshoot (Return)")]
     [Tooltip("Kleines Gegen-Kippen um Z (Grad) beim Rückweg. 0 = kein Overshoot.")]
@@ -77,7 +94,7 @@ public class AttackController : MonoBehaviour
     [Range(-30f, 30f)] public float overshootTiltX_p = 0f;
 
     [Header("Return Wobble – Settings")]
-    [Tooltip("Gesamtdauer des Nachwippens (Sekunden), startet beim Impact und läuft während des Rückwegs.")]
+    [Tooltip("Gesamtdauer des Nachwippens (Sekunden) ab Ende des Kontakthalts. Läuft parallel zur Rückkehr.")]
     [Min(0f)] public float wobbleTotal_p = 0.35f;
 
     [Tooltip("Anzahl kompletter Hin-und-Her-Bewegungen während des Wobble-Effekts.")]
@@ -114,7 +131,8 @@ public class AttackController : MonoBehaviour
     [Range(-90f, 90f)] public float tiltNearZeroX_p = -2f;
 
     // Zusatz-Parameter
-    public float faceZ_OffsetDeg = 0f; // 0° wenn die Figur lokal nach +X "guckt"; 90° wenn nach +Y
+    [Tooltip("Winkelkorrektur für die Ausrichtung zum Ziel. 0° für Modelle mit Vorwärtsachse +X, -90° für +Y.")]
+    public float faceZ_OffsetDeg = 0f;
     #endregion
 
     public static AttackController current;
@@ -143,6 +161,7 @@ public class AttackController : MonoBehaviour
     private void Awake()
     {
         current = this;
+        if (!duelGuardSound) duelGuardSound = Resources.Load<SoundProfile>("FigureDuelGuard");
         RefreshFiguresFromScene_ATK();
     }
 
@@ -229,7 +248,7 @@ public class AttackController : MonoBehaviour
             display.FIGURE_TARGET != null ||
             (side == PlayerSide.P1 && tm.current_figures_target_P1 != null);
 
-        if (opponentHasFigures && !hasTarget)
+        if (requireAssignedAttackTarget && opponentHasFigures && !hasTarget)
         {
             GuardLog($"[{side}] HARD-GUARD: Kein Target gesetzt obwohl Gegner Figuren hat.");
             Messagebox.current?.ShowMessageBox("Target a Figure first");
@@ -291,7 +310,7 @@ public class AttackController : MonoBehaviour
             display.FIGURE_TARGET != null ||
             (side == PlayerSide.P1 && tm.current_figures_target_P1 != null);
 
-        if (opponentHasFigures && !hasTarget)
+        if (requireAssignedAttackTarget && opponentHasFigures && !hasTarget)
         {
             GuardLog($"[{side}] HARD-GUARD: Kein Target gesetzt obwohl Gegner Figuren hat.");
             Messagebox.current?.ShowMessageBox("Target a Figure first");
@@ -330,6 +349,14 @@ public class AttackController : MonoBehaviour
     {
         if (!TryGetTurnManager(out var tm)) return null; // HARD
 
+        if (!requireAssignedAttackTarget && side == PlayerSide.P1 &&
+            attackerDisplay.gameObject == tm.current_figure_P1 && IsAliveFigure(tm.manual_attack_target_P1))
+        {
+            var manual = tm.manual_attack_target_P1;
+            if (manual.transform.parent && manual.transform.parent.name == "P2_Figures")
+                return manual;
+        }
+
         // (1) Erst Wunschziel der Figur, dann TM-Fallback (nur bei P1 gepflegt)
         GameObject defender = attackerDisplay.FIGURE_TARGET;
         if (!defender && side == PlayerSide.P1 && tm.current_figures_target_P1 != null)
@@ -337,9 +364,21 @@ public class AttackController : MonoBehaviour
 
         // (2) Hat der Gegner keine lebenden Figuren, geht es auf die Base
         if (!OpponentHasAliveFigures(side))
-            defender = GetOpponentBase(side);
+            return GetOpponentBase(side);
 
-        return defender;
+        string enemyContainer = side == PlayerSide.P1 ? "P2_Figures" : "P1_Figures";
+        if (IsAliveFigure(defender) && defender.transform.parent && defender.transform.parent.name == enemyContainer)
+            return defender;
+
+        if (!requireAssignedAttackTarget && side == PlayerSide.P2)
+        {
+            var enemies = new List<GameObject>();
+            foreach (var figure in Figure_P1)
+                if (IsAliveFigure(figure)) enemies.Add(figure);
+            if (enemies.Count > 0) return enemies[UnityEngine.Random.Range(0, enemies.Count)];
+        }
+
+        return null;
     }
     #endregion
 
@@ -399,7 +438,7 @@ public class AttackController : MonoBehaviour
 
     public void PerformAttack(GameObject attacker, GameObject defender, PlayerSide side, int attackerId)
     {
-        if (attacker == null || defender == null)
+        if (!IsAliveFigure(attacker) || !IsAliveFigure(defender))
         {
             GuardLog($"[{side}] PerformAttack: attacker/defender ist null (attacker={attacker}, defender={defender}).");
             EndAttackAndMaybeRunPending(attackerId);
@@ -425,11 +464,39 @@ public class AttackController : MonoBehaviour
         Transform modelTr = attacker.transform.Find("Model");
         GameObject attackerModel = modelTr ? modelTr.gameObject : attacker;
 
-        // ** Animation inkl. Neigung/Wippen **
-        AttackAnimation_WithTilt(attackerModel, defender, side, () =>
+        var source = attacker.GetComponent<Display_Figure>();
+        var target = defender.GetComponent<Display_Figure>();
+        TCG.FigureDuelMotion duel = null;
+        if (!IsPlayerBase(attacker) && !IsPlayerBase(defender) && source && target &&
+            source.MeshAnchor && target.MeshAnchor && source.SpawnedModel && target.SpawnedModel &&
+            source.MeshAnchor.gameObject.activeInHierarchy && target.MeshAnchor.gameObject.activeInHierarchy)
         {
             try
             {
+                duel = attacker.AddComponent<TCG.FigureDuelMotion>();
+                nextDuelFromLeft = !nextDuelFromLeft;
+                duel.Begin(source, target, this, duelGuardSound, nextDuelFromLeft ? 1f : -1f, slashSize, OnHit, () =>
+                {
+                    if (source) source.IS_ATTACKING = false;
+                    EndAttackAndMaybeRunPending(attackerId);
+                });
+                return;
+            }
+            catch (Exception error)
+            {
+                if (duel) duel.enabled = false;
+                duel = null;
+                Debug.LogException(error, attacker);
+            }
+        }
+        AttackAnimation_WithTilt(attackerModel, defender, side, OnHit, attackerId);
+
+        void OnHit()
+        {
+            try
+            {
+                if (!IsAliveFigure(defender)) return;
+                bool blockedByToken = !IsPlayerBase(defender) && DisplayGuardToken.TryBlockAttack(defender);
                 // BASE-Treffer über PlayerBaseController – SOFT Fallback auf Figure-Damage
                 if (IsPlayerBase(defender))
                 {
@@ -440,22 +507,32 @@ public class AttackController : MonoBehaviour
                     }
                     else { DamageToFigure.current?.ApplyDamage(defender, damage); }
                 }
+                else if (blockedByToken)
+                {
+                    if (duel) duel.ShowImpact(target, true, 0, target.FIGURE_HEALTH);
+                }
                 else
                 {
                     // Normale Figur
-                    DamageToFigure.current?.ApplyDamage(defender, damage); // SOFT
+                    if (duel) DamageToFigure.current?.ApplyDamage(defender, damage, duel.ShowImpact);
+                    else DamageToFigure.current?.ApplyDamage(defender, damage);
                 }
 
                 // FIX: Attack bezahlt GENAU EINMAL – mit cost aus GetAttackParameters()
                 LoadPay(attacker, cost);
 
-                cameraShake?.TriggerShake(); // SOFT
+                if (!duel)
+                {
+                    if (!IsPlayerBase(defender) || !PlayerBaseController.current || !PlayerBaseController.current.shakeOnDamage)
+                        cameraShake?.TriggerShake();
+                    PlayContactSlash(attacker, defender);
+                }
             }
             catch (Exception ex)
             {
                 Debug.LogError($"[AttackController] Exception in onHit: {ex}");
             }
-        }, attackerId);
+        }
     }
 
     private void EndAttackAndMaybeRunPending(int attackerId)
@@ -545,7 +622,6 @@ public class AttackController : MonoBehaviour
         // 2) Lokale Startwerte cachen – wir merken uns den Zustand BEIM Start und setzen am Ende genau dorthin zurück
         Vector3 startLocalPos = targetTr.localPosition;
         Quaternion startLocalRot = targetTr.localRotation;
-        Vector3 eLocalBase = startLocalRot.eulerAngles;
 
         // 3) Richtungs-/Winkelermittlung im Parent-Lokalsystem
         Transform parent = targetTr.parent;
@@ -557,8 +633,10 @@ public class AttackController : MonoBehaviour
 
         if (IsPlayerBase(defender))
         {
-            if (defender.name == "P1-Base") defenderWorldPos += p1BaseTargetOffset;
-            else if (defender.name == "P2-Base") defenderWorldPos += p2BaseTargetOffset;
+            var bases = PlayerBaseController.current;
+            bool isP1 = defender.name == "P1-Base";
+            Transform anchor = bases ? (isP1 ? bases.p1EffectAnchor : bases.p2EffectAnchor) : null;
+            defenderWorldPos = anchor ? anchor.position : defenderWorldPos + (isP1 ? p1BaseTargetOffset : p2BaseTargetOffset);
         }
 
         Vector3 goalLocalPos = parent ? parent.InverseTransformPoint(defenderWorldPos) : defenderWorldPos;
@@ -582,7 +660,6 @@ public class AttackController : MonoBehaviour
         float wobAmpX = wobbleAmpX_p;
         float wobAmpZ = wobbleAmpZ_p;
         float wobDecay = Mathf.Clamp01(wobbleDecay_p);
-        float settleTime = 0.12f;
 
         // 6) Ziel-LOCAL-Rotationen
         Quaternion qForwardTilt = startLocalRot * Quaternion.Euler(tiltForwardX_p, tiltForwardY_p, 0f);
@@ -601,143 +678,86 @@ public class AttackController : MonoBehaviour
         if (enableDebugLogs)
             Debug.Log($"[AttackController] AttackAnimation start: {attacker.name} -> {defender.name}, dir={dirLocal}, faceZ={faceZ:0.0}");
 
-        var seq = LeanTween.sequence();
-
         AudioManager.Instance?.PlaySFX2D("Attack_Windup");
+        LeanTween.rotateLocal(target, eLocalForward, windupTime).setEaseOutCubic().setIgnoreTimeScale(true);
+        LeanTween.moveLocal(target, windupLocalPos, windupTime).setEaseOutCubic().setIgnoreTimeScale(true)
+            .setOnComplete(Strike);
 
-        // 8) WINDUP – MoveLocal + RotateLocal parallel
-        seq.append(() =>
+        void Strike()
         {
-            if (!target) return;
-            LeanTween.moveLocal(target, windupLocalPos, windupTime).setEase(LeanTweenType.easeOutQuad)
-                .setIgnoreTimeScale(true);
-            LeanTween.rotateLocal(target, eLocalForward, windupTime).setEase(LeanTweenType.easeOutQuad)
-                .setIgnoreTimeScale(true);
-        });
-        seq.append(LeanTween
-            .delayedCall(windupTime, () => { })
-            .setIgnoreTimeScale(true));
-
-        // 9) PUNCH – Vorstoß + onHit
-        seq.append(() =>
-        {
-            if (!target) return;
-            LeanTween.moveLocal(target, attackLocalPos, punchTime).setEase(LeanTweenType.easeOutQuad)
-                .setIgnoreTimeScale(true)
-                .setOnComplete(() =>
-                {
-                    try { onHit?.Invoke(); }
-                    catch (Exception ex) { Debug.LogError(ex); }
-                });
-            LeanTween.rotateLocal(target, eLocalNear, punchTime).setEase(LeanTweenType.easeOutQuad)
-                .setIgnoreTimeScale(true);
-        });
-        seq.append(LeanTween
-            .delayedCall(punchTime, () => { })
-            .setIgnoreTimeScale(true));
-
-        // 10) RETURN + WOBBLE
-        seq.append(() =>
-        {
-            if (!target) return;
-            LeanTween.moveLocal(target, startLocalPos, returnTime).setEase(LeanTweenType.easeOutQuad)
-                .setIgnoreTimeScale(true);
-
-            StartReturnWobbleLocal_DriftingCenter(
-                targetTr,
-                baseStartLocal: Quaternion.Euler(eLocalNear),
-                baseEndLocal: startLocalRot,
-                totalTime: Mathf.Max(wobbleTotal, returnTime),
-                cycles: wobbleCycles,
-                ampXDeg: wobAmpX,
-                ampZDeg: wobAmpZ,
-                decay: wobDecay,
-                onDone: null
-            );
-        });
-
-        // 11) Abschluss
-        float waitTotal = Mathf.Max(returnTime, wobbleTotal);
-        seq.append(
-            LeanTween.delayedCall(waitTotal, () =>
-            {
-                if (!targetTr || !target)
-                {
-                    if (attackerIdOpt.HasValue) EndAttackAndMaybeRunPending(attackerIdOpt.Value);
-                    return;
-                }
-
-                LeanTween.rotateLocal(target, eLocalBase, settleTime).setEase(LeanTweenType.easeOutSine)
-                    .setIgnoreTimeScale(true)
-                    .setOnComplete(() =>
-                    {
-                        if (!targetTr)
-                        {
-                            if (attackerIdOpt.HasValue) EndAttackAndMaybeRunPending(attackerIdOpt.Value);
-                            return;
-                        }
-
-                        targetTr.localPosition = startLocalPos;
-                        targetTr.localRotation = startLocalRot;
-                        SetFigureBack_ForModel(targetTr);
-
-                        var df = attacker.GetComponentInParent<Display_Figure>();
-                        if (df != null) df.IS_ATTACKING = false;
-
-                        if (attackerIdOpt.HasValue) EndAttackAndMaybeRunPending(attackerIdOpt.Value);
-                    });
-            }).setIgnoreTimeScale(true)
-        );
-    }
-
-    // Return-Wobble mit DRIFT des Center-Rotationspunktes
-    private void StartReturnWobbleLocal_DriftingCenter(
-        Transform tr,
-        Quaternion baseStartLocal,
-        Quaternion baseEndLocal,
-        float totalTime,
-        int cycles,
-        float ampXDeg,
-        float ampZDeg,
-        float decay,
-        System.Action onDone)
-    {
-        if (tr == null) { onDone?.Invoke(); return; } // HARD
-
-        totalTime = Mathf.Max(0.01f, totalTime);
-        cycles = Mathf.Max(1, cycles);
-        decay = Mathf.Clamp01(decay);
-
-        var wobSeq = LeanTween.sequence();
-
-        int halfs = cycles * 2;
-        float segT = Mathf.Max(0.01f, totalTime / halfs);
-        float ax = ampXDeg;
-        float az = ampZDeg;
-
-        for (int i = 0; i < halfs; i++)
-        {
-            float tCenter = (i + 1) / (float)halfs;
-            Quaternion center = Quaternion.Slerp(baseStartLocal, baseEndLocal, tCenter);
-
-            float sign = (i % 2 == 0) ? 1f : -1f;
-            Quaternion targetRot = center * Quaternion.Euler(sign * ax, 0f, sign * az);
-
-            wobSeq.append(
-                LeanTween.rotateLocal(tr.gameObject, targetRot.eulerAngles, segT)
-                    .setEase(LeanTweenType.easeOutQuad)
-                    .setIgnoreTimeScale(true)
-            );
-
-            if (i % 2 == 1) { ax *= decay; az *= decay; }
+            LeanTween.rotateLocal(target, eLocalNear, punchTime).setEaseInQuad().setIgnoreTimeScale(true);
+            LeanTween.moveLocal(target, attackLocalPos, punchTime).setEaseInCubic().setIgnoreTimeScale(true)
+                .setOnComplete(Contact);
         }
 
-        wobSeq.append(
-            LeanTween.rotateLocal(tr.gameObject, baseEndLocal.eulerAngles, segT * 0.8f)
-                .setEase(LeanTweenType.easeOutQuad)
-                .setIgnoreTimeScale(true)
-                .setOnComplete(() => onDone?.Invoke())
-        );
+        void Contact()
+        {
+            try { onHit?.Invoke(); }
+            catch (Exception ex) { Debug.LogError(ex); }
+            if (!target) return;
+            if (contactHold > 0f)
+                LeanTween.delayedCall(target, contactHold, Recover).setIgnoreTimeScale(true);
+            else
+                Recover();
+        }
+
+        void Recover()
+        {
+            var contactRotation = Quaternion.Euler(eLocalNear);
+            float duration = Mathf.Max(returnTime, wobbleTotal);
+            LeanTween.moveLocal(target, startLocalPos, returnTime).setEaseOutCubic().setIgnoreTimeScale(true);
+            LeanTween.value(target, 0f, 1f, duration).setIgnoreTimeScale(true)
+                .setOnUpdate((float t) =>
+                {
+                    float rest = 1f - t;
+                    float wave = Mathf.Sin(t * wobbleCycles * 2f * Mathf.PI) *
+                                 Mathf.Pow(wobDecay, t * wobbleCycles) * rest;
+                    Quaternion center = Quaternion.Slerp(contactRotation, startLocalRot, 1f - rest * rest);
+                    targetTr.localRotation = center * Quaternion.Euler(wave * wobAmpX, 0f, wave * wobAmpZ);
+                })
+                .setOnComplete(() =>
+                {
+                    targetTr.localPosition = startLocalPos;
+                    targetTr.localRotation = startLocalRot;
+                    SetFigureBack_ForModel(targetTr);
+                    var df = attacker.GetComponentInParent<Display_Figure>();
+                    if (df) df.IS_ATTACKING = false;
+                    if (attackerIdOpt.HasValue) EndAttackAndMaybeRunPending(attackerIdOpt.Value);
+                });
+        }
+    }
+
+    private void PlayContactSlash(GameObject attacker, GameObject defender)
+    {
+        if (!contactSlash || slashSize <= 0f || !attacker || !defender) return;
+        Transform anchor = SpecialMoveRunner.GetFigureEffectAnchor(defender);
+        var bases = PlayerBaseController.current;
+        if (IsPlayerBase(defender) && bases)
+            anchor = defender.name == "P1-Base" ? bases.p1EffectAnchor : bases.p2EffectAnchor;
+        if (!anchor) return;
+        var canvas = anchor.GetComponentInParent<Canvas>();
+        if (!canvas) return;
+
+        // Keep the painted stroke alive at the contact position if the defender dies.
+        Transform board = canvas.rootCanvas.transform;
+        Vector3 hit = board.InverseTransformPoint(anchor.position);
+        Vector3 direction = hit - board.InverseTransformPoint(attacker.transform.position);
+        var go = new GameObject("Contact slash", typeof(RectTransform), typeof(RawImage));
+        go.layer = board.gameObject.layer;
+        var slash = go.GetComponent<RawImage>();
+        slash.raycastTarget = false;
+        slash.texture = contactSlash;
+        slash.color = new Color(1f, 0.87f, 0.64f);
+        var rect = slash.rectTransform;
+        rect.SetParent(board, false);
+        rect.localPosition = hit + Vector3.back * 12f;
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        rect.localRotation = Quaternion.Euler(0f, 0f, angle - 65f);
+        rect.sizeDelta = Vector2.one * slashSize;
+        rect.localScale = new Vector3(0.55f, 0.82f, 1f);
+        LeanTween.scale(go, new Vector3(1.12f, 1f, 1f), 0.16f).setEaseOutCubic().setIgnoreTimeScale(true);
+        slash.CrossFadeAlpha(0f, 0.16f, true);
+        LeanTween.delayedCall(go, 0.17f, () => Destroy(go)).setIgnoreTimeScale(true);
     }
     #endregion
 

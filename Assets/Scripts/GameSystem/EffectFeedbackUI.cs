@@ -202,9 +202,8 @@ public class EffectFeedbackUI : MonoBehaviour
     {
         if (!move || move.Stats == null) return null;
         var parts = new List<string>();
-        foreach (var step in move.Stats)
+        foreach (var step in move.EffectSteps())
         {
-            if (step == null) continue;
             string stat = step.SPECIALMOVE_CHANGE_STATS_INTEGER switch
             {
                 ChangedIntegerStats.Figure_Health or ChangedIntegerStats.Player_Health => "HP",
@@ -264,8 +263,7 @@ public class EffectFeedbackUI : MonoBehaviour
         _caption.rectTransform.sizeDelta = new Vector2(420, 44);
 
         _panel = Rect("EffectLog", _root);
-        _panel.anchorMin = _panel.anchorMax = new Vector2(1, 0.5f);
-        _panel.pivot = new Vector2(1, 0.5f);
+        _panel.anchorMin = _panel.anchorMax = _panel.pivot = Vector2.up;
         _logTitle = Label("Effektlog  –", _panel, 18, TextAlignmentOptions.MidlineLeft);
         _logTitle.color = Gold;
         _logTitle.raycastTarget = true;
@@ -501,9 +499,8 @@ public class EffectFeedbackUI : MonoBehaviour
         _root.anchoredPosition = Vector2.zero;
         _root.sizeDelta = _parentSize / scale;
         _root.localScale = Vector3.one * scale;
-        // Keep the log clear of the top and bottom edges.
         _panel.sizeDelta = new Vector2(Mathf.Min(280, _root.rect.width * 0.185f), Mathf.Min(470, _root.rect.height * 0.54f));
-        _panel.anchoredPosition = new Vector2(-16, 0);
+        _panel.anchoredPosition = new Vector2(16, -16);
     }
 
     private RectTransform Rect(string name, Transform parent)

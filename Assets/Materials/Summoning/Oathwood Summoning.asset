@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6cffa2bd50640a8beb1c1f3c77301a1, type: 3}
+  m_Name: Oathwood Summoning
+  m_EditorClassIdentifier:
+  sealShader: {fileID: 4800000, guid: 5978ce1ea6104c58a7af78da1231e791, type: 3}
+  effigyShader: {fileID: 4800000, guid: 3a089470e4b54779a661bfeb4323ddd3, type: 3}
+  duration: 0.82
+  radiusLimits: {x: 50, y: 83}
+  impactShake: 6.5
+  heart:
+    pattern: 0
+    emblem: {fileID: 2800000, guid: 0f4ca1fa3dfe1c84fb38e194d9491b60, type: 3}
+    ink: {r: 0.94, g: 0.19, b: 0.31, a: 1}
+    metal: {r: 1, g: 0.81, b: 0.49, a: 1}
+    intensity: 1.05
+    sealSize: 1.03
+    rotationDegrees: 38
+  spade:
+    pattern: 1
+    emblem: {fileID: 2800000, guid: 1cec7a11ad299d44f8351f8ca25d8fba, type: 3}
+    ink: {r: 0.43, g: 0.32, b: 0.94, a: 1}
+    metal: {r: 0.81, g: 0.88, b: 1, a: 1}
+    intensity: 1.08
+    sealSize: 1
+    rotationDegrees: -52
+  club:
+    pattern: 2
+    emblem: {fileID: 2800000, guid: b8703f7cee864e94f84fd43f8de2ce2c, type: 3}
+    ink: {r: 0.12, g: 0.76, b: 0.4, a: 1}
+    metal: {r: 0.97, g: 0.79, b: 0.39, a: 1}
+    intensity: 1.1
+    sealSize: 1.05
+    rotationDegrees: 60
+  diamond:
+    pattern: 3
+    emblem: {fileID: 2800000, guid: 21dee18cda6d15744b3d3c26bd1c0ab9, type: 3}
+    ink: {r: 0.13, g: 0.78, b: 0.97, a: 1}
+    metal: {r: 1, g: 0.88, b: 0.62, a: 1}
+    intensity: 1
+    sealSize: 0.98
+    rotationDegrees: -33

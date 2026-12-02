@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a1f36652444a164284fe5646593662f, type: 3}
+  m_Name: Spell - CODEX 10 - Toll of Thorns
+  m_EditorClassIdentifier: Assembly-CSharp::SpecialMove
+  mode: 1
+  presentation:
+    theme: {fileID: 11400000, guid: 1e1397a00bf94e09bc850babd7f8a003, type: 2}
+    cinematicIntroduction: 0
+    skipWhenLinked: 1
+    screenShake: 0
+    sequence:
+    - kind: 0
+      pattern: 8
+      target: 2
+      sign: 0
+      duration: 0.34
+      scale: 1
+      intensity: 0.85
+      opacity: 0.9
+      particles: 8
+      playImpactSound: 0
+    - kind: 0
+      pattern: 10
+      target: 2
+      sign: 0
+      duration: 0.34
+      scale: 1
+      intensity: 0.85
+      opacity: 0.9
+      particles: 8
+      playImpactSound: 0
+  SPECIALMOVE_ID: CODEX_SPELL_10
+  SPECIALMOVE_TITLE: Toll of Thorns
+  SPECIALMOVE_DESCRIPTION: Your base takes 10 damage. Gain 30 player mana.
+  SPECIALMOVE_LOAD_COST: 6
+  Stats:
+  - editor_NodePosition: {x: 0, y: 0}
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 0
+    SPECIALMOVE_TARGET_PLAYER: 1
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: -10
+    SpecialAnimations: []
+  - editor_NodePosition: {x: 340, y: 0}
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 0
+    SPECIALMOVE_TARGET_PLAYER: 1
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 4
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: 30
+    SpecialAnimations: []

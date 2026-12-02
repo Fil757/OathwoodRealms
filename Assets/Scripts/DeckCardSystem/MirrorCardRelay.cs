@@ -106,7 +106,7 @@ namespace TCG
             if (!mirrorDisplay) return;
 
             // Ghost-Flight (kein Cast), eigener Canvas → eigener CentralPoint wird lokal aufgelöst
-            mirrorDisplay.PlayMirrorGhostFlight(targetGrave, alsoDustAndShake: true);
+            mirrorDisplay.PlayMirrorGhostFlight(targetGrave, alsoDustAndShake: false);
         }
 
         /// <summary>

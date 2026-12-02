@@ -17,6 +17,7 @@ MonoBehaviour:
   Figure_SO_Data: {fileID: 0}
   FigurePrefab: {fileID: 0}
   SpecialMoveData: {fileID: 11400000, guid: 9f237e21ac45c7644b727c6df1e24e25, type: 2}
+  spellCastStyle: {fileID: 11400000, guid: acb796e04e93517fb8b745aca5e96797, type: 2}
   FieldCardData: {fileID: 0}
   CardVariant: A
   DisplayNameOverride: Solid Club

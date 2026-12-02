@@ -1135,13 +1135,8 @@ public class FieldCardController_P2 : MonoBehaviour
     {
         AudioManager.Instance?.PlaySFX2D("FieldEffect_Punch");
 
-        ParticleController.Instance?.PlayParticleEffect(
-            Vector3.zero,
-            card.cristals_circle_particle_index,
-            new Vector3(150f, 150f, 150f),
-            Quaternion.Euler(-90f, 0f, 0f),
-            GameObject.Find("Game-Canvas/CentralEffectPosition")?.transform
-        );
+        ParticleController.Instance?.PlayCentralFieldEffect(card.cristals_circle_particle_index,
+            GameObject.Find("Game-Canvas/CentralEffectPosition")?.transform);
 
         CameraShake.current?.Shake(0.4f, 3f);
     }
@@ -1154,13 +1149,8 @@ public class FieldCardController_P2 : MonoBehaviour
         FieldCaster_P2.instance?.PlayParticleAt(FieldCardSlot[index], fieldVfxIndex_Main);
         FieldCaster_P2.instance?.PlayParticleAt(FieldCardSlot[index], card.cristals_load_particle_index);
 
-        ParticleController.Instance?.PlayParticleEffect(
-            Vector3.zero,
-            card.cristals_circle_particle_index,
-            new Vector3(150f, 150f, 150f),
-            Quaternion.Euler(-90f, 0f, 0f),
-            GameObject.Find("Game-Canvas/CentralEffectPosition")?.transform
-        );
+        ParticleController.Instance?.PlayCentralFieldEffect(card.cristals_circle_particle_index,
+            GameObject.Find("Game-Canvas/CentralEffectPosition")?.transform);
 
         CameraShake.current?.Shake(0.2f, 2f);
     }
@@ -1178,9 +1168,9 @@ public class FieldCardController_P2 : MonoBehaviour
     {
         if (move == null) return SpecialMoveController.ActiveSide.P2;
 
-        if (move.Stats != null && move.Stats.Length > 0)
+        var first = move.EffectSteps().FirstOrDefault();
+        if (first != null)
         {
-            var first = move.Stats[0];
             return first.SPECIALMOVE_TARGET_PLAYER switch
             {
                 TargetedPlayer.Self => SpecialMoveController.ActiveSide.P2,

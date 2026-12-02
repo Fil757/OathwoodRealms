@@ -7,14 +7,16 @@ Stand: 25.10.2026, `91c56beccff18df8577f20e7977a725a097f3168`. Statische Archite
 | Ort | Bedeutung |
 |---|---|
 | `Assets/Scripts/` | 102 eigene C#-Dateien; zugleich Git-Root |
-| `Assets/Scenes/TitleScene.unity` | Buildindex 0; Menü, Tutorial-Toggle, Szenenwechsel und Beenden |
+| `Assets/Scenes/TitleScene.unity` | Buildindex 0, Menü, Szenenwechsel und Beenden. Der Tutorial-Schalter ist ausgeblendet und ausgeschaltet. |
 | `Assets/Scenes/SampleScene.unity` | Buildindex 1; vollständige lokale Demo mit zwei Seiten, Bibliotheken, Controllern und Bot |
 | `Assets/Scenes/Showcase.unity`, `VisualNovelTest.unity` | Zusätzliche Szenen, nicht im aktuellen Build; keine direkte eigene Gameplay-Skriptkomponente im untersuchten Szenentext gefunden |
 | `Assets/Prefabs/DeckCard.prefab` | Kartenanzeige, Hover, Abwerfen, Rechtsklick; konkrete Daten in Szene durch Overrides |
 | `Assets/Prefabs/Figure_Base_Assets.prefab` | Figurenkomponenten, Stats, Auswahl, Action-Lock, Buttons und Kontakt-Schatten; seit 22.11.2026 HP-Text unter `Health_Load/Healthbar_Figure/Green_Bar/Health_txt` als `aktuell / maximal` und Load-Text unter `Health_Load/Loadbar_Figure/Blue_Bar/Load_txt` als `aktuell / 100`. Alte Texte `Health-Text_v2` und `Load-Text_v2` deaktiviert (statischer Befund, nicht laufzeitgeprüft). |
 | `Assets/Prefabs/Loadbar_Figure.prefab` | Load-Anzeige mit gefülltem `Blue_Bar`-Image und `Load_txt`; im `Figure_Base_Assets`-Prefab an `Display_Figure.LoadBar` und `loadText` gebunden. Seit 22.11.2026 Füllstand und Text laufend aus `FIGURE_LOAD`, Maximum 100; keine zusätzliche Farb- oder Blinklogik. Bei aktiviertem `showMaxLoadInText` bleibt der Text bei Load 0 vollständig leer und erscheint bei positiven Werten wieder als `aktuell / 100`. Platzhaltertext `100 / 100` entspricht dem vollen Vorschau-Balken. |
 | `Assets/Prefabs/Figures - Game Ready Models/` | F0001–F0021-Modellprefabs und figurspezifische visuelle Referenzen |
-| `Assets/Prefabs/Figure - Buttons/FigureButtons.prefab` | Vier Aktionsbuttons mit Kostenfarben und Targeting-/Actionrouting |
+| `Assets/Prefabs/Figure - Buttons/FigureButtons.prefab` | Enthält die vier Aktionsbindungen je Figur. Das lokale Buttonfeld bleibt beim Spielen ausgeblendet. |
+| `Assets/Resources/FigureActionPanel.prefab` | Gemeinsames Aktionsfeld am linken Rand des P1-HUD mit Figurenporträt, Zielname, Manakosten und Tastenkürzeln. |
+| `Assets/Resources/GuardTokenActionPanel.prefab` | Variante des Figurenmenüs für P1-GuardTokens. „Spend Mana“ und „Spend Health“ starten die Figurenwahl. „Defend“ aktiviert den Block bis zum nächsten eigenen Zug. |
 | `Assets/Prefabs/PokerCard.prefab` | Pokeranzeige, Grundlage der animierten Mana-Zuteilung |
 | `Assets/Prefabs/FieldCardPlaceholder.prefab` | Artefaktslot mit DeckCardDisplay und fünf Lebenspunkten |
 | `Assets/Prefabs/Trap_Damage.prefab` | Generischer Trap-Kristall, Lebenspunkte und Infobutton; Name bezeichnet nicht jede damit dargestellte Falle |
@@ -43,7 +45,47 @@ In SampleScene wurden 190 direkt serialisierte eigene Skriptkomponenten gefunden
 
 Wichtige serialisierte Einstellungen:
 
-- `GameProcessController`: Handziel 4, Pokerzahl 7, Spieler-Mana +50, Intro aktiv, Camera-Intro 3 s, unbenutztes `actions_perTurn` 5.
+- `GameProcessController` startet die SampleScene in der endgültigen Kameraposition. Das Handziel beträgt vier Karten. Ein regulärer Zugbeginn gibt sieben Pokerkarten und 50 Spieler-Mana.
+- Die beiden Basis-Prefabs verwenden dasselbe Material `PortraitDome`. Es zeichnet Porträt, Glas, gravierte Fassung und beide Energiekammern auf einer UI-Fläche. `BaseStationFrame` liest die bestehenden `BaseDomeGauge`-Images. Änderungen von `fillAmount` steuern Füllstand und Lichtimpuls. Die numerischen Werte kommen weiterhin aus `Display_Figure`, das Restdeck aus `PlayerDeck`. Der aktive Spieler folgt `TurnManager.activePlayer`.
+- `BasePlateLayout` verankert die eigene Base unten links und die gegnerische oben rechts. Die Größe berücksichtigt die Handmaske und die verfügbare Bildschirmfläche. `BasePortraitAnchor` projiziert das jeweils sichtbare Porträt auf die Effektebene des Bretts. Weitere Charaktere können dieselben Prefab-Komponenten mit eigenem Porträt, Namen, Spielerkennung und Edelsteinfassung verwenden.
+- Ein tatsächlicher HP-Verlust der lokal sichtbaren eigenen Basis löst über `PlayerBaseController` einmal `PlayerGlassImpact` aus. Ein gemeinsames, für Eingaben durchlässiges Mesh zeichnet kurz den roten Rand und Risse. Folgeeinschläge verwenden es erneut.
+- Play-Mode-Prüfung der Medaillons am 30.11.2026. Warden wechselte von 200 HP und 100 Mana auf 140 und 35, danach auf 160 und 50. Beide Ansichten erreichten dieselben Füllstände. Ein Kartenzug änderte beide Restdeckanzeigen von 52 auf 51. Beim Zugwechsel auf P2 wechselte die Hervorhebung in beiden Ansichten auf Thorn Knight. [Matchansicht mit Medaillons](../../../Documentation/PlayerMedallions.png)
+- Beim Thorn Knight zeigten beide Ansichten 30 HP und 0 Mana sowie nach Auffüllen 200 HP und 100 Mana. Ein weiterer Gewinn am Maximum löste keinen lokalen Kuppelimpuls aus. Bei 1366 × 768, 1920 × 1080 und 2560 × 1440 lagen die vier projizierten Basisecken jeweils innerhalb eines Pixels der betreffenden Bildschirmecke. Der Test lief im Unity-Editor.
+- Frühere Play-Mode-Prüfung des eigenen Glastreffers bei 1920 × 1080. Gegnerschaden und null eigener HP-Verlust ließen den bildschirmweiten Glaseffekt aus. [Frühere Matchansicht](../../../Documentation/PlayerBases.png) · [Eigener Treffer](../../../Documentation/PlayerDomeHit.png)
+
+<details>
+<summary>Materialgrafiken und ImageGen-Prompts der Medaillons</summary>
+
+Die integrierte Bildgenerierung lieferte die beiden Materialgrafiken. Der Shader legt das Metallband entlang der Ellipse und färbt den blauen Stein für Thorn Knight rubinrot. Die Serifenschrift verwendet einen statischen TextMeshPro-Atlas aus STIXGeneral Bold. Die [Schriftlizenz](../../ArtWork/PlayerBases/STIX-LICENSE.txt) liegt bei.
+
+- [ChasedGold.png](../../ArtWork/PlayerBases/ChasedGold.png) — Create a production game MATERIAL texture, the unwrapped metal bezel of a candlelit medieval fantasy portrait medallion. A perfectly front-facing FLAT orthographic scan of ONE straight, continuous, HORIZONTAL rectangular strip of finely chased antique gold over dark umber bronze. Wide landscape 3:1 composition, the strip fills the entire image to all four borders, cropped flush at left and right for horizontal tiling. Cross-section from TOP TO BOTTOM: narrow gleaming polished gold rolled lip, deep chocolate-bronze recessed groove, a broad middle frieze of delicately chiseled flowing alternating acanthus leaf tips and curling pointed vines sculpted in relief, narrow recessed groove, second raised bright honey-gold polished lip, darkest bronze underside. One coherent decorative band. Authentic restrained old-world goldsmith workmanship, sharply modeled bevels, narrow ivory specular glints picked out against very dark patinated recesses, realistic fine hammered warm metal texture and micro-scratches. Handcrafted high-end fantasy TCG, warm firelight raking from upper left. Rhythmic sparse readable leaves, no sheet of repeated rows. Straight PARALLEL horizontal edges. No curved frame, no complete medallion, no perspective, no background, no gems, no lettering, no icons, absolutely no text.
+- [MedallionFinial.png](../../ArtWork/PlayerBases/MedallionFinial.png) — Stylized-concept. Single isolated JEWELRY FITTING sprite, transparent background. Straight-on orthographic view of a master goldsmith's fantasy medallion FINIAL. Low broad horizontal 2:1 silhouette. A brilliant luminous deep cyan sapphire in a DIAMOND/RHOMBUS CUT (one tip straight up, one down), four large geometric triangular gemstone facets catching white-blue light. Gem roughly one fourth of the full width; its center is at one third of image width and halfway down. It sits inside a chunky, pointed diamond-shaped concentric gilded bezel, blackened bronze recess between two polished antique-gold rims. From the RIGHT corner of this diamond extends a single long elegantly curving tapering flame- or acanthus-leaf-shaped swept gold spur that can join a bezel rail, running horizontally to the right; one smaller solid spur curves downward on the left. Sharp spear-like ends, as if carved out of a clasp on a sacred sword. Strong simple silhouette readable at 64px. Authenticated high fantasy TCG artifact art, rich firelit gold polished bevels, sharp creamy specular glints, deep warm metal shadows. Painterly product realism with immaculate material depth. Extremely close cropped sprite with entire fitting visible, minimal transparent padding. No ring, no background, no plate, no additional gems, no letters, no scenery, no dropped shadow.
+
+</details>
+
+<details>
+<summary>Früherer Entwurf mit Festungsmotiven und zugehörige ImageGen-Prompts</summary>
+
+Die beiden transparenten Sprites stammen aus der integrierten Bildgenerierung. Jeder Prompt setzt sich aus dem gemeinsamen Anfang, dem Motiv und dem gemeinsamen Ende zusammen.
+
+- Anfang „Stylized-concept game artwork. A single collectible hand-painted miniature castle building, isolated cutout on fully transparent background for a premium dark medieval tabletop card game HUD.“
+- [WardenKeep.png](../../ArtWork/PlayerBases/WardenKeep.png) „An ancient forest warden's fortified gatehouse, broad stout weathered pale limestone central square tower, two shorter round towers with patinated jade green peaked roofs, tiny green pennant, ivy, one golden lit arched gate; romantic early-Renaissance architecture.“
+- [ThornCitadel.png](../../ArtWork/PlayerBases/ThornCitadel.png) „A thorn knight's imposing castle gatehouse, angular dark steel battlements, two tall crimson roof spires, red pennant, a red-gold glowing arched gate; severe Gothic architecture.“
+- Ende „Three-quarter frontal view of the full little building with a compact stone foundation, like a painted diorama chess piece, square canvas, centered and filling the frame with modest safe padding. Strong simple unmistakable castle silhouette with broad shapes readable at 90 pixels tall, restrained warm rim highlights, deep shadows, earthy palette, crisp painterly edges. No scenery, sky, floating effects, people, letters, typography, borders, coin or UI.“
+
+</details>
+
+<details>
+<summary>Basisporträts und ImageGen-Prompts</summary>
+
+Die beiden Sprites wurden mit dem integrierten ImageGen erstellt. Der jeweilige Motivtext steht zwischen dem gemeinsamen Anfang und Ende.
+
+- Anfang: “Stylized-concept. Square portrait icon for the fantasy card game Oathwood Realms.”
+- [Warden.png](../../ArtWork/PlayerBases/Warden.png): “A weathered elven forest warden with warm tawny features, an emerald green hood, a small leaf-bronze clasp, and a silver streak at his temple. Looks slightly right toward the viewer. Deep forest green and teal with a warm amber key light.”
+- [ThornKnight.png](../../ArtWork/PlayerBases/ThornKnight.png): “An imposing masked knight in an ancient blackened steel helmet with a narrow glowing amber eye slit, crimson hood and a restrained pair of bronze thorn ridges along the helmet brow. Looks slightly left toward viewer. Deep oxblood, burnt umber, cold metal and firelight.”
+- Ende: “Very tight head and shoulders, face centered and filling middle two thirds, eyes slightly above center. Hand-painted traditional richly pigmented gouache fantasy card illustration on a moody dark painted background, strong clean readable contour and intentionally simplified masses to read at 72 pixels. Painterly realism, dramatic side light, restrained elegant details. Full bleed illustration only. No text, no border, no frames, no icons.”
+
+</details>
 - Beide `PlayerDeck`: `startupDeckSource = BackDeck_1`; jeweils 52 Einträge. Karten zählen nach Auflösung der **Prefab-Overrides**, nicht nur der gemeinsamen DeckCard-Prefabvorlage.
 - Alle vier `Display_Figure`-Basisobjekte verwenden `Player1.asset` mit 200 HP/100 Mana. Die serialisierten Runtime-Nullwerte werden in Awake überschrieben.
 - Beide Feldcontroller: Checkdelay 0,005 s statt C#-Default 0,1 s; Connectorintervall 0,1 s statt Default 0,25 s; Heartbeat 2 s, nur Log.
@@ -56,7 +98,7 @@ Wichtige serialisierte Einstellungen:
 | Zustand | Besitzer / Repräsentation | Leser und Mutatoren |
 |---|---|---|
 | Aktive Seite | `TurnManager.activePlayer` als String; zusätzlich `SpecialMoveController.activeSide` | GameProcess, Bot, UI, Runnererzeugung; nicht eine einzige automatisch konsistente Quelle |
-| Auswahl / Zielrahmen | TurnManager aktuelle Figuren/Ziele und Arrays | ClickableFigure, FigureButtons, Targeting, Attack |
+| Auswahl / Zielrahmen | TurnManager hält aktuelle Figuren, Ziele, Figurenarrays und pro Seite den zuletzt links angeklickten GuardToken (`current_token_P1` bzw. `current_token_P2`). Die Zuordnung erfolgt über das direkte Elternobjekt `P1_GuardTokens` bzw. `P2_GuardTokens`. | ClickableFigure, FigureButtons, Targeting, Attack |
 | HP/Mana/ATK/DEF/Kosten | `Display_Figure` an Figuren und Basen | Damage/Heal/Load/BaseStatChange, Controller, UI und Bot |
 | Spielerhaupt-/Spiegelwerte | Mehrere Display_Figure-Objekte, `PlayerBaseController`-Caches | Kartenkosten und GameOver lesen die Caches; Controller verändert die Darstellungen |
 | Deck | `PlayerDeck.deckCards` mit Template-GameObjects | GiveCard entfernt, RemoveCard gibt Template zurück, Bot liest Hand |
@@ -98,7 +140,7 @@ Dies ist ein Abhängigkeitsdiagramm, kein deterministischer Zeitplan. Nicht jede
 
 ### A — Figur beschwören
 
-Linksklick auf die Kartenfläche (`Button.onClick` am Wurzelobjekt der Kartenvorlage) → `PlaySelfFlightAndNotifyMirror` → `PlaySelfAndNotifyCoroutine` prüft gecachtes Spieler-Mana, bezahlt Haupt-/Spiegelbasis via `LoadPaySystem`, meldet `OnCardPlayedVisual` → `MirrorCardRelay` animiert den Zwilling → `FlyRoutine` → `CastNow` → `FigureCaster.Cast/DoCast`. Template aus Bibliothek oder Fallback; neues Display lädt SO, HP voll/Mana 0; Summontrigger an beide Feldcontroller; Arrays und Darstellung werden aktualisiert. Danach startet der Kartenpfad optional `SPECIAL_B`.
+Linksklick auf die Kartenfläche (`Button.onClick` am Wurzelobjekt der Kartenvorlage) → `PlaySelfFlightAndNotifyMirror` → `GetPlayState` prüft Spielbarkeit und verfügbares Mana an der zahlenden Basis → `PlaySelfAndNotifyCoroutine` bezahlt Haupt- und Spiegelbasis über `LoadPaySystem` und meldet `OnCardPlayedVisual` → `MirrorCardRelay` animiert den Zwilling → `FlyRoutine` → `CastNow` → `FigureCaster.Cast/DoCast`. Template aus Bibliothek oder Fallback; neues Display lädt SO, HP voll/Mana 0; Summontrigger an beide Feldcontroller; Arrays und Darstellung werden aktualisiert. Danach startet der Kartenpfad optional `SPECIAL_B`.
 
 ### B — Gleichfarbigen Slot ersetzen
 
@@ -106,7 +148,7 @@ Linksklick auf die Kartenfläche (`Button.onClick` am Wurzelobjekt der Kartenvor
 
 ### C — Standardangriff
 
-`FigureButtonTargeting` oder `BotRunner` → `AttackController.FigureAttack/AttackWithFigure` → Mana-/Gegner-/Zielprüfung → gegebenenfalls Pending-Eintrag → `StartAttackNow/PerformAttack` beendet Defense und meldet Angriff → `AttackAnimation_WithTilt` → Treffer-Callback → `DamageToFigure.ApplyDamage` bzw. Basisschaden und `LoadPay` → Kill/Trigger/Refresh → `EndAttackAndMaybeRunPending`. Angriffsevent und tatsächlicher Schaden sind zeitlich getrennt.
+`FigureButtonTargeting` oder `BotRunner` → `AttackController.FigureAttack/AttackWithFigure` → Mana-/Gegner-/Zielprüfung → gegebenenfalls Pending-Eintrag → `StartAttackNow/PerformAttack` beendet Defense und meldet Angriff → `FigureDuelMotion` für zwei Figuren mit Miniaturen, sonst `AttackAnimation_WithTilt` → Treffer-Callback → `DamageToFigure.ApplyDamage` bzw. Basisschaden und `LoadPay` → Kill/Trigger/Refresh → `EndAttackAndMaybeRunPending`. Angriffsevent und tatsächlicher Schaden sind zeitlich getrennt.
 
 ### D — Zufallsziel
 
@@ -118,7 +160,11 @@ Linksklick auf die Kartenfläche (`Button.onClick` am Wurzelobjekt der Kartenvor
 
 ### F — Zauberkarte
 
-Gemeinsamer Kartenkosten-/Flugpfad → `SpellCaster.CanCast` und `Cast` → `SpecialMoveController.Play_SpellFromDeckCard` meldet Spelltrigger → gleicher Runner wie E, jedoch ohne zusätzliche Figurenkostenzahlung. Fehlende Ziele sind nicht generell vor dem Bezahlen ausgeschlossen. Deckdraw im Runner benutzt das globale `PlayerDeck.current`.
+Beim Cast-Zeitpunkt des Kartenflugs übergibt `SpellCaster.Cast` die Zauberkarte und ihren Besitzer an `SpecialMoveController.PlayDeckSpell`. `StartDeckSpell` spielt die zentrale Aura samt Sound ab, meldet den Zauber beiden Feldcontrollern und startet den Runner. Der Spiegelflug und die Teil-Moves einer Sequenz lösen keine weitere Zauber-Aura aus. Es fallen die Kartenkosten an. Fehlende Ziele sind nicht generell vor dem Bezahlen ausgeschlossen. Deckdraw im Runner benutzt das globale `PlayerDeck.current`.
+
+Im DeckCard-Inspector bestimmt **Spell Cast Style** die Darstellung. Die sechs Profile liegen unter `Assets/ScriptableObjects/Spell Cast Styles`. **Aura Color** setzt die Farbe, **Aura Scale** die Größe relativ zum Feldkarten-Effekt, **Cast Sound** den AudioClip und **Volume** seine Lautstärke. Größe 0 blendet die Aura aus. Ein leeres Soundfeld schaltet den Profilton aus. Ein eigenes Profil lässt sich über **Create → TCG → Spell Cast Style** anlegen. Karten ohne Profil verwenden **Default Spell Cast Style** am Szenenobjekt **SpecialMoveController**.
+
+Unter **ParticleGenerator → Particle Controller → Spell Aura Vertical Offset** lässt sich die Höhe aller Zauberkarten-Auren gemeinsam einstellen. Der Standardwert 20 verschiebt die Aura auf dem Spielfeld nach oben. Bei 0 liegt sie auf der Höhe der Feldkarten-Aktivierung.
 
 ### G — Artefakt aktivieren/deaktivieren
 
@@ -133,6 +179,8 @@ Seit 26.11.2026 registriert `AddNewTrapCard` jede ausgespielte Falle mit ihrem K
 Direkter Angriff, Spill oder Player-HP-Schritt → `PlayerBaseController.SpecialMove_PlayerStatChange` und Basisdisplays → gecachte Werte → `GameOverController.Update` prüft nach Startwartezeit → `TriggerGameOver` setzt einmaliges Flag → `GameOverSequence` und `ShowGameOverScreen`. Leeres Deck benutzt separat `TurnManager.SwitchPlayerToOne/Two` → `TriggerGameOver`. Laufende Aktionen haben keinen allgemein verbindlichen Endzustandscheck.
 
 ## Datenassets und Authoring
+
+Für neue Figurenfähigkeiten gibt es seit 29.11.2026 einen modularen Präsentationspfad mit eigener Zeitleiste, Edit-Mode-Vorschau und vollständigen Presets. Einstieg und Ausführungsgrenzen beschreibt die [Anleitung für modulare Special Moves](MODULAR_SPECIAL_MOVES.md).
 
 `DeckCard` referenziert exakt einen fachlichen Payload über den Kartentyp, enthält aber Felder für alle Payloadarten. `Figure` referenziert Special A/B und optional FieldCard. `FieldCard` referenziert ConditionBlock und Action/StatChange/Reverse. `ConditionBlock` referenziert ConditionItem-Assets. SpecialMove enthält eine geordnete `Stats`-Liste mit Integer-/Bool-/Stringänderungen, Draw, Animationen und Zeitabständen sowie Bot-MakeSense-Bedingungen. IDs und Farben sind teilweise Strings; mehrere Dummies teilen unspezifische IDs. GUID ist Assetidentität, nicht Matchinstanzidentität.
 
@@ -149,6 +197,11 @@ Die folgende Tabelle erfasst alle 102 Dateien unter `Assets/Scripts`. Die Spalte
 | `Animations_Effects/CameraShake.cs` | Geteilte Kameraerschütterung für Treffer, Specials und Spielende. | S |
 | `Animations_Effects/DynamicLayoutSpacing.cs` | Passt UI-Layoutabstand anhand aktiver Kinder an; zählt für das Layout höchstens drei. | S |
 | `Animations_Effects/FadeTargetLine.cs` | Blink-/Fade-Coroutine für Zielverbindungs-Image; Start/Stop über Aktivierung. | S |
+| `Animations_Effects/FigureDuelMotion.cs` | Führt Ausholen, Anflug, Kontakt und Rückkehr anhand der AttackController-Einstellungen aus. Bewegt Miniatur, Bodenschatten und beide Stat-Anzeigen mit den gespeicherten P1-/P2-Offsets. Die Trefferreaktion liest das Ergebnis der Schadensanwendung. | dynamisch |
+| `Animations_Effects/FigureDuelStroke.cs` | Zeichnet die gekrümmte Schlagspur und den Treffer- oder Paradeakzent als auslaufendes Mesh im Welt-Canvas. | dynamisch |
+| `Animations_Effects/FigureDuelRecoil.cs` | Kippt die getroffene Miniatur in Schlagrichtung und federt in ihre Ruhepose zurück. | dynamisch |
+| `Animations_Effects/FigureSummonProfile.cs` | Enthält die vier Familienvarianten, Shader und Zeitvorgaben. Der FigureCaster der SampleScene referenziert das Asset `Oathwood Summoning`. | SO |
+| `Animations_Effects/FigureSummonRitual.cs` | Zeichnet das Siegel auf MainBoard und materialisiert die neue Miniatur. Gibt deren Materialplätze beim Impuls oder beim vorzeitigen Verlassen des Feldes zurück. | dynamisch |
 | `Animations_Effects/FloatAndRotate.cs` | Schweben und Rotieren visueller Objekte wie Kristalle und Ladeelemente. | S/P |
 | `Animations_Effects/GIF_Play.cs` | Loop einer Spritefolge im UI-Image; kein Gameplayzustand. | S |
 | `Animations_Effects/HoverFadeImages.cs` | Pointer-Enter/Exit blendet konfigurierte Images ein/aus; keine Build-Komponentenreferenz gefunden. | — |
@@ -163,7 +216,8 @@ Die folgende Tabelle erfasst alle 102 Dateien unter `Assets/Scripts`. Die Spalte
 | `Damaging/AttackController.cs` | Standardangriff, Defense, Animations-Hit und Kosten; eigene Figurenarrays, per-Figur laufende/pending Angriffe. | S |
 | `Damaging/DamageToFigure.cs` | ApplyDamage berechnet Defense/Spill und HP; KillFigure emittiert Tod, zerstört Objekt und aktualisiert Referenzen. | S |
 | `DeckCardSystem/CardFlightConfig.cs` | Szenenweite Flug-, Timing- und Transformparameter für DeckCardDisplay. | S |
-| `DeckCardSystem/CardHoverLift.cs` | Pointer-Hover hebt Karte und regelt ihre Darstellung/Sortierung. | P |
+| `DeckCardSystem/CardHoverLift.cs` | Hebt und vergrößert die Kartenvorderseite bei Zeigerkontakt. Beim Abflug federt sie zurück. | P |
+| `DeckCardSystem/HandCardGlow.cs` | Zeichnet den pulsierenden Rand der offenen P1-Handkarten. Liest dieselbe Spielbarkeitsprüfung wie der Kartenklick. | P |
 | `DeckCardSystem/CardPlayService.cs` | Statischer Helfer sucht eine konkrete DeckCard in einer Hand und startet deren UI-Spielpfad; ohne Animation Stub. | — |
 | `DeckCardSystem/DeckCard.cs` | TCG-ScriptableObject: CardType, Payloadreferenzen, Grafik/Text, PlayerLoadCost und Bot-MakeSense-Block. | — |
 | `DeckCardSystem/DeckCardDisplay.cs` | Kartenansicht und Regelgateway: SetCard, Klick, Kosten, FlyRoutine, CastNow, Mirror-Event und Graveyard. | S/P |
@@ -175,6 +229,7 @@ Die folgende Tabelle erfasst alle 102 Dateien unter `Assets/Scripts`. Die Spalte
 | `DeckCardSystem/PlayerSideDeckHandling.cs` | MonoBehaviour-Hülle ohne implementierten Start-Inhalt. | S |
 | `DeckCardSystem/RemoveCard.cs` | Abwerfen/Flug/Ablagebereinigung, Template-Rückgabe ins Deck und Spiegelentfernung. | P |
 | `DeckCardSystem/SpellCaster.cs` | CanCast/Cast leitet SpecialMoveData der Zauberkarte in den gemeinsamen SpecialMoveController. | S |
+| `DeckCardSystem/SpellCastStyle.cs` | Gemeinsames Profil für Farbe, Größe, AudioClip und Lautstärke der zentralen Aura beim Ausspielen eines Zaubers. `StartDeckSpell` spielt das Kartenprofil oder den Szenenstandard einmal vor den Feldreaktionen ab. Feldkarten und Zauber verwenden denselben Partikel-Spawn. | Asset |
 | `DummyStuff/DisableMeshesOnStart.cs` | Debughelfer setzt konfigurierte MeshFilter-Meshes auf null; keine Build-Komponentenreferenz gefunden. | — |
 | `DummyStuff/TestScript_PlayerStats.cs` | Manuell aufrufbare Tests/Manipulationen der Spielerwerte; kein automatisiertes Testframework. | S |
 | `DummyStuff/TO_DO_List.cs` | Serialisierte TodoItem-Beschreibungen und Erledigt-Flags; keine ausführbare Featureimplementierung. | — |
@@ -188,14 +243,20 @@ Die folgende Tabelle erfasst alle 102 Dateien unter `Assets/Scripts`. Die Spalte
 | `FieldCardSystem/TrapCardDisplay.cs` | Kristalllebenspunkte, Sortierung und Entfernung der gebundenen Fallenplatzierung. | P |
 | `FieldCardSystem/TrapCardHandler.cs` | Erzeugt die sichtbaren Kristalle und vermittelt ihre Zuordnung zur Fallenplatzierung. | S |
 | `Figure/ButtonCostColor.cs` | Färbt Aktionsbuttons nach Figuren-Mana vs. Normal-/Special-Anzeigekosten; keine verbindliche Validierung. | P |
-| `Figure/ClickableFigure.cs` | P1-Auswahl/Buttons bei Linksklick, Informationen bei Rechtsklick, Hoverfeedback. | P |
+| `Figure/ClickableFigure.cs` | P1-Auswahl/Buttons bei Linksklick, Informationen bei Rechtsklick, Hoverfeedback. Ein Klick skaliert das zugewiesene `extraPumpObject` kurzzeitig auch ohne Hoverschatten, etwa beim Prefab `GuardToken-Mage`. | P |
 | `Figure/Display_Figure.cs` | Kopiert Figure-SO in veränderliche Stats/Flags/Ziele; aktualisiert Anzeige, clampte Basisgrenzen, registriert Passiv. Seit 22.11.2026 optionale Texte `aktuell / maximal` für HP über `showMaxHealthInText` und Load über `showMaxLoadInText`, beide im `Figure_Base_Assets`-Prefab aktiviert; andere Anzeigen behalten standardmäßig nur den aktuellen Wert. `RefreshLoadUI` setzt Text und Füllstand (0–100) beim Initialisieren/Refresh und in jedem `Update`, auch nach Laden oder Bezahlen ohne separaten UI-Refresh. | S/P |
 | `Figure/Figure.cs` | ScriptableObject für Figuren- und Basisdefinitionen, Kosten/Stats, Specials, Passiv und Darstellung. | — |
 | `Figure/FigureActionLock.cs` | Zählerbasierter Lock je Figur während Aktionen/Specials, keine Zugzahl oder Cooldownregel. | P |
 | `Figure/FigureActivationNotifier.cs` | Meldet OnEnable/Disable-Lifecycle an TurnManager und fordert verzögerten Arrayrefresh an. | P |
 | `Figure/FigureButtonManager.cs` | Ein-/Ausblendhilfe für Figurenbuttons; kein gefundener Build-Komponentenverweis. | — |
-| `Figure/FigureButtons.cs` | Erzeugt/positioniert animierte Aktionsauswahl an Figur; Spielerbesitz und Auswahl bestimmen Sichtbarkeit. | P |
-| `Figure/FigureButtonTargeting.cs` | Routet die vier Buttons und T/A/D/S-Hotkeys an Target-, Attack-, Defense- und Specialcontroller. | P |
+| `Figure/FigureButtons.cs` | Hält die P1-Angriffsauswahl auch nach einem Angriff. Weitere Gegnerklicks starten nach Abschluss des laufenden Angriffs und bei ausreichendem Mana neue Angriffe. Ein erneuter Klick auf die eigene Figur öffnet deren Aktionen wieder. | P |
+| `Figure/FigureButtonTargeting.cs` | Leitet den gebundenen Befehl an Targeting-, Angriffs-, Verteidigungs- oder Specialcontroller weiter. | P |
+| `Figure/FigureActionPanel.cs` | Zeigt Ziel, Figuren-Mana und Aktionskosten an. Nach einem Angriff verbirgt eine CanvasGroup das Menü bei erhaltener Angriffsauswahl und Auswahlmarkierung. T/D/S sind bei sichtbarem Menü bedienbar, Angriffsbutton und A sind deaktiviert. | P |
+| `Figure/FigureGroundMark.cs` | Projiziert ein weich einblendendes Hoverlicht unter Figuren und GuardTokens auf die Brettoberfläche. Auswahlring, Zielkerben und Bedrohungsbögen bleiben beim Hover lesbar. | zur Laufzeit |
+| `GuardTokens/GuardTokenActionPanel.cs` | Verwaltet `TurnManager.current_tokens_P1` mit Klick zum An-/Abwählen, Gruppenringen und Anzahl/Ressourcensumme im Menü. Spend vergibt nach einer gemeinsamen Figurenwahl 10 Mana bzw. 15 HP je verfügbarem Token. Defend aktiviert die ganze Gruppe. Abschluss, Außenklick, Escape, Cancel und Zugwechsel räumen die Auswahl auf. Die letzte Spend-Figur und Spend-Art bleiben im TurnManager verfügbar. | P1-HUD |
+| `GuardTokens/DisplayGuardToken.cs` | Komponente am GuardToken-Mage-Prefab mit `isUsed` und `isDefending`. Gibt Figuren-Mana bis 100 bzw. Heilung bis Max-HP oder verteidigt die eigene Figurenseite. Ein zufällig gewählter verteidigender Token fängt einen normalen Angriff ab und wird unmittelbar aus dem Feld entfernt. Der TurnManager setzt Verwendung und Verteidigung beim nächsten eigenen Zug zurück. | Token |
+| `GuardTokens/GuardTokenSummonButton.cs` | Verwendet dieselbe Beschwörungsprüfung wie `PlayerBaseController.CreateGuardToken_P1` für Interaktion und Raycasts. Limits sind 20 Spieler-Mana, zwei Beschwörungen je Zug und sechs Tokens je Feld. | P1-HUD |
+| `Figure/BaseAttackClick.cs` | Klick auf die gegnerische HUD-Basis startet den Angriff der ausgewählten P1-Figur, sobald keine gegnerischen Feldfiguren mehr leben. | P2-Basis-HUD |
 | `Figure/FigureStat.cs` | Referenzen eines separaten Figuren-Statpanels; optionaler FigureStatsController-Pfad. | — |
 | `Figure/FigureStatsController.cs` | Verwaltet getrennte Haupt-/Spiegel-Statpanels, Spritecache und Synchronisierung; keine gefundene Build-Komponente. | — |
 | `Figure/StatDisplayHandler.cs` | Aktive figurenlokale Stats-Darstellung, seiten-/namensabhängige Layoutanpassung. | P |
@@ -245,7 +306,7 @@ Die folgende Tabelle erfasst alle 102 Dateien unter `Assets/Scripts`. Die Spalte
 | `SpecialMove/SpecialMoveController.cs` | Seitenkontext, Kosten-/Casterlockprüfung, Spelltrigger und SpawnAndRun mit dynamischen Runnern. | S |
 | `SpecialMove/SpecialMoveIntroLauncher.cs` | Cinematische Kamerapositionierung/Rotation/Drift für Specials; keine eigene Regelquelle. | S |
 | `SpecialMove/SpecialMoveOngoingRaycastBlocker.cs` | Pollt laufende Specialmarker, sperrt Raycasts und verzögert Freigabe; Präsentationsguard. | S |
-| `SpecialMove/SpecialMoveRunner.cs` | Führt Statistik-, Zieh-, Ziel-, Zerstörungs-, Friedhofs- und Animationsschritte aus und wartet auf die jeweilige Auswahl. | — |
+| `SpecialMove/SpecialMoveRunner.cs` | Führt Regel- und Animationsschritte sowie geordnete Listen verknüpfter Moves aus. Wartet an Sequenzgrenzen auf den Kind-Move einschließlich Kartenauswahl und Präsentation. | [Move-Sequenzen](MODULAR_SPECIAL_MOVES.md#ganze-moves-im-custom-graph-verketten) |
 | `SpecialMove/GraveyardRecoveryTarget.cs` | Verbindet die Wahl eines Friedhofseintrags mit der Rückgabe an die Hand oder der Wiederbelebung durch den Figurencaster. | — |
 | `Targeting/SegmentSequenceAnimator.cs` | Sequenzielles visuelles Hervorheben der Target-Auswahlsegmente. | S |
 | `Targeting/TargetingSystem.cs` | Zufallsfarbe, Mana-Zahlung, gegnerische Farbfigur suchen, verzögerte Zielobjektverbindung und Linienanimation. | S |

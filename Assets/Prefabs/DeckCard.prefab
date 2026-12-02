@@ -1143,6 +1143,7 @@ MonoBehaviour:
   spellInfoRoot: {fileID: 0}
   spellTitleText: {fileID: 0}
   button: {fileID: 4520987012291546876}
+  handFrame: {fileID: 7171439815890887263}
   spellCaster: {fileID: 0}
   figureCaster: {fileID: 0}
   moveToGraveyard: 1

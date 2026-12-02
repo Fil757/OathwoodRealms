@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce25b3b4240fda4ab1bbb78def2367d, type: 3}
+  m_Name: DeckCard - CODEX 17 - Borrowed Dawn
+  m_EditorClassIdentifier: Assembly-CSharp::TCG.DeckCard
+  CardType: 1
+  SpecialMoveData: {fileID: 11400000, guid: fb1e0b80eaf95f42a1dfa9de39b31c0e, type: 2}
+  spellCastStyle: {fileID: 11400000, guid: b981c4de65ad5bd5973cec2407d30a53, type: 2}
+  CardVariant: A
+  DisplayNameOverride: Borrowed Dawn
+  ArtworkSprite: {fileID: 21300000, guid: 72ebed808abe50ae8ed17b1b60baa6ec, type: 3}
+  Description: You may revive a figure from your graveyard in a free suit slot. If you do, your base takes 14 damage.
+  PlayerLoadCost: 36
+  MakeSenseEvaluation_Block_Card: {fileID: 11400000, guid: 4445727731423c943a59849e4a88a88a, type: 2}

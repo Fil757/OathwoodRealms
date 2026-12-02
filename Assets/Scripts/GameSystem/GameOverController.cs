@@ -15,6 +15,7 @@ public class GameOverController : MonoBehaviour
     public GameObject Player_Hand_1; // UI Hand P1
     public GameObject Player_Base_2; // UI Ornament P2
     public GameObject Player_Hand_2; // UI Hand P2
+    [SerializeField] private GameObject turnControls;
 
     [Header("Game Layout (Effect Positions)")]
     public GameObject Player_EffectPosition_1; // VFX anchor if P1 loses
@@ -182,6 +183,7 @@ public class GameOverController : MonoBehaviour
     #region Internal State
 
     private bool _gameOverTriggered;
+    internal bool HasEnded => _gameOverTriggered;
     private bool _updateEnabled;
 
     private bool _sfxPlayedOnce;
@@ -313,6 +315,7 @@ public class GameOverController : MonoBehaviour
         SafeSetActive(Player_Hand_1, false);
         SafeSetActive(Player_Base_2, false);
         SafeSetActive(Player_Hand_2, false);
+        SafeSetActive(turnControls, false);
 
         Transform anchor = null;
         if (loser == "P1")

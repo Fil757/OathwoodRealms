@@ -3,7 +3,8 @@ guid: 63c11213266a8d94e8ecf1bb184f7307
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - defaultSpellCastStyle: {fileID: 11400000, guid: f296f90e127158a9aaca782c1ccea4a0, type: 2}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

@@ -6,6 +6,52 @@ using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UIElements;
 
+// Shared by the asset Inspector and the graph. Each step exposes only the fields that it executes.
+[CustomPropertyDrawer(typeof(SpecialMoveStats))]
+internal sealed class SpecialMoveStepDrawer : PropertyDrawer
+{
+    private static IEnumerable<SerializedProperty> Fields(SerializedProperty step)
+    {
+        bool sequence = step.FindPropertyRelative(nameof(SpecialMoveStats.kind)).intValue == (int)SpecialMoveStepKind.MoveSequence;
+        using var field = step.Copy();
+        using var end = step.GetEndProperty();
+        for (bool child = field.NextVisible(true); child && !SerializedProperty.EqualContents(field, end); child = field.NextVisible(false))
+        {
+            bool visible = sequence
+                ? field.name is nameof(SpecialMoveStats.kind) or nameof(SpecialMoveStats.description)
+                    or nameof(SpecialMoveStats.moves) or nameof(SpecialMoveStats.TIME_GAP_TO_NEXT)
+                : field.name != nameof(SpecialMoveStats.moves);
+            if (visible) yield return field;
+        }
+    }
+
+    public override float GetPropertyHeight(SerializedProperty step, GUIContent label)
+    {
+        float height = EditorGUIUtility.singleLineHeight;
+        if (step.isExpanded)
+            foreach (var field in Fields(step))
+                height += Mathf.Max(0, EditorGUIUtility.standardVerticalSpacing + EditorGUI.GetPropertyHeight(field, true));
+        return height;
+    }
+
+    public override void OnGUI(Rect position, SerializedProperty step, GUIContent label)
+    {
+        using var scope = new EditorGUI.PropertyScope(position, label, step);
+        var row = new Rect(position.x, position.y, position.width, EditorGUIUtility.singleLineHeight);
+        step.isExpanded = EditorGUI.Foldout(row, step.isExpanded, scope.content, true);
+        if (!step.isExpanded) return;
+        using var indent = new EditorGUI.IndentLevelScope();
+        foreach (var field in Fields(step))
+        {
+            float height = EditorGUI.GetPropertyHeight(field, true);
+            if (height < 0) continue;
+            row.y = row.yMax + EditorGUIUtility.standardVerticalSpacing;
+            row.height = height;
+            EditorGUI.PropertyField(row, field, true);
+        }
+    }
+}
+
 public class SpecialMoveGraphView : GraphView
 {
     private readonly Func<SpecialMove> _getSM;
@@ -169,6 +215,8 @@ public class SpecialMoveGraphView : GraphView
             _soSM = new SerializedObject(_sm);
             var propStats = _soSM.FindProperty("Stats");
             _propStatsElem = propStats.GetArrayElementAtIndex(index);
+            var moves = _propStatsElem.FindPropertyRelative(nameof(SpecialMoveStats.moves));
+            if (sm.Stats[index].IsSequence()) _propStatsElem.isExpanded = moves.isExpanded = true;
 
             // ---------- Ports zuerst anlegen (wichtig für sichtbare Linien) ----------
             input = InstantiatePort(Orientation.Horizontal, Direction.Input, Port.Capacity.Single, typeof(float));
@@ -199,6 +247,7 @@ public class SpecialMoveGraphView : GraphView
             {
                 _soSM.Update();
                 EditorGUI.BeginChangeCheck();
+                title = _sm.Stats[Index].IsSequence() ? $"Step {Index + 1} · Move Sequence" : $"Step {Index + 1}";
                 EditorGUILayout.PropertyField(_propStatsElem, GUIContent.none, true);
                 if (EditorGUI.EndChangeCheck())
                 {
@@ -236,6 +285,8 @@ public class SpecialMoveGraphView : GraphView
             // Kontext: Delete Step
             this.AddManipulator(new ContextualMenuManipulator(evt =>
             {
+                if (!_sm.Stats[Index].IsSequence() && _sm.Stats[Index].SpecialAnimations?.Length > 0)
+                    evt.menu.AppendAction("Save animations as preset…", _ => ModularMoveEditor.CreateAnimationPreset(_sm, Index));
                 evt.menu.AppendAction("Delete Step", _ =>
                 {
                     Undo.RecordObject(_sm, "Delete SpecialMove Step");

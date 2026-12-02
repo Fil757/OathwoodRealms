@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a1f36652444a164284fe5646593662f, type: 3}
+  m_Name: Spell - CODEX 08 - Mothstep
+  m_EditorClassIdentifier: Assembly-CSharp::SpecialMove
+  mode: 1
+  presentation:
+    theme: {fileID: 11400000, guid: 66b93610aedd4e198326d15229cd114b, type: 2}
+    cinematicIntroduction: 0
+    skipWhenLinked: 1
+    screenShake: 0
+    sequence:
+    - kind: 0
+      pattern: 4
+      target: 4
+      sign: 1
+      duration: 0.34
+      scale: 1
+      intensity: 0.85
+      opacity: 0.9
+      particles: 8
+      playImpactSound: 0
+    - kind: 0
+      pattern: 10
+      target: 4
+      sign: 1
+      duration: 0.34
+      scale: 1
+      intensity: 0.85
+      opacity: 0.9
+      particles: 8
+      playImpactSound: 0
+  SPECIALMOVE_ID: CODEX_SPELL_08
+  SPECIALMOVE_TITLE: Mothstep
+  SPECIALMOVE_DESCRIPTION: Your Heart gains 12 mana. Its attacks and defense activations cost 4 less mana.
+  SPECIALMOVE_LOAD_COST: 18
+  Stats:
+  - editor_NodePosition: {x: 0, y: 0}
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 1
+    SPECIALMOVE_TARGET_PLAYER: 1
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 3
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: 12
+    SpecialAnimations: []
+  - editor_NodePosition: {x: 340, y: 0}
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 1
+    SPECIALMOVE_TARGET_PLAYER: 1
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 7
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: -4
+    SpecialAnimations: []

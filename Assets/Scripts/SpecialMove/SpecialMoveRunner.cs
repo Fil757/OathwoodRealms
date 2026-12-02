@@ -13,6 +13,11 @@ public class SpecialMoveRunner : MonoBehaviour
     public SpecialMove MoveToPlay;
     internal TCG.DeckCard SourceSpell { get; set; }
     internal TCG.DeckCardDisplay SourceSpellFlight { get; set; }
+    internal GameObject SourceCaster { get; set; }
+    internal Figure VisualFigure { get; set; }
+    internal bool SequenceMember { get; set; }
+    internal ModularMoveView SequencePresentation { get; set; }
+    internal ModularMoveView Introduction { get; set; }
 
     public GameObject[] Figures_P1;
     public GameObject[] Figures_P2;
@@ -40,6 +45,8 @@ public class SpecialMoveRunner : MonoBehaviour
 
     // Field controllers supply this callback only for committed card activations.
     public System.Action OnEffectStarted;
+    internal SpecialMoveController PresentationController { get; set; }
+    internal bool IsLinkedMove { get; set; }
 
     #endregion
 
@@ -56,6 +63,9 @@ public class SpecialMoveRunner : MonoBehaviour
     #region Laufzeit-State (war vorher im Controller global)
 
     private bool _lastAnimExecutedAnything;
+    private int sequenceMotions;
+    private float sequenceVisualEnd;
+    private List<ParticleSystem> sequenceParticles;
 
     // Ausgangs-WELT-Positionen für DefaultFigurePosition (Partikel)
     private readonly Dictionary<int, Vector3> _defaultFigureWorldPos = new();
@@ -114,6 +124,9 @@ public class SpecialMoveRunner : MonoBehaviour
     {
         // Safety-Net: falls Runner extern zerstört wird, bleibt kein Marker hängen
         DestroyOngoingMarker();
+        if (sequenceParticles != null)
+            foreach (var ps in sequenceParticles)
+                if (ps) Destroy(ps.gameObject);
     }
 
     #endregion
@@ -125,6 +138,10 @@ public class SpecialMoveRunner : MonoBehaviour
         try
         {
             foreach (var wait in RunSteps(MoveToPlay)) yield return wait;
+            if (SequenceMember)
+                yield return FinishSequencePresentation();
+            // A short move can resolve during its portrait. Keep the intro owner alive through the fade-out.
+            while (Introduction?.parent != null) yield return null;
             DestroyOngoingMarker();
             OnFinished?.Invoke();
         }
@@ -137,10 +154,15 @@ public class SpecialMoveRunner : MonoBehaviour
 
     private IEnumerable RunSteps(SpecialMove move)
     {
-        if (!move || move.Stats == null || move.Stats.Length == 0) yield break;
-
-        // Session vorbereiten (Cache Default-TRS aller Figuren)
-        BeginSpecialMoveSession();
+        if (!move) yield break;
+        bool modular = move.IsModular();
+        if (PresentationController)
+        {
+            foreach (var wait in PresentationController.PlayIntroduction(this)) yield return wait;
+            if (PresentationController) PresentationController.StartMoveFeedback(this);
+        }
+        if (move.Stats == null || move.Stats.Length == 0) yield break;
+        if (!modular) BeginSpecialMoveSession();
         // This runner has accepted its move. Record the source before any step can trigger another card.
         try { OnEffectStarted?.Invoke(); }
         catch (System.Exception exception) { Debug.LogException(exception); }
@@ -149,6 +171,17 @@ public class SpecialMoveRunner : MonoBehaviour
         {
             SpecialMoveStats item = move.Stats[i];
             if (item == null) continue;
+            if (item.IsSequence())
+            {
+                if (item.moves != null)
+                    foreach (var moveInSequence in item.moves)
+                    {
+                        var child = StartLinkedMove(moveInSequence, sequenceMember: true);
+                        while (child) yield return null;
+                    }
+                if (item.TIME_GAP_TO_NEXT > 0) yield return new WaitForSeconds(item.TIME_GAP_TO_NEXT);
+                continue;
+            }
             RefreshFiguresFromScene_SM();
 
             // 1) Zielauflösung (für Stats)
@@ -173,6 +206,9 @@ public class SpecialMoveRunner : MonoBehaviour
 
             if (item.HasGraveyardAction())
                 yield return StartCoroutine(RecoverFromGraveyard(item));
+
+            // Only card decisions above may suspend a modular rule sequence.
+            if (modular) continue;
 
             // 4) Animationen
             yield return StartCoroutine(PlayAnimationsForItem_Sided(item));
@@ -260,7 +296,7 @@ public class SpecialMoveRunner : MonoBehaviour
             if (SourceSpellFlight) SourceSpellFlight.HideForSelection();
             if (step.selectionSound && SoundProfileController.current)
                 selectionAudio = SoundProfileController.current.PlaySound(step.selectionSound, transform, false);
-            openingMove = StartSelectionMove(step.onSelectionOpen);
+            openingMove = StartLinkedMove(step.onSelectionOpen);
         }
 
         void OnClose()
@@ -297,20 +333,44 @@ public class SpecialMoveRunner : MonoBehaviour
         }
 
         // Release the current menu before waiting: a linked move can request its own selection.
-        var afterMove = applied && SourceSpell ? StartSelectionMove(step.afterSelectionOK) : null;
+        var afterMove = applied && SourceSpell ? StartLinkedMove(step.afterSelectionOK) : null;
         while (openingMove || afterMove) yield return null;
     }
 
-    private SpecialMoveRunner StartSelectionMove(SpecialMove move)
+    private SpecialMoveRunner StartLinkedMove(SpecialMove move, bool sequenceMember = false)
     {
         if (!move || !SpecialMoveController.current) return null;
         for (var ancestor = this; ancestor; ancestor = ancestor.transform.parent?.GetComponent<SpecialMoveRunner>())
         {
             if (ancestor.MoveToPlay != move) continue;
-            Debug.LogWarning($"[SMRunner] Circular selection move reference to '{move.name}' skipped.", this);
+            Debug.LogWarning($"[SMRunner] Circular SpecialMove reference from '{MoveToPlay.name}' to '{move.name}' skipped.", this);
             return null;
         }
-        return SpecialMoveController.current.PlaySelectionMove(move, this);
+        return SpecialMoveController.current.PlayLinkedMove(move, this, sequenceMember);
+    }
+
+    private IEnumerator FinishSequencePresentation()
+    {
+        // Custom actions can overlap inside a move. Join them at the boundary to the next move.
+        while (sequenceMotions > 0 || Time.time < sequenceVisualEnd || SequencePresentation?.parent != null)
+            yield return null;
+        if (sequenceParticles == null) yield break;
+        foreach (var root in sequenceParticles)
+        {
+            if (!root) continue;
+            foreach (var ps in root.GetComponentsInChildren<ParticleSystem>(true))
+            {
+                var main = ps.main;
+                main.cullingMode = ParticleSystemCullingMode.AlwaysSimulate;
+                if (ps.isPaused || main.simulationSpeed <= 0 || main.ringBufferMode != ParticleSystemRingBufferMode.Disabled ||
+                    float.IsInfinity(main.startLifetime.constantMax))
+                    ps.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+                else if (main.loop)
+                    ps.Stop(false, ParticleSystemStopBehavior.StopEmitting);
+            }
+        }
+        foreach (var ps in sequenceParticles)
+            while (ps && ps.gameObject.activeInHierarchy && ps.IsAlive(true)) yield return null;
     }
 
     #endregion
@@ -757,10 +817,48 @@ public class SpecialMoveRunner : MonoBehaviour
             }
         }
 
+        if (SequenceMember && anim.useFigure && anim.SPECIALMOVE_ANIMATION_TARGETED_SIGN == CardSign.None)
+        {
+            var caster = ResolveSourceCaster();
+            if (anim.SPECIALMOVE_ANIMATION_TARGETED_PLAYER == TargetedPlayer.Self)
+                targetedAnimFigure = caster;
+            else if (anim.SPECIALMOVE_ANIMATION_TARGETED_PLAYER == TargetedPlayer.Opponent &&
+                caster && caster.TryGetComponent(out Display_Figure actor))
+                targetedAnimFigure = actor.FIGURE_TARGET;
+        }
         if (targetedAnimFigure)
         {
             var ep = targetedAnimFigure.transform.Find("EffectPosition");
             targetEffectAnchor = ep ? ep.gameObject : targetedAnimFigure;
+        }
+    }
+
+    internal GameObject ResolveSourceCaster()
+    {
+        if (SourceCaster || !VisualFigure) return SourceCaster;
+        var figures = sourceOwner == SpecialMoveController.ActiveSide.P1 ? Figures_P1 : Figures_P2;
+        if (figures != null)
+            foreach (var go in figures)
+                if (go && go.TryGetComponent(out Display_Figure display) && display.FIGURE == VisualFigure) return go;
+        return null;
+    }
+
+    private void StartFigureMotion(IEnumerator motion)
+    {
+        StartCoroutine(SequenceMember ? TrackFigureMotion(motion) : motion);
+    }
+
+    private IEnumerator TrackFigureMotion(IEnumerator motion)
+    {
+        sequenceMotions++;
+        try
+        {
+            while (motion.MoveNext()) yield return motion.Current;
+        }
+        finally
+        {
+            sequenceMotions--;
+            (motion as System.IDisposable)?.Dispose();
         }
     }
 
@@ -776,7 +874,7 @@ public class SpecialMoveRunner : MonoBehaviour
                 return false;
 
             case FigureAnimation.Hover:
-                StartCoroutine(Hover(targetedFigureForAnim,
+                StartFigureMotion(Hover(targetedFigureForAnim,
                     anim.FIGURE_hoverDistance,
                     anim.FIGURE_hoverTime,
                     anim.FIGURE_hover_stayTime,
@@ -785,19 +883,19 @@ public class SpecialMoveRunner : MonoBehaviour
                 return true;
 
             case FigureAnimation.Stomp:
-                StartCoroutine(Stomp(targetedFigureForAnim,
+                StartFigureMotion(Stomp(targetedFigureForAnim,
                     anim.FIGURE_stompHeight,
                     anim.FIGURE_stompTime));
                 return true;
 
             case FigureAnimation.Attack:
-                StartCoroutine(Attack_Sided(targetedFigureForAnim,
+                StartFigureMotion(Attack_Sided(targetedFigureForAnim,
                     anim.FIGURE_attackDistance,
                     anim.FIGURE_attackTime));
                 return true;
 
             case FigureAnimation.Shake:
-                StartCoroutine(FigureShakeRoutine(targetedFigureForAnim,
+                StartFigureMotion(FigureShakeRoutine(targetedFigureForAnim,
                     anim.FIGURE_shakeMagnitude,
                     anim.FIGURE_shakeTime));
                 return true;
@@ -811,7 +909,7 @@ public class SpecialMoveRunner : MonoBehaviour
 
                 Vector3 targetEulerLocal = MirrorLocalEulerForSide(anim.FIGURE_ct_targetEuler);
 
-                StartCoroutine(CustomTransformFigure(
+                StartFigureMotion(CustomTransformFigure(
                     targetedFigureForAnim,
                     localTarget,
                     anim.FIGURE_ct_targetScale,
@@ -822,7 +920,7 @@ public class SpecialMoveRunner : MonoBehaviour
             }
 
             case FigureAnimation.BackToDefault:
-                StartCoroutine(BackToDefaultFigure(
+                StartFigureMotion(BackToDefaultFigure(
                     targetedFigureForAnim,
                     anim.FIGURE_ct_time,
                     anim.FIGURE_ct_tweenType));
@@ -957,7 +1055,7 @@ public class SpecialMoveRunner : MonoBehaviour
 
     #region Partikel / VFX Spawns
 
-    private Transform GetFigureEffectAnchor(GameObject figure)
+    internal static Transform GetFigureEffectAnchor(GameObject figure)
     {
         if (!figure) return null;
         var ep = figure.transform.Find("EffectPosition");
@@ -976,7 +1074,7 @@ public class SpecialMoveRunner : MonoBehaviour
         ps.transform.SetParent(parent, true);
 
         ps.Play();
-        StartCoroutine(DestroyWhenFinished(ps));
+        TrackParticle(ps);
     }
 
     private void Particle_Animation_Relative_FigureAnchor(
@@ -996,7 +1094,7 @@ public class SpecialMoveRunner : MonoBehaviour
         ps.transform.SetParent(figureAnchor, true);
 
         ps.Play();
-        StartCoroutine(DestroyWhenFinished(ps));
+        TrackParticle(ps);
     }
 
     private void Particle_Animation_World(Vector3 worldPos, ParticleSystem particle, Vector3 worldScale, Vector3 worldEuler, Transform parent = null)
@@ -1005,7 +1103,7 @@ public class SpecialMoveRunner : MonoBehaviour
         var ps = Instantiate(particle, worldPos, Quaternion.Euler(worldEuler), parent);
         ps.transform.localScale = worldScale;
         ps.Play();
-        StartCoroutine(DestroyWhenFinished(ps));
+        TrackParticle(ps);
     }
 
     private void Particle_Animation_Move(
@@ -1027,7 +1125,14 @@ public class SpecialMoveRunner : MonoBehaviour
         LeanTween.move(ps.gameObject, worldEnd, t).setEase(tween);
         LeanTween.scale(ps.gameObject, endScale, t).setEase(tween);
 
-        StartCoroutine(DestroyWhenFinished(ps));
+        if (SequenceMember) sequenceVisualEnd = Mathf.Max(sequenceVisualEnd, Time.time + t);
+        TrackParticle(ps);
+    }
+
+    private void TrackParticle(ParticleSystem ps)
+    {
+        if (SequenceMember) (sequenceParticles ??= new List<ParticleSystem>()).Add(ps);
+        else StartCoroutine(DestroyWhenFinished(ps));
     }
 
     private IEnumerator DestroyWhenFinished(ParticleSystem ps)
@@ -1043,7 +1148,9 @@ public class SpecialMoveRunner : MonoBehaviour
 
     private void CameraShake(float intensity, float duration)
     {
-        if (cameraShake != null) cameraShake.Shake(duration, intensity);
+        if (!cameraShake) return;
+        cameraShake.Shake(duration, intensity);
+        if (SequenceMember) sequenceVisualEnd = Mathf.Max(sequenceVisualEnd, Time.time + duration);
     }
 
     #endregion
@@ -1260,7 +1367,7 @@ public class SpecialMoveRunner : MonoBehaviour
         CacheCurrentLocals(Figures_P2);
     }
 
-    private void RefreshFiguresFromScene_SM()
+    internal void RefreshFiguresFromScene_SM()
     {
         // P1
         var p1 = GameObject.Find("Game-Canvas/P1_Figures");

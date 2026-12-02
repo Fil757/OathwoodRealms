@@ -40,7 +40,7 @@ public class GameProcessController : MonoBehaviour
 
     // --- Intro-Konfiguration ---
     [Header("Intro: Allgemein")]
-    public bool playIntroOnStart = true;
+    public bool playIntroOnStart;
 
     public enum IntroStepType
     {
@@ -96,6 +96,8 @@ public class GameProcessController : MonoBehaviour
     private PlayerDeck _p1DeckScript;
     private PlayerDeck _p2DeckScript;
     private GraphicRaycaster _rayP1;
+    internal bool P1HandInputEnabled => (!_rayP1 || _rayP1.isActiveAndEnabled) &&
+        (!TutorialSlides || !TutorialSlides.activeInHierarchy);
     private GraphicRaycaster _rayP2;
     private TurnManager _turnMgr;
 
@@ -116,18 +118,18 @@ public class GameProcessController : MonoBehaviour
         CacheReferences();
     }
 
-    void Start()
+    IEnumerator Start()
     {
+        SetEnabledIfChanged(_rayP1, false);
+        SetEnabledIfChanged(_rayP2, false);
         if (playIntroOnStart)
         {
-            // Während der Intro die UI-Eingabe deaktivieren
-            SetEnabledIfChanged(_rayP1, false);
-            SetEnabledIfChanged(_rayP2, false);
-            StartCoroutine(RunIntroSequence());
+            yield return RunIntroSequence();
         }
         else
         {
-            // Fallback: Sofort alles setzen wie früher
+            // Both PlayerDeck.Start methods must select their configured decks before the opening draw.
+            yield return null;
             DoInitialSetupImmediate();
         }
     }
@@ -299,9 +301,8 @@ public class GameProcessController : MonoBehaviour
 
     private void DoInitialSetupImmediate()
     {
-        // Verhalten wie früher: P1-Hand auffüllen, dann Start-Figuren casten
-        DoInitialP1Draw();
         CastInitialFigures();
+        DoInitialP1Draw();
 
         // UI sinnvoll initialisieren
         SetActivePlayerUI(PlayerSide.P1);

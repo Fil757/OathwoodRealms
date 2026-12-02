@@ -17,6 +17,7 @@ MonoBehaviour:
   Figure_SO_Data: {fileID: 0}
   FigurePrefab: {fileID: 0}
   SpecialMoveData: {fileID: 11400000, guid: e0d11bb4b399eeb4ea8dd642ffca96f7, type: 2}
+  spellCastStyle: {fileID: 11400000, guid: 641f4be98e4050d0a9980f0d7adf2d93, type: 2}
   FieldCardData: {fileID: 0}
   CardVariant: B
   DisplayNameOverride: Spade Offering

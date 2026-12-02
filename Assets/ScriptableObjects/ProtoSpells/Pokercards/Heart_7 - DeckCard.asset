@@ -17,6 +17,7 @@ MonoBehaviour:
   Figure_SO_Data: {fileID: 0}
   FigurePrefab: {fileID: 0}
   SpecialMoveData: {fileID: 11400000, guid: e8ead6a06df52f54498006136753fb2f, type: 2}
+  spellCastStyle: {fileID: 11400000, guid: 17d6d4a41e0d51aaa29b7fb4062f4e04, type: 2}
   FieldCardData: {fileID: 0}
   CardVariant: 
   DisplayNameOverride: 

@@ -30,6 +30,19 @@ public class SoundProfile : ScriptableObject
 
         [Header("Optionaler Mixer-Override für diesen Layer")]
         public AudioMixerGroup mixerGroupOverride;
+
+        public AudioSource CreateSource(GameObject owner, float masterVolume, float spatialBlend, AudioMixerGroup defaultMixer = null)
+        {
+            var source = owner.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.clip = clip;
+            source.loop = loop;
+            source.volume = volume * masterVolume;
+            source.pitch = Mathf.Approximately(pitch, 0f) ? 1f : pitch;
+            source.spatialBlend = spatialBlend;
+            source.outputAudioMixerGroup = mixerGroupOverride ? mixerGroupOverride : defaultMixer;
+            return source;
+        }
     }
 
     [Header("Eindeutige ID / Anzeigename")]

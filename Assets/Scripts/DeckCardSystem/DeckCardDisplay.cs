@@ -13,7 +13,7 @@ namespace TCG
     /// - Klick -> animierter Flug (eigener Canvas) zum GAME-GUI-Central-Point (Offset via CardFlightConfig)
     /// - Auswahlzauber starten bei Ankunft, andere Karten am konfigurierten Punkt des Shrinks.
     /// - Danach: Karte wandert in konfigurierten Graveyard (P1 oder P2)
-    /// - Hand-Re-Order am Ende
+    /// - Hand-Reflow beim Verlassen der Hand
     /// - Mirror: identischer "Ghost"-Flug ohne Cast, per SiblingIndex-Matching
     ///
     /// NEU (Pragmatischer Bot-Fix):
@@ -22,7 +22,7 @@ namespace TCG
     /// </summary>
     [RequireComponent(typeof(RectTransform))]
     [DisallowMultipleComponent]
-    public class DeckCardDisplay : MonoBehaviour, IPointerClickHandler
+    public class DeckCardDisplay : MonoBehaviour, IPointerClickHandler, IPointerDownHandler, IPointerUpHandler
     {
         // ---------------- Mirror Relay ----------------
         /// <summary>
@@ -63,6 +63,7 @@ namespace TCG
 
         [Header("Interactivity")]
         [SerializeField] public Button button;
+        [SerializeField] private RectTransform handFrame;
 
         [Header("Casting (Services)")]
         [SerializeField] public SpellCaster spellCaster;
@@ -108,6 +109,23 @@ namespace TCG
         private bool consumedOrPending;
         private bool isFlying;
         private bool flightHiddenForSelection;
+        private HandCardGlow handGlow;
+        internal bool IsPressed { get; private set; }
+        public void OnPointerDown(PointerEventData eventData)
+        {
+            if (eventData.button == PointerEventData.InputButton.Left) IsPressed = true;
+        }
+        public void OnPointerUp(PointerEventData eventData)
+        {
+            if (eventData.button == PointerEventData.InputButton.Left) IsPressed = false;
+        }
+        private void OnDisable() => IsPressed = false;
+
+        internal void ShowHandFeedback(RectTransform hand)
+        {
+            if (!button) return;
+            handGlow = HandCardGlow.Attach(this, hand, handFrame ? handFrame : (RectTransform)button.transform);
+        }
 
         // Caches für PrepareForFlight()
         private Canvas parentCanvas;
@@ -246,8 +264,46 @@ namespace TCG
         /// </summary>
         public void PlaySelfFlightAndNotifyMirror()
         {
-            if (consumedOrPending || isFlying || !button || !button.interactable) return;
-            StartCoroutine(PlaySelfAndNotifyCoroutine());
+            if (!rt || !rt.parent) return;
+            var handName = rt.parent.name;
+            if (handName != "P1-Hand" && handName != "P2-Hand") return;
+            var owner = handName == "P1-Hand" ? SpecialMoveController.ActiveSide.P1 : SpecialMoveController.ActiveSide.P2;
+            var state = GetPlayState(owner);
+            if (state == PlayState.InsufficientMana)
+                Messagebox.current?.ShowMessageBox("Not enough Mana for this.");
+            if (state == PlayState.Ready)
+                StartCoroutine(PlaySelfAndNotifyCoroutine(owner));
+        }
+
+        internal enum PlayState { Unavailable, InsufficientMana, Ready }
+
+        internal PlayState GetPlayState(SpecialMoveController.ActiveSide owner)
+        {
+            if (!isActiveAndEnabled || !card || consumedOrPending || isFlying || !button || !button.interactable)
+                return PlayState.Unavailable;
+
+            bool p1 = owner == SpecialMoveController.ActiveSide.P1;
+            if (p1 && (!button.isActiveAndEnabled || !button.IsInteractable() || !cg.blocksRaycasts ||
+                       !TurnManager.current || !TurnManager.current.CanUseP1Hand))
+                return PlayState.Unavailable;
+
+            // The bot calls this entry point directly from its non-interactive hand.
+            var bases = PlayerBaseController.current;
+            if (!HasCastService(p1) || !bases || !LoadPaySystem.current) return PlayState.Unavailable;
+            var payer = p1 ? bases.P1_Base_P1_View : bases.P2_Base_P2_View;
+            if (!payer || !payer.TryGetComponent(out Display_Figure stats)) return PlayState.Unavailable;
+            return stats.FIGURE_LOAD >= card.PlayerLoadCost ? PlayState.Ready : PlayState.InsufficientMana;
+        }
+
+        private bool HasCastService(bool p1)
+        {
+            if (card.FieldCardData)
+            {
+                if (p1) return FieldCardController.instance && (card.FieldCardData.used_as_trap || FieldCaster.instance);
+                return FieldCardController_P2.instance && (card.FieldCardData.used_as_trap || FieldCaster_P2.instance);
+            }
+            return (spellCaster && spellCaster.CanCast(card)) ||
+                   (figureCaster && figureCaster.CanCast(card) && card.Figure_SO_Data);
         }
 
         /// <summary>
@@ -293,7 +349,7 @@ namespace TCG
 
         private void ApplyMirrorFlightRotation(bool enable)
         {
-            var visual = transform.Find("Visual");
+            var visual = FrontOf(transform);
             if (!visual) return;
 
             if (enable)
@@ -332,107 +388,36 @@ namespace TCG
             }
         }
 
-        private void EnsureFrontVisible()
+        internal static Transform FrontOf(Transform root)
         {
-            // 1) Front aktiv & Back aus
-            var visual = transform.Find("Visual");
-            var back = transform.Find("BackFrame");
-            if (visual) visual.gameObject.SetActive(true);
-            if (back) back.gameObject.SetActive(false);
-
-            // 2) CanvasGroup(s) unter Visual hart auf 1
-            if (visual)
-            {
-                var groups = visual.GetComponentsInChildren<CanvasGroup>(true);
-                for (int i = 0; i < groups.Length; i++)
-                    groups[i].alpha = 1f;
-            }
-
-            // 3) Artwork-Image + alle Graphics unter Visual auf Alpha=1
-            if (visual)
-            {
-                var graphics = visual.GetComponentsInChildren<UnityEngine.UI.Graphic>(true);
-                for (int i = 0; i < graphics.Length; i++)
-                {
-                    var g = graphics[i];
-                    var col = g.color; col.a = 1f; g.color = col;
-                    g.canvasRenderer.SetAlpha(1f);
-                    g.CrossFadeAlpha(1f, 0f, true);
-                }
-
-                // Gezielt das Artwork
-                var artwork = visual.Find("Image")?.GetComponent<Image>();
-                if (artwork)
-                {
-                    var mat = artwork.material;
-                    if (mat && mat.HasProperty("_Color"))
-                    {
-                        var mcol = mat.GetColor("_Color");
-                        if (mcol.a < 1f) { mcol.a = 1f; mat.SetColor("_Color", mcol); }
-                    }
-                }
-            }
-
-            // 4) Root-CanvasGroup sicherheitshalber voll deckend
-            if (cg) cg.alpha = 1f;
+            var current = root.Find("Visual_v2");
+            return current ? current : root.Find("Visual");
         }
 
-        /// <summary>
-        /// NEU: Erzwingt BackFrame sichtbar (verdeckt), Front aus.
-        /// Verhindert jeden visuellen Mismatch beim Bot-Flug.
-        /// </summary>
+        internal static void SetFace(Transform root, bool faceUp)
+        {
+            var front = FrontOf(root);
+            var back = root.Find("BackFrame");
+            if (front) front.gameObject.SetActive(faceUp);
+            if (back) back.gameObject.SetActive(!faceUp);
+        }
+
         private void EnsureBackVisible()
         {
-            // 1) Back aktiv & Front aus
-            var visual = transform.Find("Visual");
-            var back = transform.Find("BackFrame");
-            if (visual) visual.gameObject.SetActive(false);
-            if (back) back.gameObject.SetActive(true);
-
-            // 2) CanvasGroup(s) unter Back hart auf 1
-            if (back)
-            {
-                var groups = back.GetComponentsInChildren<CanvasGroup>(true);
-                for (int i = 0; i < groups.Length; i++)
-                    groups[i].alpha = 1f;
-
-                // 3) Alle Graphics unter Back auf Alpha=1
-                var graphics = back.GetComponentsInChildren<UnityEngine.UI.Graphic>(true);
-                for (int i = 0; i < graphics.Length; i++)
-                {
-                    var g = graphics[i];
-                    var col = g.color; col.a = 1f; g.color = col;
-                    g.canvasRenderer.SetAlpha(1f);
-                    g.CrossFadeAlpha(1f, 0f, true);
-                }
-            }
-
-            // 4) Root CanvasGroup sicherheitshalber voll deckend
-            if (cg) cg.alpha = 1f;
-
-            // Mirror-Rotation betrifft Visual -> deaktivieren
+            SetFace(transform, false);
             ApplyMirrorFlightRotation(false);
         }
 
         #endregion
 
         #region Flow
-        private IEnumerator PlaySelfAndNotifyCoroutine()
+        private IEnumerator PlaySelfAndNotifyCoroutine(SpecialMoveController.ActiveSide owner)
         {
             int cost = card.PlayerLoadCost;
-            int load = GetCardHoldersLoad(); // z. B. Player-Base.Display_Figure.FIGURE_LOAD
-
-            if (load < cost)
-            {
-                Debug.Log($"Not enough Load. Cost={cost}, PlayerLoad={load}");
-                Messagebox.current.ShowMessageBox("Not enough Mana for this.");
-                yield break; // Karte NICHT spielen
-            }
-
-            LoadPaySystem.current.PayLoad(GetCardHolder(), cost);
-            LoadPaySystem.current.PayLoad(GetCardHolder_mirror(), cost);
-
-            Debug.Log($"Enough Load. Cost={cost}, PlayerLoad={load} – play card.");
+            bool p1 = owner == SpecialMoveController.ActiveSide.P1;
+            var bases = PlayerBaseController.current;
+            LoadPaySystem.current.PayLoad(p1 ? bases.P1_Base_P1_View : bases.P2_Base_P2_View, cost);
+            LoadPaySystem.current.PayLoad(p1 ? bases.P1_Base_P2_View : bases.P2_Base_P1_View, cost);
 
             // Interaktion sperren
             consumedOrPending = true;
@@ -442,15 +427,13 @@ namespace TCG
 
             // NEU (optional, aber empfohlen): Wenn diese Karte aus Bot-Hand kommt, Flug verdecken.
             // Dein Setup: Bot = "P2-Hand"
-            if (rt != null && rt.parent != null && rt.parent.name == "P2-Hand")
+            if (!p1)
                 EnsureBackVisible();
             else
-                EnsureFrontVisible();
+                SetFace(transform, true);
 
             // Mirror informieren: von welcher Hand + Index?
             var hand = rt.parent as RectTransform;
-            var owner = hand && hand.name == "P2-Hand"
-                ? SpecialMoveController.ActiveSide.P2 : SpecialMoveController.ActiveSide.P1;
             int idx = rt.GetSiblingIndex();
             OnCardPlayedVisual?.Invoke(hand, idx);
 
@@ -472,6 +455,9 @@ namespace TCG
         /// </summary>
         private void PrepareForFlight()
         {
+            if (handGlow) handGlow.gameObject.SetActive(false);
+            if (TryGetComponent(out CardHoverLift hover) && hover.isActiveAndEnabled) hover.ReleaseForFlight();
+            if (deck) deck.CancelLayoutTween(rt);
             if (!layoutElement) layoutElement = gameObject.AddComponent<LayoutElement>();
             layoutElement.ignoreLayout = true;
 
@@ -482,6 +468,7 @@ namespace TCG
 
             if (flightLayer != null && rt.parent != flightLayer)
             {
+                var previousParent = rt.parent;
                 rt.SetParent(flightLayer, worldPositionStays: true);
 
                 if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
@@ -489,10 +476,15 @@ namespace TCG
                 {
                     rt.anchoredPosition = local;
                 }
+                if (deck) deck.ReflowAfterDeparture(previousParent);
             }
 
             SetInteractable(false);
-            if (cg) cg.blocksRaycasts = false;
+            if (cg)
+            {
+                cg.alpha = 1f;
+                cg.blocksRaycasts = false;
+            }
         }
 
         /// <summary>
@@ -501,7 +493,7 @@ namespace TCG
         /// </summary>
         private IEnumerator FlyRoutine(SpecialMoveController.ActiveSide? castOwner, string graveyardNameOverride, bool alsoDustAndShake)
         {
-            AudioManager.Instance?.PlaySFX2D("Play_Card");
+            if (castOwner.HasValue) AudioManager.Instance?.PlaySFX2D("Play_Card");
 
             if (!flightConfig) flightConfig = CardFlightConfig.Instance;
             bool selectionSpell = IsSelectionSpell();
@@ -512,7 +504,6 @@ namespace TCG
                 if (castOwner.HasValue)
                     yield return StartCoroutine(CastAndWait(castOwner.Value));
                 if (moveToGraveyard) MoveToGraveyard(graveyardNameOverride);
-                ReOrderCards();
                 isFlying = false;
                 yield break;
             }
@@ -524,6 +515,10 @@ namespace TCG
             Vector2 startAP = rt.anchoredPosition;
             Vector3 startScale = rt.localScale;
             float startAlpha = cg ? cg.alpha : 1f;
+            Vector2 travel = targetAP - startAP;
+            float arcHeight = flightConfig ? flightConfig.arcHeightByDistance : 0.10f;
+            Vector2 arc = Vector2.ClampMagnitude(new Vector2(-travel.y, travel.x) * arcHeight, 48f);
+            Quaternion launchRotation = rt.localRotation;
 
             // -------- Phase 1: Move + ScaleUp --------
             float t1 = Mathf.Max(0.01f, flightConfig ? flightConfig.moveUpTime : CardFlightConfig.DefaultMoveUpTime);
@@ -532,13 +527,17 @@ namespace TCG
             {
                 t += Time.unscaledDeltaTime;
                 float p = Mathf.Clamp01(t / t1);
-                float e = 1f - (1f - p) * (1f - p); // easeOutQuad
-
-                rt.anchoredPosition = Vector2.LerpUnclamped(startAP, targetAP, e);
-                rt.localScale = Vector3.LerpUnclamped(startScale, startScale * scaleUp, e);
+                float remaining = 1f - p;
+                float e = 1f - remaining * remaining * remaining;
+                float bend = 4f * e * (1f - e);
+                rt.anchoredPosition = Vector2.LerpUnclamped(startAP, targetAP, e) + arc * bend;
+                rt.localRotation = launchRotation * Quaternion.Euler(0f, 0f, -Mathf.Clamp(arc.x * 0.16f, -7f, 7f) * bend);
+                float lift = e + 1.1f * p * remaining * remaining;
+                rt.localScale = Vector3.LerpUnclamped(startScale, startScale * scaleUp, lift);
                 yield return null;
             }
             rt.anchoredPosition = targetAP;
+            rt.localRotation = launchRotation;
             rt.localScale = startScale * scaleUp;
 
             if (hold > 0f)
@@ -560,6 +559,7 @@ namespace TCG
                 if (castOwner.HasValue && !castOnImpact && !castFired && p >= castAt)
                 {
                     castFired = true;
+                    if (alsoDustAndShake && moveToGraveyard) PlayDustAnimationAndShake();
                     yield return StartCoroutine(CastAndWait(castOwner.Value));
                 }
 
@@ -580,8 +580,7 @@ namespace TCG
             if (moveToGraveyard)
             {
                 MoveToGraveyard(graveyardNameOverride);
-                if (alsoDustAndShake && !castOnImpact)
-                    PlayDustAnimationAndShake();
+                if (alsoDustAndShake && !castOwner.HasValue) PlayDustAnimationAndShake();
             }
 
             if (flightConfig && !flightConfig.keepInvisibleInGraveyard && cg && (moveToGraveyard || !flightHiddenForSelection))
@@ -590,15 +589,14 @@ namespace TCG
                 rt.localScale = startScale;
             }
 
-            ReOrderCards();
             isFlying = false;
         }
 
         private bool IsSelectionSpell()
         {
-            if (!card || !card.IsSpell || card.SpecialMoveData.Stats == null) return false;
-            foreach (var step in card.SpecialMoveData.Stats)
-                if (step != null && step.HasCardSelection()) return true;
+            if (!card || !card.IsSpell) return false;
+            foreach (var step in card.SpecialMoveData.EffectSteps())
+                if (step.HasCardSelection()) return true;
             return false;
         }
 
@@ -715,7 +713,7 @@ namespace TCG
                     SpecialMove figure_CastSpell = card.Figure_SO_Data.SPECIAL_B;
                     if (figure_CastSpell != null)
                     {
-                        SpecialMoveController.current.PlaySpecialMove(figure_CastSpell, owner);
+                        SpecialMoveController.current.PlaySummonMove(figure_CastSpell, owner, card.Figure_SO_Data);
                     }
 
                     FieldCard figure_fieldEffect = card.Figure_SO_Data.Figure_FieldEffect;
@@ -743,7 +741,9 @@ namespace TCG
                 Debug.LogWarning($"[DeckCardDisplay] Kein '{targetName}' gefunden – Karte bleibt erhalten.");
                 return;
             }
+            var previousParent = transform.parent;
             transform.SetParent(graveyardObj.transform, false);
+            if (deck) deck.ReflowAfterDeparture(previousParent);
             if (cg) cg.blocksRaycasts = false;
             SetInteractable(false);
         }
@@ -782,7 +782,7 @@ namespace TCG
                 Quaternion.Euler(-90f, 0f, 0f)
             );
 
-            CameraShake.current?.Shake(0.5f, 3f);
+            CameraShake.current?.ShakePresentation(0.13f, 3.5f);
         }
         #endregion
 
@@ -791,44 +791,6 @@ namespace TCG
         private void SafeSet(TextMeshProUGUI t, string v) { if (t) t.text = v; }
         private void SetInteractable(bool v) { if (button) button.interactable = v; }
 
-        private GameObject GetCardHolder()
-        {
-            GameObject cardholder = null;
-
-            if (gameObject.transform.parent.name == "P1-Hand")
-                cardholder = PlayerBaseController.current.P1_Base_P1_View;
-
-            if (gameObject.transform.parent.name == "P2-Hand")
-                cardholder = PlayerBaseController.current.P2_Base_P2_View;
-
-            return cardholder;
-        }
-
-        private GameObject GetCardHolder_mirror()
-        {
-            GameObject cardholder = null;
-
-            if (gameObject.transform.parent.name == "P1-Hand")
-                cardholder = PlayerBaseController.current.P1_Base_P2_View;
-
-            if (gameObject.transform.parent.name == "P2-Hand")
-                cardholder = PlayerBaseController.current.P2_Base_P1_View;
-
-            return cardholder;
-        }
-
-        private int GetCardHoldersLoad()
-        {
-            int holders_load = 0;
-
-            if (gameObject.transform.parent.name == "P1-Hand")
-                holders_load = PlayerBaseController.current.current_P1_Load;
-
-            if (gameObject.transform.parent.name == "P2-Hand")
-                holders_load = PlayerBaseController.current.current_P2_Load;
-
-            return holders_load;
-        }
         #endregion
     }
 }

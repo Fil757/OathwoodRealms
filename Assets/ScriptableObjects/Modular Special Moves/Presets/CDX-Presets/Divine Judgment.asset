@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a1f36652444a164284fe5646593662f, type: 3}
+  m_Name: Divine Judgment
+  m_EditorClassIdentifier: Assembly-CSharp::SpecialMove
+  mode: 1
+  presentation:
+    theme: {fileID: 11400000, guid: 10a1a1fc019d43a69a0d16ac924a4b66, type: 2}
+    cinematicIntroduction: 1
+    introDuration: 0.65
+    portraitAnimation: 1
+    cameraEffect: 1
+    activationSound: {fileID: 11400000, guid: a14f730fddd33f9429042ba38d330f7b, type: 2}
+    impactSound: {fileID: 11400000, guid: 26a74f63ebb0b6240bb0e89064efdc9c, type: 2}
+    screenShake: 2
+    sequence:
+    - pattern: 9
+      target: 0
+      apparition: {fileID: 0}
+      sign: 0
+      themeOverride: {fileID: 0}
+      overrideColors: 0
+      primary: {r: 1.0000, g: 1.0000, b: 1.0000, a: 1}
+      secondary: {r: 1.0000, g: 1.0000, b: 1.0000, a: 1}
+      delay: 0
+      duration: 0.27
+      scale: 1
+      intensity: 1
+      opacity: 1
+      particles: 10
+      playImpactSound: 0
+    - pattern: 2
+      target: 3
+      apparition: {fileID: 0}
+      sign: 0
+      themeOverride: {fileID: 0}
+      overrideColors: 0
+      primary: {r: 1.0000, g: 1.0000, b: 1.0000, a: 1}
+      secondary: {r: 1.0000, g: 1.0000, b: 1.0000, a: 1}
+      delay: 0
+      duration: 0.48
+      scale: 1
+      intensity: 1
+      opacity: 1
+      particles: 10
+      playImpactSound: 1
+    previewFigure: {fileID: 11400000, guid: 151cb22f243d94d4f97aa6391873957b, type: 2}
+  SPECIALMOVE_ID: MOD_DIVINE_JUDGMENT
+  SPECIALMOVE_TITLE: Divine Judgment
+  SPECIALMOVE_DESCRIPTION: Deal 15 damage to the opposing base.
+  SPECIALMOVE_LOAD_COST: 18
+  SPECIALMOVE_SOUND: {fileID: 0}
+  MakeSenseEvaluation_Block: {fileID: 11400000, guid: b25164a00218c3542a282cb26a7409f1, type: 2}
+  Stats:
+  - useStats: 1
+    SPECIALMOVE_TARGET_PLAYER: 2
+    SPECIALMOVE_TARGET_SIGN: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: -15
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations: []

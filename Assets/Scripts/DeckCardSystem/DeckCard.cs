@@ -26,6 +26,8 @@ namespace TCG
         [Header("Spell Data")]
         [Tooltip("Referenz auf das SpecialMove-Objekt für diese Zauberkarte.")]
         public SpecialMove SpecialMoveData;
+        [Tooltip("Farbe und Klang beim Ausspielen. Leer verwendet das Standardprofil des SpecialMoveControllers.")]
+        public SpellCastStyle spellCastStyle;
         #endregion
 
         #region 4. Field Card Data

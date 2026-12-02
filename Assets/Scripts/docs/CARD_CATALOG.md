@@ -12,6 +12,35 @@ Für das 3D-Modell `Briarwatch medallion` im Artefakt-Prefab sind im `RectTransf
 
 **F0022 · Spade Adept Vesper** steht einmal in P1s `BackDeck_2`. Die Figur kostet 30 Spieler-Mana und hat 96 HP, 38 ATK und 18 DEF. Der Standardangriff kostet 12 Figuren-Mana. **Binary Transit** kostet 24 Figuren-Mana, fügt der gegnerischen Basis 18 Schaden zu und lädt eine vorhandene eigene Heart-Figur um 12 Mana auf. Die drei Schritte liegen im SpecialMove-Asset `Assets/ScriptableObjects/Figure - SpecialMoves/SM0022 - Binary Transit.asset`.
 
+## CODEX-Zauber
+
+In der SampleScene enthält P1s `BackDeck_2` jede der folgenden Karten einmal. Zum Spielen vor dem Start bei **P1-Deck → Player Deck → Startup Deck Source** die Option **BackDeck_2** wählen. Für die farbgebundenen Effekte enthält dieses Testdeck zusätzlich die vorhandenen Figuren F0002 (Heart) und F0003 (Club).
+
+Jede Karte liegt im eigenen nummerierten Ordner unter `Assets/ScriptableObjects/ProtoSpells/CODEX Spells/`. Für eigenes Artwork die jeweilige CODEX-PNG in Unity ersetzen und ihre `.meta` behalten oder im DeckCard-Asset **Artwork Sprite** zuweisen. Die Spieler-Manakosten sind Prototypwerte.
+
+| CODEX | Karte | Spieler-Mana | Kartentext im Spiel |
+|---|---|---:|---|
+| 01 | Briar Parry | 20 | Your Heart gains 8 DEF and starts defending. Heal your base for 8 HP. |
+| 02 | Glassknife Oath | 22 | Your Spade leaves defense, gains 12 ATK and takes 8 damage. |
+| 03 | Hollowbell Feint | 16 | Your Club starts defending. The enemy Spade targets your Club. |
+| 04 | Rimebreaker | 24 | Break the enemy Spade's defense, then deal 18 damage to it. |
+| 05 | Forked Cinder | 24 | Deal 16 damage to the enemy Heart and Club. Your base takes 5 damage. |
+| 06 | Lantern Tithe | 14 | Deal 18 damage to the enemy base. Your opponent draws 3 mana cards. |
+| 07 | Ashfall Covenant | 32 | Deal 18 damage to every figure on both sides. |
+| 08 | Mothstep | 18 | Your Heart gains 12 mana. Its attacks and defense activations cost 4 less mana. |
+| 09 | Rootwire Relay | 20 | Your Club loses 12 mana. Your Heart and Spade each gain 15 mana. |
+| 10 | Toll of Thorns | 6 | Your base takes 10 damage. Gain 30 player mana. |
+| 11 | Split the Hour | 10 | Both players lose 16 player mana. Draw 4 mana cards. |
+| 12 | Crown of Three | 28 | Your Heart gains 14 mana, your Spade gains 7 ATK and your Club starts defending. |
+| 13 | Huntsman's Knot | 18 | Drain 18 mana from the enemy Club. Your Spade targets that Club and gains 6 mana. |
+| 14 | Nullweaver Shears | 18 | Destroy an enemy trap. If you do, draw 3 mana cards. |
+| 15 | Bellfounder Hammer | 32 | Destroy an enemy artifact. If you do, deal 12 damage to the enemy base. |
+| 16 | Storm Levy | 42 | Your opponent gains 12 player mana. Destroy 2 enemy artifacts or traps, or 1 if only 1 is in play. |
+| 17 | Borrowed Dawn | 36 | You may revive a figure from your graveyard in a free suit slot. If you do, your base takes 14 damage. |
+| 18 | Wisp Archive | 19 | You may reclaim a graveyard card to your hand. If you do, your opponent may reclaim one of theirs. |
+| 19 | Seed of Succession | 32 | Destroy your Club. You may revive a figure from your graveyard in a free suit slot. |
+| 20 | Last Lantern | 17 | Heal your base for 32 HP. Your opponent may revive a figure from their graveyard in a free suit slot. |
+
 ## Leseschlüssel und gemeinsame Ausführung
 
 `Self`/`Opponent` beziehen sich auf den Runner-Kontext. Feld-/Figureneffekte besitzen einen zusätzlichen Seitenfehler; siehe IMPLEMENTATION_STATUS. Deckkarten ziehen derzeit über den globalen `PlayerDeck.current`, unabhängig von Self/Opponent. Negative Figuren-HP-Schritte benutzen Defense und Spill-Schaden; Heilung ist auf Max-HP, Mana auf 0–100 begrenzt. Fehlende Figurenziele werden übersprungen, weitere Schritte laufen weiter. Kill wird am Frame-Ende gestartet; die Kette wartet nicht zwingend auf den Kill. `useStats` wird vom Runner nicht geprüft. Schritte führen Draw vor Statänderung vor Animation vor Gap aus. Ein Gap wird nur abgewartet, wenn die Stat-Zielauflösung erfolgreich war oder eine Animation ausgeführt wurde. Zieländerungsstrings unterstützen nur Heart, Spade und Club; Diamond und sonstige Werte bewirken keine Zieländerung. Keine Cooldowns; Special A zahlt `SPECIALMOVE_LOAD_COST` aus Figuren-Mana. Deckkarten zahlen nur `PlayerLoadCost`, nicht zusätzlich den SpecialMove-Kostenwert.

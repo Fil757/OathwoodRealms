@@ -29,21 +29,8 @@ public class SoundProfileRunner : MonoBehaviour
             if (layer == null || !layer.clip)
                 continue;
 
-            var src = gameObject.AddComponent<AudioSource>();
-            src.clip = layer.clip;
-            src.playOnAwake = false;
-            src.loop = layer.loop;
-            src.volume = layer.volume * profile.masterVolume;
-            src.pitch = Mathf.Approximately(layer.pitch, 0f) ? 1f : layer.pitch;
-
-            src.spatialBlend = is3D ? 1f : controller.defaultSpatialBlend;
-
-            if (layer.mixerGroupOverride != null)
-                src.outputAudioMixerGroup = layer.mixerGroupOverride;
-            else if (controller.defaultMixerGroup != null)
-                src.outputAudioMixerGroup = controller.defaultMixerGroup;
-
-            sources[i] = src;
+            sources[i] = layer.CreateSource(gameObject, profile.masterVolume,
+                is3D ? 1f : controller.defaultSpatialBlend, controller.defaultMixerGroup);
         }
 
         initialized = true;

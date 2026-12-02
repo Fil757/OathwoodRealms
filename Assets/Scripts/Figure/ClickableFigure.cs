@@ -52,9 +52,12 @@ public class ClickableFigure : MonoBehaviour, IPointerClickHandler, IPointerEnte
 
     private Transform _extraPumpTransform;
     private Vector3 _baseExtraScale = Vector3.one;
+    private Display_Figure _figure;
+    private FigureGroundMark _groundMark;
 
     private void Awake()
     {
+        _figure = GetComponentInParent<Display_Figure>();
         if (hoverShadow != null)
         {
             _shadowRect = hoverShadow.rectTransform;
@@ -111,6 +114,32 @@ public class ClickableFigure : MonoBehaviour, IPointerClickHandler, IPointerEnte
     // ---------------- Klick ----------------
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (GuardTokenActionPanel.IsChoosingFigure)
+        {
+            if (eventData.button == PointerEventData.InputButton.Left && transform.parent &&
+                transform.parent.name == "P1_GuardTokens")
+            {
+                GuardTokenActionPanel.Open(gameObject);
+                AudioManager.Instance?.PlaySFX2D("Click_Figure");
+                PlayClickFeedback();
+                return;
+            }
+            if (eventData.button == PointerEventData.InputButton.Left && GuardTokenActionPanel.ChooseFigure(_figure))
+            {
+                AudioManager.Instance?.PlaySFX2D("Click_Figure");
+                PlayClickFeedback();
+            }
+            return;
+        }
+
+        if (eventData.button == PointerEventData.InputButton.Left && FigureButtons.Current &&
+            FigureButtons.Current.AttackEnemy(_figure))
+        {
+            AudioManager.Instance?.PlaySFX2D("Click_Figure");
+            PlayClickFeedback();
+            return;
+        }
+
         // Right-Click: Info-Board
         if (eventData.button == PointerEventData.InputButton.Right)
         {
@@ -141,18 +170,27 @@ public class ClickableFigure : MonoBehaviour, IPointerClickHandler, IPointerEnte
         // Left-Click: Buttons / TurnManager
         if (eventData.button == PointerEventData.InputButton.Left)
         {
-            Transform grandParent = transform.parent != null && transform.parent.parent != null
-                ? transform.parent.parent
-                : null;
+            Transform parent = transform.parent;
+            Transform grandParent = parent != null ? parent.parent : null;
 
             AudioManager.Instance?.PlaySFX2D("Click_Figure");
+
+            var turnManager = TurnManager.current;
+            if (turnManager != null && parent != null)
+            {
+                if (parent.name == "P1_GuardTokens")
+                {
+                    GuardTokenActionPanel.Open(gameObject);
+                }
+                else if (parent.name == "P2_GuardTokens")
+                    turnManager.current_token_P2 = gameObject;
+            }
 
             if (figureButtons != null && grandParent != null &&
                 grandParent.gameObject.transform.parent != null &&
                 grandParent.gameObject.transform.parent.name == "P1_Figures")
             {
                 figureButtons.ActivateButtons();
-                TurnManager.current.current_figure_P1 = grandParent.gameObject;
             }
         }
 
@@ -162,6 +200,15 @@ public class ClickableFigure : MonoBehaviour, IPointerClickHandler, IPointerEnte
     // ---------------- Hover ----------------
     public void OnPointerEnter(PointerEventData eventData)
     {
+        if (!_groundMark)
+        {
+            if (_figure)
+                _groundMark = FigureGroundMark.For(_figure);
+            else if (transform.parent && (transform.parent.name == "P1_GuardTokens" || transform.parent.name == "P2_GuardTokens"))
+                _groundMark = FigureGroundMark.ForToken(transform);
+        }
+        if (_groundMark) _groundMark.SetHovered(true);
+
         if (hoverShadow != null)
         {
             hoverShadow.gameObject.SetActive(true);
@@ -215,6 +262,7 @@ public class ClickableFigure : MonoBehaviour, IPointerClickHandler, IPointerEnte
 
     public void OnPointerExit(PointerEventData eventData)
     {
+        if (_groundMark) _groundMark.SetHovered(false);
         if (hoverShadow != null)
             StartFade(0f);
 
@@ -227,17 +275,16 @@ public class ClickableFigure : MonoBehaviour, IPointerClickHandler, IPointerEnte
         }
     }
 
+    private void OnDisable()
+    {
+        if (_groundMark) _groundMark.SetHovered(false);
+    }
+
     // ---------------- Fade-Logik (Shadow + Extra-Gruppen) ----------------
     private void StartFade(float target)
     {
         if (_fadeRoutine != null)
             StopCoroutine(_fadeRoutine);
-
-        if (_clickRoutine != null)
-        {
-            StopCoroutine(_clickRoutine);
-            _clickRoutine = null;
-        }
 
         _fadeRoutine = StartCoroutine(FadeShadowAndExtras(target));
     }
@@ -350,18 +397,19 @@ public class ClickableFigure : MonoBehaviour, IPointerClickHandler, IPointerEnte
     // ---------------- Click-Flash ----------------
     private void PlayClickFeedback()
     {
-        if (hoverShadow == null || !hoverShadow.gameObject.activeSelf)
+        bool animateShadow = hoverShadow != null && hoverShadow.gameObject.activeSelf;
+        if (!animateShadow && _extraPumpTransform == null)
             return;
 
         if (_clickRoutine != null)
             StopCoroutine(_clickRoutine);
 
-        _clickRoutine = StartCoroutine(ClickFlashRoutine());
+        _clickRoutine = StartCoroutine(ClickFlashRoutine(animateShadow));
     }
 
-    private System.Collections.IEnumerator ClickFlashRoutine()
+    private System.Collections.IEnumerator ClickFlashRoutine(bool animateShadow)
     {
-        float startAlpha = hoverShadow.color.a;
+        float startAlpha = animateShadow ? hoverShadow.color.a : 0f;
         float peakAlpha = Mathf.Clamp01(startAlpha * clickDarkenFactor);
 
         Vector3 peakShadowScale = new Vector3(
@@ -386,8 +434,11 @@ public class ClickableFigure : MonoBehaviour, IPointerClickHandler, IPointerEnte
             t += Time.deltaTime;
             float k = Mathf.Clamp01(t / half);
 
-            SetShadowAlpha(Mathf.Lerp(startAlpha, peakAlpha, k));
-            SetShadowScale(Vector3.Lerp(_baseShadowScale, peakShadowScale, k));
+            if (animateShadow)
+            {
+                SetShadowAlpha(Mathf.Lerp(startAlpha, peakAlpha, k));
+                SetShadowScale(Vector3.Lerp(_baseShadowScale, peakShadowScale, k));
+            }
             if (_extraPumpTransform != null)
                 SetExtraScale(Vector3.Lerp(_baseExtraScale, peakExtraScale, k));
 
@@ -400,8 +451,11 @@ public class ClickableFigure : MonoBehaviour, IPointerClickHandler, IPointerEnte
             t += Time.deltaTime;
             float k = Mathf.Clamp01(t / half);
 
-            SetShadowAlpha(Mathf.Lerp(peakAlpha, startAlpha, k));
-            SetShadowScale(Vector3.Lerp(peakShadowScale, _baseShadowScale, k));
+            if (animateShadow)
+            {
+                SetShadowAlpha(Mathf.Lerp(peakAlpha, startAlpha, k));
+                SetShadowScale(Vector3.Lerp(peakShadowScale, _baseShadowScale, k));
+            }
             if (_extraPumpTransform != null)
                 SetExtraScale(Vector3.Lerp(peakExtraScale, _baseExtraScale, k));
 

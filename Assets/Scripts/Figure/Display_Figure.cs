@@ -18,6 +18,7 @@ public class Display_Figure : MonoBehaviour
 
     internal void LeaveField()
     {
+        if (TryGetComponent<TCG.FigureSummonRitual>(out var ritual)) ritual.enabled = false;
         if (sourceCard)
         {
             PlayerDeck.ForSide(sourceOwner)?.AddToGraveyard(sourceCard);
@@ -113,6 +114,7 @@ public class Display_Figure : MonoBehaviour
     [Header("3D Darstellung")]
     public Transform MeshAnchor;   // leerer Child im Prefab
     private GameObject prefabInstance;
+    internal Transform SpawnedModel => prefabInstance ? prefabInstance.transform : null;
 
     public GameObject ConnectedStatField;
 

@@ -21,6 +21,16 @@ namespace TCG
         [Tooltip("Zusätzlicher Offset im Zielraum des Karten-Canvas (Pixel, lokale Anchored-Koordinate).")]
         public Vector2 targetOffset = Vector2.zero;
 
+        [Header("Open hand")]
+        public Color playableRim = DefaultPlayableRim;
+        public Color selectedRim = DefaultSelectedRim;
+        [Range(0f, 2f)] public float rimPulseHz = 0.65f;
+        internal static readonly Color DefaultPlayableRim = new Color(0.36f, 0.93f, 0.72f);
+        internal static readonly Color DefaultSelectedRim = new Color(1f, 0.73f, 0.32f);
+
+        [Header("Flight arc")]
+        [Range(0f, 0.25f)] public float arcHeightByDistance = 0.10f;
+
         [Header("Timings")]
         [Min(0.01f)] public float moveUpTime = DefaultMoveUpTime;
         [Min(0f)] public float holdTime = DefaultHoldTime;
@@ -182,6 +192,9 @@ namespace TCG
             return true;
         }
 
+        // Both hand views resolve their own canvas coordinates from the same scene anchor.
+        private readonly System.Collections.Generic.Dictionary<string, RectTransform> centers = new();
+
         private RectTransform ResolveCentralPoint()
         {
             if (explicitCentralPoint)
@@ -189,6 +202,9 @@ namespace TCG
 
             if (string.IsNullOrWhiteSpace(centralPointName))
                 return null;
+
+            if (centers.TryGetValue(centralPointName, out var cached) && cached && cached.gameObject.activeInHierarchy)
+                return cached;
 
             var go = GameObject.Find(centralPointName);
             if (!go) return null;
@@ -211,6 +227,7 @@ namespace TCG
                 }
             }
 
+            centers[centralPointName] = rt;
             return rt;
         }
 

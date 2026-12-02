@@ -1,0 +1,156 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a1f36652444a164284fe5646593662f, type: 3}
+  m_Name: Soul Drain 3D
+  m_EditorClassIdentifier: Assembly-CSharp::SpecialMove
+  mode: 1
+  presentation:
+    theme: {fileID: 11400000, guid: ea727aa3a1194ac0ad39e2f406ac1dec, type: 2}
+    cinematicIntroduction: 1
+    introDuration: 0.93
+    portraitAnimation: 2
+    cameraEffect: 1
+    activationSound: {fileID: 0}
+    impactSound: {fileID: 0}
+    screenShake: 3.81
+    sequence:
+    - kind: 2
+      customAnimation: {fileID: 11400000, guid: 44327bcccbcb46f3ba326ca0693f6cf8, type: 2}
+      particlePrefab: {fileID: 0}
+      particlePath: 0
+      faceTravel: 0
+      prefabScale: 35
+      prefabEuler: {x: -90, y: 0, z: 0}
+      prefabOffset: {x: 0, y: 0, z: 0}
+      cueSound: {fileID: 0}
+      pattern: 1
+      target: 3
+      apparition: {fileID: 0}
+      sign: 0
+      themeOverride: {fileID: 0}
+      overrideColors: 0
+      primary: {r: 1, g: 1, b: 1, a: 1}
+      secondary: {r: 1, g: 1, b: 1, a: 1}
+      delay: 0
+      duration: 0.38
+      scale: 1
+      intensity: 1
+      opacity: 1
+      particles: 10
+      playImpactSound: 1
+    - kind: 1
+      customAnimation: {fileID: 0}
+      particlePrefab: {fileID: 7891801591833530451, guid: 8935866213c9c264b909a0021b607811, type: 3}
+      particlePath: 2
+      faceTravel: 1
+      prefabScale: 22
+      prefabEuler: {x: 0, y: 0, z: 0}
+      prefabOffset: {x: 0, y: 0, z: 0}
+      cueSound: {fileID: 11400000, guid: 5cea62e5596842678a65af9c6f2a4c13, type: 2}
+      pattern: 3
+      target: 3
+      apparition: {fileID: 0}
+      sign: 0
+      themeOverride: {fileID: 0}
+      overrideColors: 0
+      primary: {r: 1, g: 1, b: 1, a: 1}
+      secondary: {r: 1, g: 1, b: 1, a: 1}
+      delay: 0
+      duration: 0.64
+      scale: 1
+      intensity: 1
+      opacity: 1
+      particles: 10
+      playImpactSound: 0
+    - kind: 1
+      customAnimation: {fileID: 0}
+      particlePrefab: {fileID: 3253265592339711582, guid: 63d9ad8fffd9e3d44be0ccdef03b6682, type: 3}
+      particlePath: 0
+      faceTravel: 0
+      prefabScale: 30
+      prefabEuler: {x: -90, y: 0, z: 0}
+      prefabOffset: {x: 0, y: 0, z: 0}
+      cueSound: {fileID: 11400000, guid: b3326d9cd9fe420baf0dce8f8f29d5e0, type: 2}
+      pattern: 10
+      target: 2
+      apparition: {fileID: 0}
+      sign: 0
+      themeOverride: {fileID: 0}
+      overrideColors: 0
+      primary: {r: 1, g: 1, b: 1, a: 1}
+      secondary: {r: 1, g: 1, b: 1, a: 1}
+      delay: 0
+      duration: 0.95
+      scale: 1
+      intensity: 1
+      opacity: 1
+      particles: 10
+      playImpactSound: 0
+    previewFigure: {fileID: 11400000, guid: ad32fdc4c51e6984ba220ba573367461, type: 2}
+  SPECIALMOVE_ID: MOD_SOUL_DRAIN_3D
+  SPECIALMOVE_TITLE: Soul Drain 3D
+  SPECIALMOVE_DESCRIPTION: Deal 12 damage to the opposing base and restore 8 health
+    to your base.
+  SPECIALMOVE_LOAD_COST: 18
+  SPECIALMOVE_SOUND: {fileID: 0}
+  MakeSenseEvaluation_Block: {fileID: 11400000, guid: b25164a00218c3542a282cb26a7409f1, type: 2}
+  Stats:
+  - editor_NodePosition: {x: 0, y: 0}
+    editor_NodeSize: {x: 0, y: 0}
+    description: 
+    kind: 0
+    moves: []
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 0
+    SPECIALMOVE_TARGET_PLAYER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: -12
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations: []
+  - editor_NodePosition: {x: 0, y: 0}
+    editor_NodeSize: {x: 0, y: 0}
+    description: 
+    kind: 0
+    moves: []
+    useStats: 1
+    SPECIALMOVE_TARGET_SIGN: 0
+    SPECIALMOVE_TARGET_PLAYER: 1
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: 8
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations: []

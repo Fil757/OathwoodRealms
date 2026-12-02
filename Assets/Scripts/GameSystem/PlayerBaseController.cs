@@ -5,6 +5,7 @@ using UnityEngine.UI;
 public class PlayerBaseController : MonoBehaviour
 {
     public static PlayerBaseController current;
+    private PlayerGlassImpact glassImpact;
 
     [Header("Current Stats of Playerbases")]
     public int current_P1_Health;
@@ -54,6 +55,16 @@ public class PlayerBaseController : MonoBehaviour
     public float shakeDuration = 0.75f;
     public float shakeMagnitude = 5f;
     #endregion
+
+    public GameObject tokenprefab;
+    public GameObject tokenparent;
+
+    public const int GuardTokenCost = 20;
+    public const int MaxGuardTokens = 6;
+    public const int MaxGuardTokenSummonsPerTurn = 2;
+    public int TokensSummonedThisTurnP1 { get; private set; }
+
+    public bool CanSummonGuardTokenP1 => CanSummonGuardTokenP1From(tokenprefab, tokenparent);
 
     #region UNITY
     void Awake()
@@ -142,7 +153,7 @@ public class PlayerBaseController : MonoBehaviour
     public void Damaging_P1(int amount)
     {
         Damaging_Player_Base(P1_Base_P1_View, amount, "P1-GUI-Layer");
-        Damaging_Player_Base(P1_Base_P2_View, amount, "P2-GUI-Layer");
+        DamageView(P1_Base_P2_View, amount, "P2-GUI-Layer", DamageFeedback.ViewOnly);
 
         Shake_Base("P1");
 
@@ -153,7 +164,7 @@ public class PlayerBaseController : MonoBehaviour
     public void Damaging_P1_quiet(int amount)
     {
         Damaging_Player_Base_quiet(P1_Base_P1_View, amount, "P1-GUI-Layer");
-        Damaging_Player_Base_quiet(P1_Base_P2_View, amount, "P2-GUI-Layer");
+        DamageView(P1_Base_P2_View, amount, "P2-GUI-Layer", DamageFeedback.ViewOnly);
 
         Shake_Base("P1");
 
@@ -165,7 +176,7 @@ public class PlayerBaseController : MonoBehaviour
     public void Damaging_P2(int amount)
     {
         Damaging_Player_Base(P2_Base_P2_View, amount, "P2-GUI-Layer");
-        Damaging_Player_Base(P2_Base_P1_View, amount, "P1-GUI-Layer");
+        DamageView(P2_Base_P1_View, amount, "P1-GUI-Layer", DamageFeedback.ViewOnly);
 
         Shake_Base("P2");
 
@@ -176,7 +187,7 @@ public class PlayerBaseController : MonoBehaviour
     public void Damaging_P2_quiet(int amount)
     {
         Damaging_Player_Base_quiet(P2_Base_P2_View, amount, "P2-GUI-Layer");
-        Damaging_Player_Base_quiet(P2_Base_P1_View, amount, "P1-GUI-Layer");
+        DamageView(P2_Base_P1_View, amount, "P1-GUI-Layer", DamageFeedback.ViewOnly);
 
         Shake_Base("P2");
 
@@ -192,7 +203,7 @@ public class PlayerBaseController : MonoBehaviour
         var df = playerBase.GetComponent<Display_Figure>();
 
         // --- Bars & Werte ---
-        var healthBar = playerBase.transform.Find("Health_Load/Health/HealthBar").GetComponent<Image>();
+        var healthBar = df.HealthBar;
         FlashHeal(healthBar);
 
         int maxHp = df.FIGURE_MAX_HEALTH;
@@ -214,7 +225,7 @@ public class PlayerBaseController : MonoBehaviour
         var df = playerBase.GetComponent<Display_Figure>();
 
         // --- Bars & Werte ---
-        var loadBar = playerBase.transform.Find("Health_Load/Load/LoadBar").GetComponent<Image>();
+        var loadBar = df.LoadBar;
         FlashLoad(loadBar);
 
         int cur = df.FIGURE_LOAD;
@@ -229,60 +240,64 @@ public class PlayerBaseController : MonoBehaviour
         CreatePopUp("Loading", amount, playerBase, popUpLayer);
     }
 
+    private enum DamageFeedback { Audible, Quiet, ViewOnly }
+
     public void Damaging_Player_Base(GameObject playerBase, int amount, string popUpLayer)
+        => DamageView(playerBase, amount, popUpLayer, DamageFeedback.Audible);
+
+    public void Damaging_Player_Base_quiet(GameObject playerBase, int amount, string popUpLayer)
+        => DamageView(playerBase, amount, popUpLayer, DamageFeedback.Quiet);
+
+    private void DamageView(GameObject playerBase, int amount, string popUpLayer, DamageFeedback feedback)
     {
         var df = playerBase.GetComponent<Display_Figure>();
-
-        // --- Defense / tatsächlicher Schaden ---
         int hpCurrent = df.FIGURE_HEALTH;
-        int hpMax = df.FIGURE_MAX_HEALTH;
-        int defense = df.FIGURE_DEF;
-        bool isDef = df.IS_DEFENDING;
-
-        int dealt = isDef ? Mathf.Max(0, amount - defense) : amount;
-
+        int dealt = df.IS_DEFENDING ? Mathf.Max(0, amount - df.FIGURE_DEF) : amount;
         df.FIGURE_HEALTH = Mathf.Max(0, hpCurrent - dealt);
 
-        // Healthbar-UI
-        var healthBar = playerBase.transform.Find("Health_Load/Health/HealthBar").GetComponent<Image>();
-        HealthBarController.current.ChangeHealthBar(dealt, healthBar, hpCurrent, hpMax);
-
-        AudioManager.Instance?.PlaySFX2D("Damage");
-        AudioManager.Instance?.PlaySFX2D("Damage_ground");
-
-        // --- FX ---
-        PlayParticleAt(playerBase, damageParticleIndex);
-        if (shakeOnDamage) CameraShake.current.Shake(shakeDuration, shakeMagnitude);
-
-        // Popup zeigt den tatsächlich zugefügten Schaden (dealt)
+        var healthBar = df.HealthBar;
+        HealthBarController.current.ChangeHealthBar(dealt, healthBar, hpCurrent, df.FIGURE_MAX_HEALTH);
+        if (feedback == DamageFeedback.Audible)
+        {
+            AudioManager.Instance?.PlaySFX2D("Damage");
+            AudioManager.Instance?.PlaySFX2D("Damage_ground");
+        }
+        // Both views reference one world-space effect anchor and one camera.
+        if (feedback != DamageFeedback.ViewOnly)
+        {
+            int lostHealth = hpCurrent - df.FIGURE_HEALTH;
+            if (lostHealth > 0) ShowOwnHit(playerBase, lostHealth / (float)Mathf.Max(1, df.FIGURE_MAX_HEALTH));
+            PlayParticleAt(playerBase, damageParticleIndex);
+            if (shakeOnDamage) CameraShake.current?.Shake(shakeDuration, shakeMagnitude);
+        }
         CreatePopUp("Damage", dealt, playerBase, popUpLayer);
     }
-    public void Damaging_Player_Base_quiet(GameObject playerBase, int amount, string popUpLayer)
+
+    private void ShowOwnHit(GameObject target, float fraction)
     {
-        var df = playerBase.GetComponent<Display_Figure>();
-
-        // --- Defense / tatsächlicher Schaden ---
-        int hpCurrent = df.FIGURE_HEALTH;
-        int hpMax = df.FIGURE_MAX_HEALTH;
-        int defense = df.FIGURE_DEF;
-        bool isDef = df.IS_DEFENDING;
-
-        int dealt = isDef ? Mathf.Max(0, amount - defense) : amount;
-
-        df.FIGURE_HEALTH = Mathf.Max(0, hpCurrent - dealt);
-
-        // Healthbar-UI
-        var healthBar = playerBase.transform.Find("Health_Load/Health/HealthBar").GetComponent<Image>();
-        HealthBarController.current.ChangeHealthBar(dealt, healthBar, hpCurrent, hpMax);
-
-        //AudioManager.Instance?.PlaySFX2D("Damage");
-
-        // --- FX ---
-        PlayParticleAt(playerBase, damageParticleIndex);
-        if (shakeOnDamage) CameraShake.current.Shake(shakeDuration, shakeMagnitude);
-
-        // Popup zeigt den tatsächlich zugefügten Schaden (dealt)
-        CreatePopUp("Damage", dealt, playerBase, popUpLayer);
+        var game = GameProcessController.instance;
+        if (!game) return;
+        bool reverse = game.UI_Cam_P2 && game.UI_Cam_P2.TryGetComponent<Camera>(out var camera) && camera.isActiveAndEnabled;
+        if (target != (reverse ? P2_Base_P2_View : P1_Base_P1_View)) return;
+        var hud = reverse ? game.GUI_Canvas_P2 : game.GUI_Canvas_P1;
+        if (!hud) return;
+        if (!glassImpact)
+        {
+            var overlay = new GameObject("Player glass impact", typeof(RectTransform), typeof(CanvasRenderer), typeof(PlayerGlassImpact));
+            glassImpact = overlay.GetComponent<PlayerGlassImpact>();
+            glassImpact.raycastTarget = false;
+        }
+        var rect = glassImpact.rectTransform;
+        if (rect.parent != hud.transform)
+        {
+            rect.SetParent(hud.transform, false);
+            rect.gameObject.layer = hud.layer;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+        }
+        var station = target.GetComponentInChildren<BaseStationFrame>();
+        glassImpact.Play(station ? station.RightSide : reverse, fraction);
     }
 
     public int Get_Player_Health(GameObject playerBase)
@@ -382,5 +397,46 @@ public class PlayerBaseController : MonoBehaviour
     {
         LoadToFigure.current.FlashLightBlue(2.5f, loadBar);
     }
+    #endregion
+
+    #region === guard tokens ===
+
+    public void CreateGuardToken_P1()
+    => CreateGuardToken_P1_action(tokenprefab, tokenparent);
+
+    public void CreateGuardToken_P1_action(GameObject figurePrefab, GameObject parentObject)
+    {
+        if (!CanSummonGuardTokenP1From(figurePrefab, parentObject)) return;
+
+        GameObject figure = Instantiate(figurePrefab, parentObject.transform);
+        figure.transform.localPosition = Vector3.zero;
+        figure.transform.localRotation = Quaternion.identity;
+
+        // Reserve the summon before resource events can trigger another action.
+        TokensSummonedThisTurnP1++;
+        LoadPaySystem.current.PayLoad(P1_Base_P1_View, GuardTokenCost);
+        P1_Base_P1_View.GetComponent<Display_Figure>().RefreshUI();
+        if (P1_Base_P2_View && P1_Base_P2_View != P1_Base_P1_View)
+        {
+            LoadPaySystem.current.PayLoad(P1_Base_P2_View, GuardTokenCost);
+            P1_Base_P2_View.GetComponent<Display_Figure>()?.RefreshUI();
+        }
+    }
+
+    private bool CanSummonGuardTokenP1From(GameObject prefab, GameObject parent)
+    {
+        var turns = TurnManager.current;
+        if (!turns || !turns.CanUseP1Hand || turns.IsActionLocked() || !LoadPaySystem.current ||
+            !prefab || !prefab.GetComponent<DisplayGuardToken>() || !parent || !parent.activeInHierarchy ||
+            parent.name != "P1_GuardTokens" || TokensSummonedThisTurnP1 >= MaxGuardTokenSummonsPerTurn ||
+            parent.GetComponentsInChildren<DisplayGuardToken>(true).Length >= MaxGuardTokens)
+            return false;
+
+        return P1_Base_P1_View && P1_Base_P1_View.TryGetComponent<Display_Figure>(out var payer) &&
+            payer.FIGURE_LOAD >= GuardTokenCost;
+    }
+
+    internal void ResetGuardTokenSummonsP1() => TokensSummonedThisTurnP1 = 0;
+
     #endregion
 }

@@ -501,7 +501,8 @@ public class BotRunner : MonoBehaviour
         if (Figure_is_attacking(Figure)) return;
         if (SpecialMove_Ongoing()) return;
 
-        if (!Figure_has_Target(Figure) && Opponent_has_active_Figures()) return;
+        if (AttackController.current && AttackController.current.requireAssignedAttackTarget &&
+            !Figure_has_Target(Figure) && Opponent_has_active_Figures()) return;
 
         AddFigureOption(considerId, W_Attack);
     }

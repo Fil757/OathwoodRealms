@@ -37,7 +37,13 @@ namespace TCG
         [Tooltip("Delay (Sekunden) zwischen Kill der alten Figur und Spawn der neuen (nur Replace-Fall).")]
         [SerializeField] private float replaceSpawnDelaySeconds = 1f;
 
-        [Header("VFX (Cast-Effekt)")]
+        [Header("Beschwörungsritual")]
+        [SerializeField] private FigureSummonProfile summonProfile;
+        [SerializeField] private MeshFilter boardSurface;
+        internal MeshFilter BoardSurface => boardSurface;
+        private Mesh summonGeometry;
+
+        [Header("Partikeleffekt für Szenen ohne Ritualprofil")]
         [Tooltip("Index im ParticleController.particleEffect[] (z.B. 6).")]
         [SerializeField] private int castEffectIndex = 6;
 
@@ -55,6 +61,11 @@ namespace TCG
         #endregion
 
         #region Unity
+        private void OnDestroy()
+        {
+            if (summonGeometry) Destroy(summonGeometry);
+        }
+
         private void Reset()
         {
             specialMoveController ??= FindObjectOfType<SpecialMoveController>(true);
@@ -81,9 +92,6 @@ namespace TCG
             if (!CanCast(card))
                 return;
 
-            AudioManager.Instance?.PlaySFX2D("Cast_Figure");
-            AudioManager.Instance?.PlaySFX2D("Cast_Figure_Punch");
-
             bool castForP2 = owner == SpecialMoveController.ActiveSide.P2;
             _ = DoCast(card, castForP2, handleCosts: true);
         }
@@ -108,11 +116,6 @@ namespace TCG
                 // Bei sofortiger Rückkehr derselben Figur kann die periodische Passiv-Bereinigung noch ausstehen.
                 FindFirstObjectByType<FigureFieldCardConnector>()?.CheckConnections();
                 DoCast(card, owner == SpecialMoveController.ActiveSide.P2, handleCosts: false, onPlaced: () => placed = true);
-                if (placed)
-                {
-                    AudioManager.Instance?.PlaySFX2D("Cast_Figure");
-                    AudioManager.Instance?.PlaySFX2D("Cast_Figure_Punch");
-                }
             }
             catch (System.Exception error)
             {
@@ -126,14 +129,8 @@ namespace TCG
             if (!CanCast(card))
                 return null;
 
-            if (playerSide == "P1") // Nur für P1 da der Sound sonst gedoppelt wird
-            {
-                AudioManager.Instance?.PlaySFX2D("Cast_Figure");
-                AudioManager.Instance?.PlaySFX2D("Cast_Figure_Punch");
-            }
-
             bool castForP2 = ParseSideToP2(playerSide);
-            return DoCast(card, castForP2, handleCosts: false);
+            return DoCast(card, castForP2, handleCosts: false, playSound: !castForP2);
         }
         #endregion
 
@@ -146,7 +143,7 @@ namespace TCG
         /// - Existing same type suchen
         /// - NUR wenn Replace: Kill + Delay + ReCast, sonst sofort spawnen wie vorher
         /// </summary>
-        private GameObject DoCast(DeckCard card, bool castForP2, bool handleCosts, System.Action onPlaced = null)
+        private GameObject DoCast(DeckCard card, bool castForP2, bool handleCosts, System.Action onPlaced = null, bool playSound = true)
         {
             // 1) Optionale Kosten-/Prüf-Logik
             if (handleCosts && specialMoveController)
@@ -208,7 +205,7 @@ namespace TCG
 
                 // Nach 1 Sekunde casten wir nochmal ganz normal.
                 // Wichtig: Wir brechen JETZT ab, damit es nicht instant ersetzt.
-                StartCoroutine(SpawnAfterReplaceDelay(card, castForP2, handleCosts, newType));
+                StartCoroutine(SpawnAfterReplaceDelay(card, castForP2, handleCosts, newType, playSound));
                 return null;
             }
 
@@ -257,7 +254,7 @@ namespace TCG
             RefreshHorizontalLayout(targetRoot);
 
             // 10) Cast-VFX am neuen Objekt
-            TryPlayCastVfx(newFig);
+            PlaySummonPresentation(disp, playSound);
 
             Debug.Log($"[FigureCaster] Figur '{card.Figure_ID}' (Typ: {newType}) gesetzt → {(castForP2 ? "P2" : "P1")}");
 
@@ -269,7 +266,7 @@ namespace TCG
         #endregion
 
         #region Replace Delay Routine
-        private IEnumerator SpawnAfterReplaceDelay(DeckCard card, bool castForP2, bool handleCosts, string newType)
+        private IEnumerator SpawnAfterReplaceDelay(DeckCard card, bool castForP2, bool handleCosts, string newType, bool playSound)
         {
             // Mindest-Delay (deine 1 Sekunde)
             if (replaceSpawnDelaySeconds > 0f)
@@ -292,12 +289,8 @@ namespace TCG
                 yield return null;
             }
 
-            // Sound beim echten Spawn abspielen (damit Replace-Spawn nicht "still" ist)
-            AudioManager.Instance?.PlaySFX2D("Cast_Figure");
-            AudioManager.Instance?.PlaySFX2D("Cast_Figure_Punch");
-
             pendingReplacements.Remove((castForP2, newType));
-            if (card) DoCast(card, castForP2, handleCosts);
+            if (card) DoCast(card, castForP2, handleCosts, playSound: playSound);
         }
 
         private void OnDisable()
@@ -391,6 +384,36 @@ namespace TCG
             return null;
         }
 
+        private void PlaySummonPresentation(Display_Figure figure, bool playSound)
+        {
+            if (boardSurface && boardSurface.sharedMesh && summonProfile &&
+                summonProfile.sealShader && summonProfile.sealShader.isSupported &&
+                summonProfile.effigyShader && summonProfile.effigyShader.isSupported &&
+                summonProfile.TryGetFamily(figure.FIGURE_TYPE, out var family))
+            {
+                FigureSummonRitual ritual = null;
+                try
+                {
+                    if (!summonGeometry) summonGeometry = FigureSummonRitual.CreateGeometry();
+                    ritual = figure.gameObject.AddComponent<FigureSummonRitual>();
+                    ritual.Begin(figure, boardSurface, summonGeometry, summonProfile, family, playSound);
+                    return;
+                }
+                catch (System.Exception error)
+                {
+                    if (ritual) ritual.enabled = false;
+                    Debug.LogException(error, figure);
+                }
+            }
+
+            if (playSound)
+            {
+                AudioManager.Instance?.PlaySFX2D("Cast_Figure");
+                AudioManager.Instance?.PlaySFX2D("Cast_Figure_Punch");
+            }
+            TryPlayCastVfx(figure.gameObject);
+        }
+
         private void TryPlayCastVfx(GameObject newFig)
         {
             if (ParticleController.Instance == null || newFig == null) return;
@@ -400,7 +423,7 @@ namespace TCG
             Quaternion rot = Quaternion.Euler(castEffectEuler);
             Transform parent = (parentToEffectPosition && effectPos) ? effectPos : null;
 
-            CameraShake.current?.TriggerShake();
+            CameraShake.current?.Shake(0.21f, 6.5f);
 
             ParticleController.Instance.PlayParticleEffect(
                 worldPos,

@@ -20,6 +20,8 @@ Stand: 25.10.2026. Codebasis `91c56beccff18df8577f20e7977a725a097f3168`; Szenen-
 | Beschwören / gleichfarbiger Ersatz | Implementiert, Timingrisiken | `FigureCaster.DoCast`, `SpawnAfterReplaceDelay`; keine atomare Slotreservierung |
 | Angriff / direkt auf Basis | Implementiert, Validierung lückenhaft | `AttackController.ResolveDefender`, `PerformAttack`, Pending-Angriffe |
 | Defense | Implementiert, inkonsistente Kostenrouten | Spielerpfad zahlt, direkte Botroute nicht |
+| GuardTokens und direkte Angriffe (01.12.2026) | Beschwörung über den Token-Button kostet 20 Spieler-Mana, maximal zwei je eigenem Zug und sechs auf dem Feld. Spend gibt 10 Mana bzw. 15 HP. Defend blockiert einmal einen normalen Angriff auf eigene Feldfiguren bis zum nächsten eigenen Zug. Der Gegnerklick startet den Angriff direkt. | Im Unity-Play-Mode 22 Prüfungen über die Klickhandler und Angriffskette bestanden. Einschließlich Kosten, Beschwörungslimits, Feldlimit, beidseitigem Token-Block, Ablauf der Verteidigung, Angriff ohne Targeting und Basis-Klick. Bildschirm-Raycasts für die Gegnerwahl und das Menü zusätzlich geprüft. Der Angriffsbutton ist deaktiviert, Targeting bleibt über den bestehenden Button verfügbar und als Angriffsvoraussetzung abschaltbar. Physische Mausklicks sind durch diese Prüfungen nicht vollständig abgedeckt. |
+| Dauerhafte Angriffsauswahl und Token-Mehrfachauswahl (01.12.2026) | Hauptfigur bleibt nach Angriffen ausgewählt, Aktionsmenü öffnet beim erneuten eigenen Figurenklick. Tokens werden per Klick zur Gruppe hinzugefügt oder entfernt. Mana, HP und Defend werden auf die Gruppe angewendet. | 24 Prüfungen im Unity-Play-Mode über Klickhandler bestanden. Einschließlich wiederholter Angriffe, Auswahl während Aktionssperren, blockierter Mehrfachangriffe während der Bewegung, Menüöffnung, An-/Abwahl, +30 Mana bzw. +45 HP aus drei Tokens, Defend, Abbruch, Auswahlbereinigung und Zugwechsel. Gruppenanzeige und Auswahlringe im gerenderten Spielbild geprüft. Physische Außenklicks und Tastaturbedienung sind offen. |
 | Zufallsziel | Implementiert, P1/P2-Abweichung | `TargetingSystem.RunAutoTargetingForCurrentP1/P2` |
 | Specials / Zauber | Gemeinsamer Interpreter implementiert | `SpecialMoveController`, `SpecialMoveRunner`; Draw-Seite und Zielvalidierung problematisch |
 | Artefakte | Implementiert, mit Lifecycle-Risiken | `FieldCaster`/`_P2`, `FieldCardController`/`_P2`, `FieldCardPlaceHolder` |
@@ -27,6 +29,7 @@ Stand: 25.10.2026. Codebasis `91c56beccff18df8577f20e7977a725a097f3168`; Szenen-
 | Fallen | Zuordnung zur konkreten Platzierung seit 26.11.2026 implementiert | `TriggerTrapsSimple`, `TrapCardHandler`, `TrapCardDisplay` |
 | Friedhof und Rückholung (26.11.2026) | Pro Spieler implementiert und im SpecialMove-Inspector konfigurierbar | `PlayerDeck` verwaltet einzelne Exemplare. `GraveyardRecoveryTarget` prüft Handplatz oder Figurenfarbe bei Auswahl und bei Ausführung. Spieler- und Botpfade wurden mit C#-Testdoubles geprüft. Visuelle Darstellung und Ablauf im Play Mode sind offen. |
 | Präsentation bei der Zauberauswahl (26.11.2026) | Gemeinsame schwebende Zaubervorschau, Auswahl-Sound und verknüpfte SpecialMoves beim Öffnen und nach Bestätigung | `SpellSelectionPreview`, `FieldTargetSelectionMenu` und `SpecialMoveRunner`. Skripte mit Editor- und Player-Definitionen kompiliert. Kartenflug, Menüwechsel, Botentscheidung, Layout und verschachtelte Auswahl mit Testdoubles geprüft. Bild und Ton im Spiel sind ungeprüft. |
+| Zentrale Aura beim Ausspielen eines Zaubers | Für beide Spieler am Cast-Zeitpunkt des Kartenflugs eingebunden. Das Profil der Zauberkarte steuert Farbe, Größe, AudioClip und Lautstärke des Feldkarten-Effekts `BlueAuraField`. | Karten-, Partikel- und Audioreferenzen statisch geprüft. Darstellung und Klang im Match offen. |
 | Special Move zur Kartenzerstörung (26.11.2026) | Im Inspector konfigurierbar und in der SampleScene verdrahtet | `SpecialMoveRunner`, `FieldDestructionTarget`, `FieldTargetSelectionMenu`. C#-Compilerlauf und Prüfung der Szenenreferenzen erfolgreich. 19 isolierte Prüfungen der Auswahl- und Platzierungslogik mit Testdoubles bestanden. Darstellung und Bedienung im Play Mode ungeprüft. |
 | Bedingungssystem | Teilweise | Player/Figure unterstützt; Fieldcard/Spellcard und mehrere Trigger/Filter unvollständig |
 | P2-Bot | Implementiert, Laufzeit ungeprüft | Gewichtete Zufallsauswahl, MakeSense-Blöcke, Warten/Abwerfen; keine Suchstrategie |
@@ -34,7 +37,9 @@ Stand: 25.10.2026. Codebasis `91c56beccff18df8577f20e7977a725a097f3168`; Szenen-
 | Effektaktivierung / Effekt-Log (23.11.2026) | Im Code ergänzt; Compilerprüfung erfolgreich, Laufzeit ungeprüft | `EffectFeedbackUI`, `EffectCardPreview`; beide Feldcontroller → vorhandener SpecialMove-Runner; Log öffnet vorhandenes Information Board aus SO-Daten. Details am Dokumentende. |
 | Sieg/Niederlage/Neustart | Implementiert, Terminalzustand verteilt | `GameOverController`, `StartNewGame`; kein vollständiger Aktionsstopp-Vertrag |
 | Audiowiedergabe / Effekte | Implementiert | `AudioManager`, `SoundProfileController/Runner`, Partikel und LeanTween |
-| SpecialMove-Editor | Implementiertes Authoring-Werkzeug | `Assets/Editor/SpecialMoveGraphWindow.cs` und `SpecialMoveGraphView.cs`; speichert Schritte in SO |
+| SpecialMove-Editor und modulare Präsentation (29.11.2026) | Edit-Mode-Vorschau, 15 Themen, zwölf Move-Presets, zwei wiederverwendbare Figurenanimationen und native MasterMagicFX-Prefabs mit fünf Soundprofilen | C# für Editor und Player sowie die Asset-Verweise wurden statisch geprüft. Visuelle und akustische Abnahme offen. [Anleitung und Prüfstand](MODULAR_SPECIAL_MOVES.md) |
+| Custom-Move-Sequenzen | Geordnete SpecialMove-Referenzen pro Graph- oder Inspector-Element, verschachtelte Folgen und Prüfung zyklischer Verweise | Editor- und Player-Compile-Checks. Reihenfolge, Auswahl und Effekttiming im Match sind ungetestet. [Bedienung](MODULAR_SPECIAL_MOVES.md#ganze-moves-im-custom-graph-verketten) |
+| Figuren-Intro bei Custom und Modular | Das Figurenporträt hat einen eigenen Einflug-Sound. Aktivierungssound, Effekte und Regeln starten standardmäßig nach dem Intro oder optional bei einem einstellbaren Prozentsatz seiner Dauer. Verknüpfte Moves können ihr Intro überspringen. | Aufrufreihenfolge und Soundreferenz statisch geprüft, für Editor und Windows-Player kompiliert. Darstellung, Ton und Timing im Match offen. [Bedienung](MODULAR_SPECIAL_MOVES.md#figuren-intro-und-startzeit) |
 | Alte Special-Auswahl | Offenbar unvollständig / teilweise ungenutzt | `SpecialMoveButton` existiert in Szene, Aktionsaufruf im Callback auskommentiert; `SpecialButtonLauncher` ohne gefundene Build-Komponentenreferenz |
 | Separates FigureStats-Panel-System | Offenbar ungenutzter/optionaler Pfad | Keine direkte Komponentenreferenz in Build-Referenzgraph gefunden; `FigureCaster` ruft nur bei vorhandener Instanz auf. Nicht mit aktivem `StatDisplayHandler` verwechseln. |
 | Debug-/Testwerkzeuge | Vorhanden, nicht als Produktfunktion werten | `TestButtons` und zusätzliche Draw/Mana-Buttons in Szene inaktiv; `DummyStuff`, `PhysicsRayCastDebugger` |
@@ -96,7 +101,7 @@ Priorität ist eine technische Einschätzung für spätere Arbeit: **hoch** betr
 
 **M12 — Altpfade suggerieren Funktionen.** `actions_perTurn` unbenutzt; `PlayerSideDeckHandling.Start` leer; `SpecialMoveController.Play_FigureFromDeckCard` Stub; `CardPlayService`-Pfad ohne Animation ohne Wirkung; `SpecialMoveButton`-Aktionscallback auskommentiert; `GameSessionEnder.ResetRuntimeState` leer. `LoadSwap` bucht nur die Figurenseite und keinen korrespondierenden Basisbetrag. Nicht stillschweigend als fertige Features verwenden.
 
-**M13 — Start-/Drawreihenfolge hängt an Unity-Lifecycle.** Deckvorlagen werden in Awake gecacht, das aktive Deck in Start gewählt. Der aktivierte Intro-Pfad verzögert den ersten Draw; beim Ausschalten des Intros wäre die Reihenfolge verschiedener Start-Methoden zu prüfen. Abbruch wegen voller Hand kann die abschließende Draw-Trigger-Meldung überspringen. Ein schon gestarteter Pokerflug hält Zielreferenzen, die währenddessen ersetzt werden können.
+**M13 — Initialisierung und laufende Draws.** Deckvorlagen werden in Awake gecacht, das aktive Deck in Start gewählt. Der Direktstart wartet einen Frame, bevor er Startfiguren setzt und die P1-Hand aus dem gewählten Deck auffüllt. Abbruch wegen voller Hand kann die abschließende Draw-Trigger-Meldung überspringen. Ein schon gestarteter Pokerflug hält Zielreferenzen, die währenddessen ersetzt werden können.
 
 **M14 — F0019-Passiv verwendet denselben Kill-Move in allen drei Reaktionsfeldern.** `FieldEffect - SM0019.asset` referenziert `SM0019 - FieldAction.asset` als Action, StatChange und ReverseStatChange. `Final_Check` behandelt bei Figurenpassiven beide vorhandenen Pfade: beim Eintritt können zwei Runner derselben Kill-Kette entstehen, beim Austritt ein weiterer als vermeintlicher Reverse. Die gemeinsamen Self-Heart-/Self-Club-Kills stellen keine Rücknahme einer Statänderung dar. Folgen überlappender Kill-Routinen sind zur Laufzeit zu prüfen; die Assetreferenzen sind nachgewiesen.
 
@@ -167,7 +172,7 @@ Der Connector prüft registrierte Figurenpassive anhand der tatsächlichen Quell
 
 ### Darstellung und Bedienung
 
-- Das transparente Log liegt rechts im bestehenden `GUI-Canvas-P1`. Es umfasst höchstens 280 × 470 Einheiten bei einer Referenzauflösung von 1600 × 900, maximal 18,5 % Breite und 54 % Höhe. Mit dem ersten Eintrag erscheint das Log aufgeklappt. Ein Klick auf die Überschrift „Effektlog“ klappt die Liste zu oder wieder auf. Zugeklappt empfängt nur die Überschrift Zeigereingaben. Neue Ereignisse werden weiter erfasst und behalten den gewählten Klappzustand bei.
+- Das transparente Log ist am linken Rand von `GUI-Canvas-P1` verankert, oberhalb der P1-Basis. Es umfasst höchstens 280 × 470 Einheiten bei einer Referenzauflösung von 1600 × 900, maximal 18,5 % Breite und 54 % Höhe. Mit dem ersten Eintrag erscheint das Log aufgeklappt. Ein Klick auf die Überschrift „Effektlog“ klappt die Liste zu oder wieder auf. Zugeklappt empfängt nur die Überschrift Zeigereingaben. Neue Ereignisse werden weiter erfasst und behalten den gewählten Klappzustand bei.
 - Jede Zeile zeigt eine gerahmte Kartenminiatur, eine Meldung wie „Feldeffekt aktiviert – Spade Club Bond“ und darunter den Besitzer und die Effektbeschreibung. Die Texthöhe richtet sich nach dem tatsächlichen Umbruch. Nach 80 Einträgen fällt die älteste Zeile heraus. Ein Klick öffnet die vorhandenen Board-Prefabs über die gespeicherten Kartenassets, auch nach dem Entfernen der Karte.
 - In der `SampleScene` liegen die Vorschauparameter am Objekt `SpecialMoveController` unter **Karteneinblendung**. `Start Scale` und `End Scale` reichen von 0,05 bis 10. Der Wert 1 entspricht der Vorschaugröße von maximal 330 × 420, der Wert 10 dem Zehnfachen. Bei hohen Werten reicht die Karte über den Bildschirmrand hinaus. `Start Screen Position` gibt den Startpunkt relativ zum Bildschirm an. (0, 0) ist links unten, (1, 1) rechts oben. Der Standard (0,5 / 0,5) liegt in der Mitte. Während des Einblendens wandert die Karte zur Mitte.
 - Die große Vorschau verwendet die Spriteform der Artwork-Maske als unsichtbare Schablone mit voller Deckkraft. Damit übernimmt die Maske beim Fade nur die Transparenz des Overlays. In `DeckCard.prefab` beträgt die eigene Deckkraft des Maskenbildes 1/255.
@@ -179,3 +184,84 @@ Der Connector prüft registrierte Figurenpassive anhand der tatsächlichen Quell
 `GameSystem/EffectFeedbackUI.cs` und `EffectCardPreview.cs` erzeugen Log, Miniaturen und Overlay. `SpecialMoveController.cs` und `SpecialMoveRunner.cs` übergeben den Start der Effektsequenz. Die beiden Feldcontroller, `FigureFieldCardConnector.cs` und `Display_Figure.cs` liefern die Quellidentität. `InformationBoardHandler.cs` zeigt die stabilen Karteninformationen an.
 
 Statisch mit der lokalen SampleScene abgeglichen wurden alle drei Artefakte, vier Fallen und fünf Figuren mit Feldeffekt in der Kartenbibliothek. Ihre Artwork-Referenzen sind gesetzt und ihre zwölf unterschiedlichen Move-Assets enthalten Regelbefehle. Der C#-Compilerlauf verwendet die vorhandenen Unity-Assemblies. Für die SampleScene ist nach dem Skriptimport keine manuelle Verdrahtung erforderlich. Die Änderungen vom 24.11. wurden ohne Editorstart, Play Mode oder Laufzeittests geprüft. Darstellung, Klick, Scrollen und Kettenaktivierungen sind für diese Fassung noch nicht im laufenden Spiel bestätigt.
+
+## Game Feel und visuelle Rückmeldung am 29.11.2026
+
+Statische Bestandsaufnahme der aktuellen SampleScene, Kartenvorlage und Aktionspfade. Die Zeiten sind konfigurierte Animationszeiten. Frametakt, Coroutine-Wechsel und kartenabhängige Effekte beeinflussen die sichtbare Dauer.
+
+| Bereich | Befund vor der Änderung | Umsetzung |
+|---|---|---|
+| Hand und Kartenflug | Die Handsortierung dauerte 500 ms und konnte nach dem Umhängen weiter auf die fliegende Karte schreiben. Original und Zwilling starteten beide Flugton und Weltpartikel. | 230 ms Handsortierung, die beim Verlassen der Hand beginnt. Der Kartenflug folgt einem Bogen mit leichter Neigung. Flugton und Landestaub starten einmal. Hinflug, Halt und Landung dauern zusammen 365 ms statt 540 ms. |
+| Angriff und Treffer | 400 ms Ausholen standen 20 ms Vorstoß gegenüber. Schon beim Treffer begann der Rückweg. Der Standardshake dauerte 750 ms. | 180 ms Ausholen, 75 ms beschleunigter Vorstoß und 35 ms Halt der Angreiferpose. Schaden, vorhandener Trefferton und ein gerichteter 2D-Strich mit der vorhandenen Slash-Textur fallen auf den Kontakt. Der Rückweg überlappt das Ausschwingen. Der Standardimpuls hat Amplitude 9 statt 5 und klingt in 190 ms ab. |
+| Beschwörung und Basis | Beim Figurenersatz konnte der Beschwörungston beim Ausspielen und erneut beim Erscheinen erklingen. Basis und Spiegel lösten dasselbe Welttrefferfeedback aus. | Der Beschwörungston folgt dem tatsächlichen Spawn. Das anschließende Familienritual ist unten beschrieben. Bei Basisschaden erhalten beide Ansichten ihr Wertefeedback und teilen sich einen Welteffekt. |
+| Zugbeginn und Atmosphäre | Die Kamerafahrt dauerte 3 s. P1-Pokerkarten hielten nach dem Stapeln 850 ms. Schwebende Kristalle mit gleicher Geschwindigkeit bewegten sich synchron. | Kamerafahrt 1,35 s, Poker-Haltezeit 250 ms und schnellerer Einstieg des Zugbanners. Schwebende Objekte variieren Phase und Wellenform. Figuren-Mana wird weiterhin bei Ankunft der Pokerkarte gutgeschrieben, bei P1 entsprechend früher. |
+
+**Handkarten.** Ein jadegrüner Rand zeigt eine spielbare Karte. Beim Drücken oder bei UI-Auswahl wechselt er zu Gold. Bei fehlendem Mana, gesperrter Hand, Botzug oder Spielende erlischt er. Die Anzeige verwendet die Spielerbasis und `PlayerLoadCost`, die vorhandenen Caster-Prüfungen und die UI-Sperren. Die Botbewertung der taktischen Zweckmäßigkeit spielt dabei keine Rolle. Der hohle Rand folgt dem sichtbaren Kartenrahmen und lässt Artwork, Text und Raycasts frei. Nur offene P1-Handkarten erhalten das zusätzliche Mesh. Farben, Pulsfrequenz und Flugkurve liegen in `CardFlightConfig`.
+
+**Prüfung.** Der Assetabgleich erfasste die 56 Einträge des P1-Demodecks und die 52 des P2-Demodecks mit insgesamt 47 verschiedenen Kartenassets. Geprüft wurden Typdaten, Rahmen, Klickbindung, Handsperre sowie Kamera- und Texturreferenz. Unity-Roslyn übersetzte die Laufzeitskripte mit Editor- und Windows-Player-Defines sowie die Editor-Skripte. Beim Player-Check fehlte der im lokalen Cache verzeichnete generierte Visual-Scripting-AOT-Stub. Ein Player-Build, ein Play-Mode-Test und eine Framezeitmessung stehen aus.
+
+**Für die Sichtprüfung in Unity.** Erst eine Karte exakt zum verfügbaren Mana spielen, dann den Rand der übrigen Handkarten beobachten. Botzug, Auswahlfenster und Rückkehr aus dem Friedhof einbeziehen. Für das Treffertiming einen verteidigten Figurentreffer, einen tödlichen Treffer und einen direkten Basistreffer vergleichen. Die Passung von Slash und 3D-Modell sowie die Stärke des Shakes bei rascher Trefferfolge sind visuell zu beurteilen.
+
+**Weitere Optimierung.** Die Zielwahl koppelt ihre Auswahlgrafik und die spätere Zielverknüpfung an getrennte Timer. Vor einer Verkürzung beide Zeitpunkte gemeinsam messen. Für häufige Effektketten im Profiler zuerst Partikelinstanzen, ihre Lebensdauer und Canvas-Neuaufbauten messen. Die vorhandenen modularen Spezialsequenzen bieten bereits Ringe, Auren und Projektile für besondere Aktionen.
+
+### Figurenbeschwörung in der SampleScene
+
+Die bisherige Sternaura aus Partikelslot 9 begleitete ein sofort sichtbares Modell. Beide Klangakzente starteten im selben Frame. Jetzt zeichnet sich beim tatsächlichen Spawn ein Siegel auf dem Brett. Es richtet sich radial zur Brettmitte aus und klingt am Rand der Spielfläche ab. Aus dem Siegel steigen Lichtstreben auf. Eine marmorierte Leuchtkante legt das Figurenmodell von unten nach oben frei. Nach rund 0,50 s erscheint seine ursprüngliche Oberfläche. Gleichzeitig setzen Schlagklang, kurzer Kameraimpuls und die nach außen laufende Bodenwelle ein. Das gesamte Ritual dauert in der Vorgabe 0,82 s und läuft parallel zur Spielaktion.
+
+| Familie | Bodensiegel | Räumliche Form |
+|---|---|---|
+| Heart | Rosette mit sechs Blattfenstern in Karmin und Gold | Sechs gewölbte Lichtstreben |
+| Spade | Drei Lanzenspitzen mit Mittelgrat in Violett und Silber | Drei nach oben zusammenlaufende Kanten |
+| Club | Verflochtene Ranken mit Knospen in Grün und Bernstein | Drei um die Figur gedrehte Lichtfäden |
+| Diamond | Überlagerte Vierecke mit Facettenschliff in Eisblau und Gold | Vierkantiger Kristallumriss |
+
+Das Beschwörungsprofil steuert Motiv, Wappentextur, Farben, Intensität, Größe und Drehung je Familie sowie Gesamtdauer und Impulsstärke. Neue Figuren derselben Familie verwenden das Profil über `FIGURE_TYPE`. Für Diamond gibt es unter den 22 regulären Figurenassets derzeit kein Modell dieser Familie. [Beschwörungsprofil](../../Materials/Summoning/Oathwood%20Summoning.asset) · [Separat gerenderte Siegelvorschau](../../../Documentation/FigureSummonSeals.png)
+
+`FigureCaster.DoCast` startet die Darstellung nach dem vorhandenen Layoutschritt. Das deckt Karten, Startfiguren, Ersatz und Wiederbelebung ab. Nur die Renderer der instanzierten Miniatur erhalten vorübergehend das Materialisierungsmaterial. Das Ritual gibt die belegten Materialplätze auch bei vorzeitigem Entfernen der Figur frei. Das prozedurale Siegelmesh wird zwischen Beschwörungen geteilt. Szenen ohne passendes Profil oder Brettmesh verwenden den bisherigen Partikelpfad.
+
+**Prüfung.** Die Referenzkette von der SampleScene bis zu Brettmesh, Profil, beiden URP-Shadern und vier Symboltexturen sowie die Modellreferenzen der 22 Figurenassets wurden statisch abgeglichen. Beide Vertex- und beide Fragmentprogramme kompilierten für Direct3D 11. Ein separater Offscreen-Test zeichnete die vier Siegel in fünf Phasen und prüfte die fortschreitende Freilegung auf einer Testfläche. Der C#-Compilerlauf für Editor und Windows-Player war erfolgreich. Beim Player-Check war der im Cache verzeichnete generierte Visual-Scripting-AOT-Stub ausgenommen. Unity-Import, Play Mode, finaler Kamerawinkel und Klangmischung wurden hier nicht getestet.
+
+Beim Sichttest sind die Lesbarkeit zwischen drei benachbarten Figuren, die Höhe der Lichtstreben an breiten und schlanken Modellen sowie der Übergang zum Originalmaterial besonders aussagekräftig. Für Timing und Abbruch bieten sich der gleichfarbige Ersatz und eine unmittelbar nach ihrer Beschwörung entfernte Figur an.
+
+### Standardangriff zwischen zwei Figuren
+
+Der frühere Vorstoß legte in der SampleScene in jeder Zielrichtung 400 Einheiten zurück. Im Figurenduell bestimmt die Ausdehnung beider Miniaturen die nahe Zielkante. Der Angreifer holt über die Schulter aus, hebt sich in einem Bogen und kippt beim Kontakt nach vorn. Die Anflugseite wechselt zwischen Duellen. Der Kontaktschatten folgt der Bewegung auf dem Brett. Stats und HP-/Mana-Anzeige folgen der räumlichen Verschiebung und behalten ihre Ausrichtung. Bei einem kurzen Vorstoß überbrückt die gemalte Schlagspur die Reststrecke zum Ziel.
+
+| Kontakt | Sicht- und hörbare Reaktion |
+|---|---|
+| Treffer | Kupferfarbener Schnitt mit heller Schneide. Die getroffene Miniatur kippt in Schlagrichtung und federt zurück. |
+| Vollständige Parade | Zwei stahlblaue Bögen fangen den Hieb ab. Ein eigener Blockklang setzt am Kontakt ein, der Angreifer federt seitlich zurück. |
+| Treffer durch die Deckung | Eine Schnittspur durchbricht den Paradebogen. Der Rückstoß des Verteidigers fällt geringer aus als bei einem offenen Treffer. |
+| Tödlicher Treffer | Der goldene Schnitt gabelt sich und klingt am Kontaktort aus, auch nach dem Entfernen der Figur. Die bestehende Todessequenz übernimmt Klangfundament und Kameraimpuls. |
+
+Das Duell verwendet die Zeiten des AttackControllers. In der SampleScene liegt der Kontakt nach nominell 180 ms Ausholen und 75 ms Vorstoß. Nach 35 ms Kontakthalt laufen die Rückkehr an den Feldplatz (120 ms) und das Ausschwingen (180 ms) parallel. Beide Spielerseiten verwenden denselben Ablauf. Die Schadensroutine liefert Verteidigungszustand, wirksamen Schaden und verbleibende HP an die Präsentation. Basisangriffe laufen über die bisherige Angriffsanimation. Spezialschaden verwendet weiterhin das allgemeine Trefferfeedback.
+
+**Einstellungen am AttackController, Stand 30.11.2026**
+
+| Inspector-Feld | Wirkung im Figurenduell |
+|---|---|
+| Windup Distance P / Windup Up Lift P | Rückzug ab Ruheposition und Z-Versatz beim Ausholen. Die Szenenwerte sind 250 und −30 Bretteinheiten. Zuvor war der Rückzug auf 18 % des Zielabstands begrenzt. |
+| Punch Distance P / Duel Stop At Target | Vorstoßweite ab Ruheposition. Standardmäßig stoppt die Miniatur spätestens an der Zielkante. Bei ausgeschaltetem Zielstopp nutzt sie überschüssige Reichweite nach dem Kontakt zum Durchziehen. Eine vollständige Parade lenkt sie an der Zielkante zurück. |
+| Duel Arc Width | Seitlicher Versatz des Kurvenkontrollpunkts. 0 ergibt in der Brettansicht einen geraden Anflug. |
+| Face Z Offset Deg / Tilt Forward X, Y, Z P / Tilt Near Zero X, Y, Z P | Ausrichtung zur Ziellinie, Neigung beim Ausholen und Neigung am Kontakt. |
+| Overshoot Tilt / Wobble | Gegenneigung während der Rückkehr sowie Amplitude, Zyklen, Dämpfung und Dauer des anschließenden Ausschwingens. Das Ausschwingen kann die Rückkehr überdauern. |
+
+Beim gemeinsamen Figuren-Prefab trägt `Model` den Kontaktschatten und die Gruppe `Health_Load`. `Stats` liegt neben `Model`. Der Duellpfad verschiebt `Model` parallel zum Brett und verwendet für beide Anzeigen die am `StatDisplayHandler` hinterlegten Gruppen. Eine separate Simulation des Bewegungsskripts mit nachgebildeter Transform-Hierarchie prüfte in 96 Kombinationen Ausholweite, Vorstoß, Winkel, Schattenprojektion, beide Anzeigen und die Rückstellung nach Abschluss und Abbruch. Die Darstellung im laufenden Spiel ist für diese Anpassung offen.
+
+Der AttackController lädt für den Paradeklang das vorhandene Battle-Sample über das SoundProfile `Resources/FigureDuelGuard`. Clip, Tonhöhe und Lautstärke sind im Profil einstellbar. Am Controller lässt sich bei Bedarf ein anderes Profil zuweisen.
+
+**Prüfung.** Unity-Roslyn übersetzte die Skripte mit Editor- und Windows-Player-Defines. Beim Player-Check war der im lokalen Cache fehlende generierte Visual-Scripting-AOT-Stub ausgenommen. Eine separate Zeitablaufsimulation prüfte die Phasenmethoden bei fünf Bildraten von 10 bis 144 FPS, drei Distanzen, beiden Anflugseiten und einem optional während des Anflugs entfernten Ziel. In 240 Fällen wurden Treffer und Abschluss je einmal ausgelöst und die Rückkehr erreichte die Ausgangsposition. Die vier Trefferbilder wurden aus der Mesh-Routine separat gerastert. Die Vorschau zeigt nur die Schlagspuren in halber Geschwindigkeit. [Animierte Schlagspuren](../../../Documentation/FigureDuelImpacts.gif)
+
+Kameraperspektive, Modellüberdeckung, Klangmischung und das Zusammenspiel mit gleichzeitig ausgelösten Fallen sind im Play Mode offen. Für den Sichtvergleich eignen sich ein kurzer gerader Angriff, ein diagonaler Angriff aus einem Außenplatz und eine vollständige Parade derselben Figur.
+
+### Intarsien des normalen Spielbretts
+
+Unter `MainBoard → Brettdekor` liegen die sechs Untersetzer, beide Holzfelder, der Bronzerand und das Eichensiegel mit Mittellinie als eigene Szenenobjekte. Position, Drehung, Skalierung und Material lassen sich direkt im Edit Mode bearbeiten. Je drei Untersetzer teilen sich das gespeicherte Mesh ihrer Seite (`Figurensockel P1` bzw. `Figurensockel P2`). Die Meshes und Materialien liegen in `Assets/ArtWork/Brettdekor`.
+
+Im normalen Spiel blendet `BoardInlay` die belegten Untersetzer ein und führt sie bei einem Wechsel der Aufstellung zum Fuß der jeweiligen Figur. Eine im Editor gesetzte Verschiebung bleibt dabei erhalten. [Spielansicht mit sechs Figuren](../../../Documentation/NormalBoard.png)
+
+Im Unity-Editor ließen sich Position, Drehung und Skalierung eines Untersetzers speichern und nach erneutem Öffnen der Szenenkopie wieder auslesen. Im Play Mode bei 1920 × 1080 wurden die Ausrichtung bei einer, zwei und drei Figuren je Seite geprüft und alle sechs Figuren per Pointer-Raycasts getroffen.
+
+### Prüfung des normalen Spielablaufs am 01.12.2026
+
+Unity 6000.2.8f1 öffnete Titel- und Spielszene ohne fehlende Skriptkomponenten. Im Play Mode startete jede Seite mit einer Figur auf ihrem mittleren Untersetzer. Für einen regulären Angriff erhielt die P1-Figur im Test 12 Mana. Der Treffer senkte die Ziel-HP von 37 auf 5 und das Mana des Angreifers von 12 auf 3. Weitere Beschwörungen besetzten alle sechs Untersetzer. Anschließend wechselte der Zug regulär von P1 zu P2.

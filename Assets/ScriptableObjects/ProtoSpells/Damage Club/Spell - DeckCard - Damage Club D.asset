@@ -17,6 +17,7 @@ MonoBehaviour:
   Figure_SO_Data: {fileID: 0}
   FigurePrefab: {fileID: 0}
   SpecialMoveData: {fileID: 11400000, guid: a75980ee4f3ba234b84a3d2a3be0e796, type: 2}
+  spellCastStyle: {fileID: 11400000, guid: 2cae889a7a0d51f0968b70b2d05f80c9, type: 2}
   FieldCardData: {fileID: 0}
   CardVariant: D
   DisplayNameOverride: Damage Club

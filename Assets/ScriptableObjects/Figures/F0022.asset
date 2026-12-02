@@ -24,7 +24,7 @@ MonoBehaviour:
   FIGURE_HEALTH: 96
   FIGURE_LOAD: 0
   FIGURE_COST_CAST: 30
-  SPECIAL_A: {fileID: 11400000, guid: 11aa82c6618a4c468b39513b952db3a5, type: 2}
+  SPECIAL_A: {fileID: 11400000, guid: ee5f08a0658bb4a40ac1809c65209ea0, type: 2}
   SPECIAL_B: {fileID: 0}
   Figure_FieldEffect: {fileID: 0}
   FigurePortraitSprite: {fileID: 21300000, guid: 105c190c41754c82909bd6f6497ecfd1, type: 3}

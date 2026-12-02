@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce25b3b4240fda4ab1bbb78def2367d, type: 3}
+  m_Name: DeckCard - CODEX 03 - Hollowbell Feint
+  m_EditorClassIdentifier: Assembly-CSharp::TCG.DeckCard
+  CardType: 1
+  SpecialMoveData: {fileID: 11400000, guid: 984ddd39a8c553188a544942dda8ab98, type: 2}
+  spellCastStyle: {fileID: 11400000, guid: acb796e04e93517fb8b745aca5e96797, type: 2}
+  CardVariant: A
+  DisplayNameOverride: Hollowbell Feint
+  ArtworkSprite: {fileID: 21300000, guid: 7e599c3fe14358588ba97a0537b12079, type: 3}
+  Description: Your Club starts defending. The enemy Spade targets your Club.
+  PlayerLoadCost: 16
+  MakeSenseEvaluation_Block_Card: {fileID: 11400000, guid: 476b22d4b55706b4581ed380a90da0fc, type: 2}

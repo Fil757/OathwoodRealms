@@ -17,6 +17,7 @@ MonoBehaviour:
   Figure_SO_Data: {fileID: 0}
   FigurePrefab: {fileID: 0}
   SpecialMoveData: {fileID: 11400000, guid: f2334b36fb2a8a94ba68644690657d63, type: 2}
+  spellCastStyle: {fileID: 11400000, guid: b981c4de65ad5bd5973cec2407d30a53, type: 2}
   FieldCardData: {fileID: 0}
   CardVariant: C
   DisplayNameOverride: Healing Heart

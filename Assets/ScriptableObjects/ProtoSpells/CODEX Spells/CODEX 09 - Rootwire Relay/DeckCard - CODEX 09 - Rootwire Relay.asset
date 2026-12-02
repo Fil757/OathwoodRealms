@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce25b3b4240fda4ab1bbb78def2367d, type: 3}
+  m_Name: DeckCard - CODEX 09 - Rootwire Relay
+  m_EditorClassIdentifier: Assembly-CSharp::TCG.DeckCard
+  CardType: 1
+  SpecialMoveData: {fileID: 11400000, guid: 3da4a397e49e597ab9e469763dddcacd, type: 2}
+  spellCastStyle: {fileID: 11400000, guid: 17d6d4a41e0d51aaa29b7fb4062f4e04, type: 2}
+  CardVariant: A
+  DisplayNameOverride: Rootwire Relay
+  ArtworkSprite: {fileID: 21300000, guid: daa9d7c3eb1455728c4f0c9ad5bc1722, type: 3}
+  Description: Your Club loses 12 mana. Your Heart and Spade each gain 15 mana.
+  PlayerLoadCost: 20
+  MakeSenseEvaluation_Block_Card: {fileID: 11400000, guid: 615add61719828f4ca52809050c769ef, type: 2}

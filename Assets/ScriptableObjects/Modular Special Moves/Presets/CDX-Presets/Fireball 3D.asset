@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a1f36652444a164284fe5646593662f, type: 3}
+  m_Name: Fireball 3D
+  m_EditorClassIdentifier: Assembly-CSharp::SpecialMove
+  mode: 1
+  presentation:
+    theme: {fileID: 11400000, guid: 9d2402d761f442faaee18d65d083bbf1, type: 2}
+    cinematicIntroduction: 1
+    introDuration: 0.48
+    portraitAnimation: 1
+    cameraEffect: 1
+    activationSound: {fileID: 0}
+    impactSound: {fileID: 0}
+    screenShake: 2.4
+    sequence:
+    - kind: 2
+      customAnimation: {fileID: 11400000, guid: af63acc0f0934a9fa48df16bf4836087, type: 2}
+      delay: 0
+    - kind: 1
+      particlePrefab: {fileID: 6945306179822584478, guid: 68c18329b8d9803469a5bf5fd48f004d, type: 3}
+      particlePath: 1
+      faceTravel: 1
+      prefabScale: 25
+      prefabEuler: {x: 0, y: 0, z: 0}
+      pattern: 0
+      target: 3
+      delay: 0
+      duration: 0.46
+      scale: 1
+      intensity: 1
+      opacity: 1
+      particles: 10
+      cueSound: {fileID: 0}
+      playImpactSound: 0
+    - kind: 1
+      particlePrefab: {fileID: 4436189847340448404, guid: ae7cd35c4b3fe95418f04d6a703a7bc0, type: 3}
+      particlePath: 0
+      prefabScale: 36
+      prefabEuler: {x: -90, y: 0, z: 0}
+      pattern: 5
+      target: 3
+      delay: 0
+      duration: 0.9
+      scale: 1
+      intensity: 1
+      opacity: 1
+      particles: 10
+      cueSound: {fileID: 11400000, guid: 53374788c7954f6985fdad24cfcdedd2, type: 2}
+      playImpactSound: 0
+    previewFigure: {fileID: 11400000, guid: b5e7cdb6b82cd4041bcdeb7c956fbc0a, type: 2}
+  SPECIALMOVE_ID: MOD_FIREBALL_3D
+  SPECIALMOVE_TITLE: Fireball 3D
+  SPECIALMOVE_DESCRIPTION: Deal 18 damage to the opposing base.
+  SPECIALMOVE_LOAD_COST: 18
+  SPECIALMOVE_SOUND: {fileID: 0}
+  MakeSenseEvaluation_Block: {fileID: 11400000, guid: b25164a00218c3542a282cb26a7409f1, type: 2}
+  Stats:
+  - useStats: 1
+    SPECIALMOVE_TARGET_PLAYER: 2
+    SPECIALMOVE_TARGET_SIGN: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 2
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: -18
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations: []

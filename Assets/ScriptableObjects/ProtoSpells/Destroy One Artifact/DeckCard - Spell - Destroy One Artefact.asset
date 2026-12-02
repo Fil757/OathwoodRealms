@@ -17,6 +17,7 @@ MonoBehaviour:
   Figure_SO_Data: {fileID: 0}
   FigurePrefab: {fileID: 0}
   SpecialMoveData: {fileID: 11400000, guid: 4a7a17539ed97bd45aafa2a8ba5c4f58, type: 2}
+  spellCastStyle: {fileID: 11400000, guid: 2cae889a7a0d51f0968b70b2d05f80c9, type: 2}
   FieldCardData: {fileID: 0}
   CardVariant: A
   DisplayNameOverride: Destroy One Artefact

@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a1f36652444a164284fe5646593662f, type: 3}
+  m_Name: Neutral Explosion
+  m_EditorClassIdentifier: Assembly-CSharp::SpecialMove
+  mode: 1
+  presentation:
+    theme: {fileID: 11400000, guid: 2ce6550e5a2244c8bc4195689dc1e8e4, type: 2}
+    cinematicIntroduction: 1
+    introDuration: 1
+    portraitAnimation: 1
+    cameraEffect: 1
+    activationSound: {fileID: 11400000, guid: 2e9039b0e8614035aba251ba9ecb024f, type: 2}
+    impactSound: {fileID: 11400000, guid: 53374788c7954f6985fdad24cfcdedd2, type: 2}
+    screenShake: 4.87
+    sequence:
+    - kind: 1
+      customAnimation: {fileID: 11400000, guid: a74cf0c5827e8d2448ac2a9a1bbcbc9d, type: 2}
+      particlePrefab: {fileID: 3367314013316085171, guid: 9be93845a739889489ea490826d67d18, type: 3}
+      particlePath: 0
+      faceTravel: 0
+      prefabScale: 35
+      prefabEuler: {x: -90, y: 0, z: 0}
+      prefabOffset: {x: 0, y: 0, z: 0}
+      cueSound: {fileID: 0}
+      pattern: 1
+      target: 3
+      apparition: {fileID: 0}
+      sign: 0
+      themeOverride: {fileID: 0}
+      overrideColors: 0
+      primary: {r: 1, g: 1, b: 1, a: 1}
+      secondary: {r: 1, g: 1, b: 1, a: 1}
+      delay: 0
+      duration: 0.38
+      scale: 2.281
+      intensity: 1.255
+      opacity: 1
+      particles: 18
+      playImpactSound: 1
+    previewFigure: {fileID: 0}
+  SPECIALMOVE_ID: Neutral Explosion
+  SPECIALMOVE_TITLE: Neutral Explosion
+  SPECIALMOVE_DESCRIPTION: Neutral Explosion
+  SPECIALMOVE_LOAD_COST: 25
+  SPECIALMOVE_SOUND: {fileID: 0}
+  MakeSenseEvaluation_Block: {fileID: 0}
+  Stats:
+  - editor_NodePosition: {x: 0, y: 0}
+    editor_NodeSize: {x: 0, y: 0}
+    description: 
+    kind: 1
+    moves: []
+    useStats: 0
+    SPECIALMOVE_TARGET_SIGN: 0
+    SPECIALMOVE_TARGET_PLAYER: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER: 0
+    SPECIALMOVE_CHANGE_STATS_INTEGER_CHANGE: 0
+    SPECIALMOVE_CHANGE_STATS_STRING: 0
+    SPECIALMOVE_CHANGE_STATS_STRING_CHANGE: 
+    SPECIALMOVE_CHANGE_STATS_BOOL: 0
+    SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
+    SPECIALMOVE_POKERCARDS_DRAWING: 0
+    SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 0
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
+    TIME_GAP_TO_NEXT: 0
+    SpecialAnimations: []

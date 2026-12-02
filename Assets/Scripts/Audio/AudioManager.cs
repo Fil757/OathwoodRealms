@@ -87,8 +87,12 @@ public class AudioManager : MonoBehaviour
     public void PlaySFX2D(string id)
     {
         if (!TryGetSound(id, out var s)) return;
+        PlaySFX2D(s.clip, s.volume);
+    }
 
-        sfx2DSource.PlayOneShot(s.clip, s.volume);
+    public void PlaySFX2D(AudioClip clip, float volume)
+    {
+        if (clip && sfx2DSource) sfx2DSource.PlayOneShot(clip, Mathf.Clamp01(volume));
     }
 
     public void PlaySFX3D(string id, Vector3 worldPos)
