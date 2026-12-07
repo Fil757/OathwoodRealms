@@ -74,7 +74,7 @@ public class TurnManager : MonoBehaviour
 
     internal bool CanUseP1Hand => CanUseP1Board && !GuardTokenActionPanel.IsChoosingFigure;
 
-    internal bool CanUseP1Board => activePlayer == "P1" &&
+    internal bool CanUseP1Board => !ArcaneSiegeController.IsBusy && activePlayer == "P1" &&
         (!fullRayCastBlocker || !fullRayCastBlocker.activeInHierarchy) &&
         (!handRaycastBlocker || !handRaycastBlocker.activeInHierarchy) &&
         (!FieldTargetSelectionMenu.Instance || !FieldTargetSelectionMenu.Instance.IsOpen) &&
@@ -777,6 +777,7 @@ public class TurnManager : MonoBehaviour
 
     public void SwitchPlayerToOne()
     {
+        if (ArcaneSiegeController.IsBusy || (GameOverController.current && GameOverController.current.HasEnded)) return;
         // Guard: wenn wir schon P1 sind -> nix machen (verhindert Double-Tick)
         if (activePlayer == "P1")
             return;
@@ -784,7 +785,7 @@ public class TurnManager : MonoBehaviour
         if (P2_hasZeroCards()){GameOverController.current.TriggerGameOver("P2"); return;}
 
         SetHandRaycast("P1-Hand", true, "P1");
-        ResetGuardTokensForActivePlayer();
+        RefreshBoardActionsForTurn();
 
         // P2 -> P1 : P1 Traps ticken runter (genau 1x)
         TickDownTraps(P1_Traps);
@@ -805,6 +806,7 @@ public class TurnManager : MonoBehaviour
 
     public void SwitchPlayerToTwo()
     {
+        if (ArcaneSiegeController.IsBusy || (GameOverController.current && GameOverController.current.HasEnded)) return;
         // Guard: wenn wir schon P2 sind -> nix machen (verhindert Double-Tick)
         if (activePlayer == "P2")
             return;
@@ -812,7 +814,7 @@ public class TurnManager : MonoBehaviour
         if (P1_hasZeroCards()){GameOverController.current.TriggerGameOver("P1"); return;}
 
         SetHandRaycast("P1-Hand", false, "P2");
-        ResetGuardTokensForActivePlayer();
+        RefreshBoardActionsForTurn();
 
         // P1 -> P2 : P2 Traps ticken runter (genau 1x)
         TickDownTraps(P2_Traps);
@@ -823,18 +825,12 @@ public class TurnManager : MonoBehaviour
         fullRayCastBlocker.SetActive(true);
     }
 
-    private void ResetGuardTokensForActivePlayer()
+    private void RefreshBoardActionsForTurn()
     {
         GuardTokenActionPanel.Close();
         FigureButtons.Current?.DeactivateButtons();
         manual_attack_target_P1 = null;
         if (activePlayer == "P1") PlayerBaseController.current?.ResetGuardTokenSummonsP1();
-        string containerName = activePlayer + "_GuardTokens";
-        foreach (var token in FindObjectsByType<DisplayGuardToken>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-        {
-            if (token.transform.parent && token.transform.parent.name == containerName)
-                token.ResetForTurn();
-        }
     }
 
     private bool P1_hasZeroCards()
@@ -862,6 +858,7 @@ public class TurnManager : MonoBehaviour
     private void SetHandRaycast(string handName, bool enable, string newActivePlayer)
     {
         activePlayer = newActivePlayer;
+        ArcaneSiegeController.Current?.RefreshAvailability();
 
         var hand = GameObject.Find(handName);
 
@@ -951,7 +948,7 @@ public class TurnManager : MonoBehaviour
 
     public bool IsActionLocked()
     {
-        return actionLocked || _actionLockCounter > 0 ||
+        return ArcaneSiegeController.IsBusy || actionLocked || _actionLockCounter > 0 ||
             (FieldTargetSelectionMenu.Instance && FieldTargetSelectionMenu.Instance.IsOpen);
     }
 

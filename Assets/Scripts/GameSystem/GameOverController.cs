@@ -220,6 +220,7 @@ public class GameOverController : MonoBehaviour
 
     private void Update()
     {
+        if (ArcaneSiegeController.IsBusy) return; // Finish the impact and aftermath before game-over presentation.
         if (!_updateEnabled) return;
         if (!AutoCheckInUpdate) return;
         if (_gameOverTriggered) return;

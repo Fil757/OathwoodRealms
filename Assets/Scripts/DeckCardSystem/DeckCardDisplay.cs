@@ -108,6 +108,8 @@ namespace TCG
         private LayoutElement layoutElement; // zum ignoreLayout setzen
         private bool consumedOrPending;
         private bool isFlying;
+        private static readonly System.Collections.Generic.HashSet<DeckCardDisplay> gameplayFlights = new();
+        internal static bool HasGameplayFlight => gameplayFlights.Count > 0;
         private bool flightHiddenForSelection;
         private HandCardGlow handGlow;
         internal bool IsPressed { get; private set; }
@@ -119,7 +121,7 @@ namespace TCG
         {
             if (eventData.button == PointerEventData.InputButton.Left) IsPressed = false;
         }
-        private void OnDisable() => IsPressed = false;
+        private void OnDisable() { IsPressed = false; gameplayFlights.Remove(this); }
 
         internal void ShowHandFeedback(RectTransform hand)
         {
@@ -279,7 +281,7 @@ namespace TCG
 
         internal PlayState GetPlayState(SpecialMoveController.ActiveSide owner)
         {
-            if (!isActiveAndEnabled || !card || consumedOrPending || isFlying || !button || !button.interactable)
+            if (ArcaneSiegeController.IsBusy || !isActiveAndEnabled || !card || consumedOrPending || isFlying || !button || !button.interactable)
                 return PlayState.Unavailable;
 
             bool p1 = owner == SpecialMoveController.ActiveSide.P1;
@@ -413,6 +415,9 @@ namespace TCG
         #region Flow
         private IEnumerator PlaySelfAndNotifyCoroutine(SpecialMoveController.ActiveSide owner)
         {
+            gameplayFlights.Add(this);
+            try
+            {
             int cost = card.PlayerLoadCost;
             bool p1 = owner == SpecialMoveController.ActiveSide.P1;
             var bases = PlayerBaseController.current;
@@ -445,6 +450,8 @@ namespace TCG
                 graveyardNameOverride: owner == SpecialMoveController.ActiveSide.P1 ? "P1-Graveyard" : "P2-Graveyard",
                 alsoDustAndShake: true
             ));
+            }
+            finally { gameplayFlights.Remove(this); }
         }
 
         /// <summary>

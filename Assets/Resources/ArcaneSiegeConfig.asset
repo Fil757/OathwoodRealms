@@ -1,0 +1,306 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c455692a48064e4e853767659824c469, type: 3}
+  m_Name: ArcaneSiegeConfig
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneSiegeConfig
+  minimumMana: 1
+  damageMultiplier: 1
+  maximumAttacksPerTurn: 100
+  convergence: 1.8
+  maximumCharge: 0.3
+  discharge: 0.2
+  impact: 1.7
+  aftermath: 1
+  referenceMana: 50
+  manaIntensity:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  intensityBounds: {x: 0.28, y: 1.35}
+  chargeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  travelCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  decayCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  p1Color: {r: 0.2, g: 0.85, b: 1, a: 1}
+  p2Color: {r: 1, g: 0.2, b: 0.43, a: 1}
+  coreColor: {r: 1, g: 0.96, b: 0.79, a: 1}
+  readyRadius: 61
+  runeRadius: 240
+  coreRadius: 145
+  beamWidth: 170
+  impactRadius: 520
+  particleCount: 100
+  particleIntensity: 1
+  particleSize: 1
+  lightningCount: 6
+  shockwaves: 5
+  rotationSpeed: 24
+  chargeRotationMultiplier: 5
+  pulseFrequency: 1.1
+  hoverIntensity: 1.35
+  readyFadeDuration: 0.3
+  sourceOffset: {x: 0, y: 0}
+  targetOffset: {x: 0, y: 0}
+  screenDim: 0.28
+  impactFlash: 0.27
+  cameraShake: 36
+  shakeDuration: 0.28
+  chargeVibration: 7
+  plasmaMaterial: {fileID: 2100000, guid: ef10072b8bfb4363938c7ff7a89bceb7, type: 2}
+  emission: 1.7
+  muzzleDistance: 205
+  gatheringRadius: 850
+  energyStreams: 12
+  streamWidth: 9
+  streamTwist: 0.7
+  runeCount: 4
+  runePerspective: 0.6
+  runeThickness: 2.5
+  compression: 0.3
+  pulseSpeed: 4
+  pulseStrength: 0.12
+  turbulence: 1
+  lightningReach: 420
+  lightningWidth: 2.5
+  finalExplosionDuration: 0.5
+  beamArrival: 0.085
+  beamCoreFraction: 0.35
+  spiralStrands: 4
+  spiralSpeed: 22
+  muzzleWaveRadius: 720
+  muzzleWaveDuration: 0.45
+  shockwaveDuration: 0.5
+  shockwaveStagger: 0.075
+  debrisSpeed: 650
+  debrisLength: 42
+  edgeFlash: 0.42
+  flashDuration: 0.13
+  recoilDistance: 100
+  recoilAngle: 10
+  recoilDuration: 0.65
+  recoilAttack: 0.045
+  recoilOscillations: 1.5
+  targetShake: 24
+  targetTilt: 9
+  dischargeShake: 32
+  finalShake: 44
+  dischargeShakeDuration: 0.19
+  finalShakeDuration: 0.33
+  chargeCameraShake: 3
+  sustainedCameraShake: 24
+  shakeFrequency: 22
+  shakePulseFrequency: 6
+  shakeAxes: {x: 1, y: 1}
+  cameraShakeRotation: 1.1
+  cameraShakeRoll: 0.35
+  uiShakeMultiplier: 1
+  aftershockIntensity: 0.45
+  damageFontSize: 125
+  damageOffset: {x: 0, y: -55}
+  damagePositionAlongTarget: 0.62
+  damageRise: 85
+  damagePopDuration: 0.18
+  damageOutlineColor: {r: 0.015, g: 0.025, b: 0.06, a: 1}
+  damageOutlineWidth: 0.16
+  damageTilt: 6
+  damageFinalPop: 0.25
+  damageScale:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.15
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.6
+      value: 1.4
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  readyText: ARCANE SIEGE READY
+  useYourTurnTemplate: 1
+  templateSizeMultiplier: 1
+  templatePositionOffset: {x: 0, y: 0}
+  templateTimingMultiplier: 1
+  templateExtraHold: 0.45
+  bannerFlash: 0.18
+  bannerEnergyRadius: 600
+  bannerPop: 0.24
+  bannerHold: 0.65
+  bannerDip: 0.12
+  bannerFly: 0.48
+  bannerOffset: {x: 0, y: 100}
+  bannerFlight: {x: 45, y: 230}
+  bannerDipDistance: 25
+  bannerTilt: 5
+  bannerFontSize: 55
+  bannerPopCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.05
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 1.12
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  readyClip: {fileID: 0}
+  chargeClip: {fileID: 8300000, guid: d1afd3f4d23c24f418ffc315afb04965, type: 3}
+  dischargeClip: {fileID: 8300000, guid: f1cb5d83282f2904a85f73111d068616, type: 3}
+  impactClip: {fileID: 8300000, guid: b7f8695cf65a4f24eb37544298821146, type: 3}
+  beamClip: {fileID: 8300000, guid: c91fcf414acc0344cb03b13996f1bf3b, type: 3}
+  finaleClip: {fileID: 8300000, guid: a652877b012108e41871f867ada9f176, type: 3}
+  readyVolume: 0.8
+  readyPitch: 1
+  beamPitch: 1
+  chargeVolume: 0.65
+  dischargeVolume: 1
+  impactVolume: 0.8
+  beamVolume: 0.35
+  finaleVolume: 1
+  chargePitch: {x: 0.55, y: 1.35}
+  dischargePitch: 0.65
+  impactPitch: 0.8
+  finalePitch: 0.55
+  volume: 0.7
+  audioIntensity: {x: 0.35, y: 1}

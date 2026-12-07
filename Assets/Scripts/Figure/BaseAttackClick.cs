@@ -8,8 +8,6 @@ public sealed class BaseAttackClick : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (eventData.button == PointerEventData.InputButton.Left && FigureButtons.Current &&
-            FigureButtons.Current.AttackEnemy(Figure))
-            AudioManager.Instance?.PlaySFX2D("Click_Figure");
+        // Legacy opponent-base binding retained; siege input lives on the acting player's portrait.
     }
 }

@@ -27,6 +27,9 @@ public class Figure : ScriptableObject
     public SpecialMove SPECIAL_B;
     public FieldCard Figure_FieldEffect;
 
+    [Header("Special Move Character Cut-in")]
+    public TCG.CharacterCutIn characterCutIn;
+
     [Header("Portrait Stati")]
     public Sprite FigurePortraitSprite;
 }

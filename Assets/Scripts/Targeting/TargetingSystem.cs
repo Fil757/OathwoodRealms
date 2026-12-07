@@ -8,6 +8,11 @@ using UnityEngine.UI;
 public class TargetingSystem : MonoBehaviour
 {
     public static TargetingSystem current;
+    public bool HasPendingTargeting => (Segments && Segments.activeInHierarchy) || HasPendingConnection;
+    bool HasPendingConnection
+    {
+        get { foreach (var pair in _pendingConnections) if (pair.Key && pair.Value != null) return true; return false; }
+    }
 
     void Awake()
     {
@@ -121,6 +126,8 @@ public class TargetingSystem : MonoBehaviour
             }
         }
 
+        if (!ReferenceEquals(targetingFig, null)) _pendingConnections.Remove(targetingFig);
+
         // Safety-Rechecks nach dem Delay
         if (targetingFig == null) yield break;           // Figur zerstört/abgeworfen?
         if (this == null || !gameObject.activeInHierarchy) yield break;
@@ -232,6 +239,7 @@ public class TargetingSystem : MonoBehaviour
     // ---------------- Komfort: Ablauf für aktuelle Figur (P1/P2) ----------------
     public void RunAutoTargetingForCurrentP1()
     {
+        if (ArcaneSiegeController.IsBusy) return;
         var currentP1 = TurnManager.current?.current_figure_P1;
         if (currentP1 == null) return;
 
@@ -270,6 +278,7 @@ public class TargetingSystem : MonoBehaviour
 
     public void RunAutoTargetingForCurrentP2()
     {
+        if (ArcaneSiegeController.IsBusy) return;
         var currentP2 = TurnManager.current?.current_figure_P2;
         if (currentP2 == null) return;
 
@@ -300,6 +309,7 @@ public class TargetingSystem : MonoBehaviour
 
     public void RunAutoTargeting(GameObject caster)
     {
+        if (ArcaneSiegeController.IsBusy) return;
         if (caster == null) return;
         if (TurnManager.current == null) return;
 

@@ -14,14 +14,13 @@ namespace TCG
         private Vector3 start, control, end, hit, forward, side;
         private float head, age, trailWidth;
         private double landedAt;
+        private FigureDuelSettings.VisualEffects vfx;
+        private float gain, impactTime, shockTime;
         private FigureDuelMotion.Impact outcome;
         internal bool HasImpact { get; private set; }
 
-        internal static FigureDuelStroke Create(Display_Figure attacker)
+        internal static FigureDuelStroke Create(RectTransform board)
         {
-            var canvas = attacker.GetComponentInParent<Canvas>();
-            if (!canvas) return null;
-            var board = (RectTransform)canvas.rootCanvas.transform;
             var go = new GameObject("Duell – Schlagspur", typeof(RectTransform), typeof(CanvasRenderer), typeof(FigureDuelStroke));
             go.layer = board.gameObject.layer;
             var ink = go.GetComponent<FigureDuelStroke>();
@@ -30,6 +29,16 @@ namespace TCG
             ink.rectTransform.SetParent(board,false);
             ink.rectTransform.sizeDelta = board.rect.size;
             return ink;
+        }
+
+        internal void Restart()
+        {
+            head = age = impactTime = shockTime = 0f;
+            HasImpact = false;
+            vfx = null;
+            rectTransform.SetAsLastSibling();
+            gameObject.SetActive(true);
+            SetVerticesDirty();
         }
 
         internal void Trace(Vector3 from, Vector3 bend, Vector3 to, float progress)
@@ -42,30 +51,38 @@ namespace TCG
             SetVerticesDirty();
         }
 
-        internal void Land(FigureDuelMotion.Impact result, Vector3 at, Vector3 travel, Vector3 swing)
+        internal void Land(FigureDuelMotion.Impact result, Vector3 at, Vector3 travel, Vector3 swing,
+            FigureDuelSettings.VisualEffects settings, float intensity, float delay)
         {
             outcome = result;
             hit = rectTransform.InverseTransformPoint(at);
             forward = rectTransform.InverseTransformVector(travel);
             side = rectTransform.InverseTransformVector(swing);
             HasImpact = true;
-            landedAt = Time.unscaledTimeAsDouble;
+            vfx = settings;
+            gain = intensity;
+            landedAt = Time.unscaledTimeAsDouble + Mathf.Max(0f, delay);
+            impactTime = delay > 0f ? -delay : 0f;
             SetVerticesDirty();
         }
 
         private void Update()
         {
             if (!HasImpact) return;
-            age = Mathf.Clamp01((float)(Time.unscaledTimeAsDouble-landedAt) /
-                (outcome == FigureDuelMotion.Impact.Finisher ? 0.23f : 0.19f));
-            if (age >= 1f) Discard();
+            impactTime = (float)(Time.unscaledTimeAsDouble - landedAt);
+            if (impactTime < 0f) return;
+            float lifetime = vfx.enabled ? Mathf.Max(0.06f, vfx.particleLifetime) : 0.06f;
+            age = Mathf.Clamp01(impactTime / lifetime);
+            shockTime = Mathf.Clamp01(impactTime / Mathf.Max(0.02f, vfx.shockwaveDuration));
+            if (age >= 1f && (!vfx.enabled || !vfx.enableShockwave || shockTime >= 1f)) Discard();
             else SetVerticesDirty();
         }
 
         internal void Discard()
         {
-            enabled = false;
-            Destroy(gameObject);
+            HasImpact = false;
+            vfx = null;
+            gameObject.SetActive(false);
         }
 
         protected override void OnPopulateMesh(VertexHelper vh)
@@ -77,11 +94,25 @@ namespace TCG
             Vector3 bend = control-(start+end)*0.5f;
             Ribbon(vh,start,control+bend*0.68f,end,Mathf.Max(tail,0.24f),head-0.06f,
                 trailWidth*0.18f,Gold,0.64f*(1f-age));
-            if (!HasImpact) return;
+            if (!HasImpact || !vfx.enabled || impactTime < 0f) return;
 
             float open = 1f - (1f-age)*(1f-age)*(1f-age);
             float fade = 1f - Mathf.SmoothStep(0f,1f,age);
             float unit = side.magnitude;
+            bool blocked = outcome == FigureDuelMotion.Impact.Guard;
+            Color impactColor = blocked ? Color.Lerp(Steel, vfx.impactColor, 0.22f) : vfx.impactColor;
+            if (vfx.enableShockwave && shockTime < 1f)
+                Shockwave(vh, hit, vfx.shockwaveRadius * gain, shockTime, impactColor, vfx.shockwaveIntensity);
+
+            int particles = Mathf.Clamp(vfx.particleCount, 0, 40);
+            for (int i = 0; i < particles; i++)
+            {
+                float angle = i * 2.399963f;
+                float fly = (0.50f + 0.12f * (i % 6)) * vfx.particleScale * gain;
+                Vector3 spread = (forward * (Mathf.Cos(angle) + (blocked ? -0.46f : 0.54f)) +
+                    side * Mathf.Sin(angle)) * fly;
+                Splinter(vh, hit, spread, open, unit * 0.055f * vfx.particleScale, impactColor, fade);
+            }
             if (outcome == FigureDuelMotion.Impact.Guard || outcome == FigureDuelMotion.Impact.GuardedCut)
             {
                 // Two hammered-metal arcs bend around the oncoming edge.
@@ -101,7 +132,7 @@ namespace TCG
             float spanCut = (fatal ? 1.32f : 0.92f)*(0.48f+0.52f*open);
             Vector3 axis = (forward*0.74f-side*0.67f)*spanCut;
             Vector3 drift = forward*(open*0.25f);
-            Color metal = fatal ? Gold : Copper;
+            Color metal = fatal ? Color.Lerp(impactColor, Gold, 0.45f) : impactColor;
             Ribbon(vh,hit-axis+drift,hit+side*0.21f+drift,hit+axis*1.26f+drift,
                 age*0.55f,1f,unit*(fatal ? 0.17f : 0.13f),metal,fade);
             Vector3 cross = (forward*0.34f+side*0.69f)*(1f-open*0.4f);
@@ -111,6 +142,31 @@ namespace TCG
             if (fatal)
                 Ribbon(vh,hit+drift,hit+forward*0.62f+drift,hit+forward*1.16f+side*0.38f+drift,
                     age,1f,unit*0.085f,Edge,fade);
+        }
+
+        private static void Shockwave(VertexHelper vh, Vector3 center, float radius, float age, Color color, float intensity)
+        {
+            const int segments = 24;
+            float open = 1f - (1f - age) * (1f - age) * (1f - age);
+            radius *= 0.21f + 0.79f * open;
+            color.a = intensity * (1f - age) * (1f - age);
+            Color transparent = color;
+            transparent.a = 0f;
+            int first = vh.currentVertCount;
+            for (int i = 0; i <= segments; i++)
+            {
+                float angle = i * (2f * Mathf.PI / segments);
+                Vector3 edge = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle) * 0.64f) * radius;
+                vh.AddVert(center + edge, transparent, Vector2.zero);
+                vh.AddVert(center + edge * 0.91f, color, Vector2.zero);
+                vh.AddVert(center + edge * 0.82f, transparent, Vector2.zero);
+                if (i == 0) continue;
+                int v = first + (i - 1) * 3;
+                vh.AddTriangle(v, v + 1, v + 3);
+                vh.AddTriangle(v + 1, v + 4, v + 3);
+                vh.AddTriangle(v + 1, v + 2, v + 4);
+                vh.AddTriangle(v + 2, v + 5, v + 4);
+            }
         }
 
         private static void Splinter(VertexHelper vh, Vector3 origin, Vector3 direction, float travel,

@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 public class Display_Figure : MonoBehaviour
 {
-    private const int MaxLoad = 100;
+    internal const int MaxLoad = 100;
     private TCG.DeckCard sourceCard;
     private SpecialMoveController.ActiveSide sourceOwner;
 

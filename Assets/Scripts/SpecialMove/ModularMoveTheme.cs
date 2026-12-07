@@ -77,18 +77,25 @@ public class FigureIntroSettings
 {
     public ModularMoveTheme theme;
     public bool cinematicIntroduction = true;
-    [Min(0.05f)] public float introDuration = 0.65f;
+    [Min(0.05f)] public float introDuration = 0.85f;
+    [Header("Field-focused cinematic introduction")]
+    [Range(0,0.12f)] public float cameraPush = 0.055f;
+    [Range(0,0.65f)] public float edgeShade = 0.36f;
+    [Range(0,0.5f)] public float edgeColorStrength = 0.19f;
+    [Range(0,10f)] public float focusLight = 2.4f;
+    [Min(0.05f)] public float outroDuration = 0.35f;
+    public bool showMoveTitle = true;
     [Tooltip("Optional replacement for the default fly-in whoosh. Plays once as the intro opens.")]
     public SoundProfile flyInSound;
     public IntroMoveStart moveStart = IntroMoveStart.AfterIntro;
     [Range(0, 100), CustomInspector.ShowIf(nameof(StartsDuringIntro)),
-     Tooltip("Percentage of the intro elapsed when the move starts. The portrait continues to the end.")]
+     Tooltip("Percentage of the field introduction elapsed when the move starts. Atmosphere continues seamlessly.")]
     public float startAtPercent = 50;
-    [Min(0), CustomInspector.ShowIfNot(nameof(StartsDuringIntro)), Tooltip("Pause after the portrait has faded, before the move sound, effects and rules start.")]
+    [Min(0), CustomInspector.ShowIfNot(nameof(StartsDuringIntro)), Tooltip("Optional pause after field focus, before the move starts; normally zero.")]
     public float delayAfterIntro;
     [Tooltip("Skip this intro when another move calls it, including move sequences and selection callbacks.")]
     public bool skipWhenLinked;
-    public PortraitMotion portraitAnimation = PortraitMotion.Drift;
+    [HideInInspector] public PortraitMotion portraitAnimation = PortraitMotion.Drift;
     public MoveCameraEffect cameraEffect = MoveCameraEffect.FocusIris;
     public bool StartsDuringIntro() => moveStart == IntroMoveStart.DuringIntro;
     public float MoveStartTime(float duration) => StartsDuringIntro()
@@ -96,7 +103,7 @@ public class FigureIntroSettings
         : duration + Mathf.Max(0, delayAfterIntro);
     public SoundProfile FlyInProfile => flyInSound ? flyInSound : Resources.Load<SoundProfile>("SpecialMoveIntroWhoosh");
 #if UNITY_EDITOR
-    [Tooltip("Artwork used by the editor preview. Live casts read the actual caster.")]
+    [Tooltip("Figure model used by the editor preview. Live casts focus the actual field figure.")]
     public Figure previewFigure;
 #endif
 }
@@ -104,7 +111,7 @@ public class FigureIntroSettings
 [Serializable]
 public sealed class CustomFigureIntro : FigureIntroSettings
 {
-    [Tooltip("Also introduce casts without a source figure, using the spell artwork or the move title.")]
+    [HideInInspector, Tooltip("Legacy setting. Field introductions require a source figure; no portrait fallback.")]
     public bool showWithoutFigure;
 }
 

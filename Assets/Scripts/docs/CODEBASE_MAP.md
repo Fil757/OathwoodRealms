@@ -1,5 +1,9 @@
 # Codebase Map — Oathwood Realms
 
+Aktualisierung 05.12.2026: [Arcane Siege](ARCANE_SIEGE.md) ist der einzige Schadensweg gegen Spielerbasen. Direkte Figurenangriffe, Spell-Basisschaden und Spill-Schaden aus älteren Abschnitten entfallen. Einmal pro eigenem Zug; gesamtes Spieler-Mana wird bei Auslösung gebunden, Schaden erst beim Einschlag. Vorhandene Kartentexte mit Basisschaden sind historische Beschreibungen. Konfiguration, Zustände und reproduzierbare Prüfungen stehen im verlinkten Dokument.
+
+Aktualisierung 03.12.2026, Fassung 2: `FigureCinematicStage` und `FigureCinematicFrame` bilden das gemeinsame porträtfreie Feld-Intro für Custom-/Modular-Figurenfähigkeiten. Stage besitzt Kamera, lokales Licht, Intro-Sound und Bildschirmatmosphäre; `SpecialMoveRunner` verbindet sie mit der jeweiligen Präsentation. F0007/SM0007 übernimmt dieselbe Stage in `EssenceHeistMotion`; `EssenceHeistProfile`/`EssenceHeistInk` choreografieren Energiezüge, Spirale, Treffer und Druckwellen. Gesamtdauer nominal 4,53 s inklusive Intro; unveränderte Payload beim Haupttreffer. Eine interne `LoadToFigure`-Überladung erlaubt die eigene Mana-Präsentation bei identischen Regeln. `BattlefieldPreviewWindow` bleibt die rein visuelle Editor-Vorschau. Bedienung, Wiederherstellung und 117 Gameplay-Prüfungen: [Blargsch Cinematic](../../../Documentation/BlargschCinematic.md).
+
 Stand: 25.10.2026, `91c56beccff18df8577f20e7977a725a097f3168`. Statische Architekturaufnahme. Repository-Root ist `Assets/Scripts`; Pfade mit `Assets/`, `Packages/` oder `ProjectSettings/` sind Unity-projektrelativ.
 
 ## Ordner, Szenen und Konfiguration
@@ -10,13 +14,13 @@ Stand: 25.10.2026, `91c56beccff18df8577f20e7977a725a097f3168`. Statische Archite
 | `Assets/Scenes/TitleScene.unity` | Buildindex 0, Menü, Szenenwechsel und Beenden. Der Tutorial-Schalter ist ausgeblendet und ausgeschaltet. |
 | `Assets/Scenes/SampleScene.unity` | Buildindex 1; vollständige lokale Demo mit zwei Seiten, Bibliotheken, Controllern und Bot |
 | `Assets/Scenes/Showcase.unity`, `VisualNovelTest.unity` | Zusätzliche Szenen, nicht im aktuellen Build; keine direkte eigene Gameplay-Skriptkomponente im untersuchten Szenentext gefunden |
-| `Assets/Prefabs/DeckCard.prefab` | Kartenanzeige, Hover, Abwerfen, Rechtsklick; konkrete Daten in Szene durch Overrides |
-| `Assets/Prefabs/Figure_Base_Assets.prefab` | Figurenkomponenten, Stats, Auswahl, Action-Lock, Buttons und Kontakt-Schatten; seit 22.11.2026 HP-Text unter `Health_Load/Healthbar_Figure/Green_Bar/Health_txt` als `aktuell / maximal` und Load-Text unter `Health_Load/Loadbar_Figure/Blue_Bar/Load_txt` als `aktuell / 100`. Alte Texte `Health-Text_v2` und `Load-Text_v2` deaktiviert (statischer Befund, nicht laufzeitgeprüft). |
-| `Assets/Prefabs/Loadbar_Figure.prefab` | Load-Anzeige mit gefülltem `Blue_Bar`-Image und `Load_txt`; im `Figure_Base_Assets`-Prefab an `Display_Figure.LoadBar` und `loadText` gebunden. Seit 22.11.2026 Füllstand und Text laufend aus `FIGURE_LOAD`, Maximum 100; keine zusätzliche Farb- oder Blinklogik. Bei aktiviertem `showMaxLoadInText` bleibt der Text bei Load 0 vollständig leer und erscheint bei positiven Werten wieder als `aktuell / 100`. Platzhaltertext `100 / 100` entspricht dem vollen Vorschau-Balken. |
+| `Assets/Prefabs/DeckCard.prefab` | Kartenanzeige, Hover, Abwerfen, Rechtsklick; konkrete Daten in Szene durch Overrides. Alle Kartentypen erben das Sprite von `Visual_v2/Front_Frame`. Eine leere Sprite-Überschreibung an diesem Image verdeckt das Artwork mit einer beigen Fläche. In diesem Fall nur die Sprite-Eigenschaft auf den Prefab-Wert zurücksetzen. |
+| `Assets/Prefabs/Figure_Base_Assets.prefab` | Figurenkomponenten, Stats, Auswahl, Action-Lock, Buttons und Kontaktschatten. Unter `Model/Health_Load` sitzt `FigureVitalsView` als gemeinsamer bewegter Anker für die HP- und Mana-Balken sowie die Kampfwerte beider Spielerseiten. |
+| `Assets/Prefabs/Loadbar_Figure.prefab` | `Blue_Bar` und `Load_txt` bleiben im Figuren-Prefab an `Display_Figure.LoadBar` und `loadText` gebunden. Die aktive `FigureVitalsView` blendet diese Grafiken zur Laufzeit aus. Die aktuelle Anzeige liest `FIGURE_LOAD` und zeigt auch bei leerem Balken `0 / 100`. |
 | `Assets/Prefabs/Figures - Game Ready Models/` | F0001–F0021-Modellprefabs und figurspezifische visuelle Referenzen |
 | `Assets/Prefabs/Figure - Buttons/FigureButtons.prefab` | Enthält die vier Aktionsbindungen je Figur. Das lokale Buttonfeld bleibt beim Spielen ausgeblendet. |
 | `Assets/Resources/FigureActionPanel.prefab` | Gemeinsames Aktionsfeld am linken Rand des P1-HUD mit Figurenporträt, Zielname, Manakosten und Tastenkürzeln. |
-| `Assets/Resources/GuardTokenActionPanel.prefab` | Variante des Figurenmenüs für P1-GuardTokens. „Spend Mana“ und „Spend Health“ starten die Figurenwahl. „Defend“ aktiviert den Block bis zum nächsten eigenen Zug. |
+| `Assets/Resources/GuardTokenActionPanel.prefab` | Variante des Figurenmenüs für P1-GuardTokens. „Spend Mana“ und „Spend Health“ starten die Figurenwahl. Der Verteidigungsbutton wechselt zwischen „Defend“ und „Undefend“. |
 | `Assets/Prefabs/PokerCard.prefab` | Pokeranzeige, Grundlage der animierten Mana-Zuteilung |
 | `Assets/Prefabs/FieldCardPlaceholder.prefab` | Artefaktslot mit DeckCardDisplay und fünf Lebenspunkten |
 | `Assets/Prefabs/Trap_Damage.prefab` | Generischer Trap-Kristall, Lebenspunkte und Infobutton; Name bezeichnet nicht jede damit dargestellte Falle |
@@ -148,7 +152,7 @@ Linksklick auf die Kartenfläche (`Button.onClick` am Wurzelobjekt der Kartenvor
 
 ### C — Standardangriff
 
-`FigureButtonTargeting` oder `BotRunner` → `AttackController.FigureAttack/AttackWithFigure` → Mana-/Gegner-/Zielprüfung → gegebenenfalls Pending-Eintrag → `StartAttackNow/PerformAttack` beendet Defense und meldet Angriff → `FigureDuelMotion` für zwei Figuren mit Miniaturen, sonst `AttackAnimation_WithTilt` → Treffer-Callback → `DamageToFigure.ApplyDamage` bzw. Basisschaden und `LoadPay` → Kill/Trigger/Refresh → `EndAttackAndMaybeRunPending`. Angriffsevent und tatsächlicher Schaden sind zeitlich getrennt.
+`FigureButtonTargeting` oder `BotRunner` → `AttackController.FigureAttack/AttackWithFigure` → Mana-/Gegner-/Zielprüfung → gegebenenfalls Pending-Eintrag → `StartAttackNow/PerformAttack` beendet Defense und meldet Angriff → `FigureDuelMotion` für zwei Figuren mit Miniaturen, sonst `AttackAnimation_WithTilt` → Treffer-Callback → `DamageToFigure.ApplyDamage` bzw. Basisschaden und `LoadPay` → Kill/Trigger/Refresh → `EndAttackAndMaybeRunPending`. Angriffsevent und tatsächlicher Schaden sind zeitlich getrennt. Profil, Timing und Inspector-Einstellungen beschreibt [Standardangriffe der Figuren](FIGURE_DUEL.md).
 
 ### D — Zufallsziel
 
@@ -243,8 +247,9 @@ Die folgende Tabelle erfasst alle 102 Dateien unter `Assets/Scripts`. Die Spalte
 | `FieldCardSystem/TrapCardDisplay.cs` | Kristalllebenspunkte, Sortierung und Entfernung der gebundenen Fallenplatzierung. | P |
 | `FieldCardSystem/TrapCardHandler.cs` | Erzeugt die sichtbaren Kristalle und vermittelt ihre Zuordnung zur Fallenplatzierung. | S |
 | `Figure/ButtonCostColor.cs` | Färbt Aktionsbuttons nach Figuren-Mana vs. Normal-/Special-Anzeigekosten; keine verbindliche Validierung. | P |
-| `Figure/ClickableFigure.cs` | P1-Auswahl/Buttons bei Linksklick, Informationen bei Rechtsklick, Hoverfeedback. Ein Klick skaliert das zugewiesene `extraPumpObject` kurzzeitig auch ohne Hoverschatten, etwa beim Prefab `GuardToken-Mage`. | P |
+| `Figure/ClickableFigure.cs` | P1-Auswahl/Buttons bei Linksklick, Informationen bei Rechtsklick, Einstellbares Boden- und Modelllicht sowie Aufhellung der Kampfwertleiste beim Hover. Ein Klick skaliert das zugewiesene `extraPumpObject` kurzzeitig auch ohne Hoverschatten, etwa beim Prefab `GuardToken-Mage`. | P |
 | `Figure/Display_Figure.cs` | Kopiert Figure-SO in veränderliche Stats/Flags/Ziele; aktualisiert Anzeige, clampte Basisgrenzen, registriert Passiv. Seit 22.11.2026 optionale Texte `aktuell / maximal` für HP über `showMaxHealthInText` und Load über `showMaxLoadInText`, beide im `Figure_Base_Assets`-Prefab aktiviert; andere Anzeigen behalten standardmäßig nur den aktuellen Wert. `RefreshLoadUI` setzt Text und Füllstand (0–100) beim Initialisieren/Refresh und in jedem `Update`, auch nach Laden oder Bezahlen ohne separaten UI-Refresh. | S/P |
+| `Figure/FigureVitalsView.cs` und `Figure/FigureVitalsGraphic.cs` | Lesen HP und Mana aus `Display_Figure`, richten das Panel parallel zur Brettkamera aus und zeichnen beide Füllungen in einem UGUI-Mesh. `Health_Load` bleibt der bewegte Anker des Duellpfads. TMP-Zahlen ändern sich mit dem Wert. Die Füllung folgt mit einer einstellbaren Übergangsdauer. | S/P |
 | `Figure/Figure.cs` | ScriptableObject für Figuren- und Basisdefinitionen, Kosten/Stats, Specials, Passiv und Darstellung. | — |
 | `Figure/FigureActionLock.cs` | Zählerbasierter Lock je Figur während Aktionen/Specials, keine Zugzahl oder Cooldownregel. | P |
 | `Figure/FigureActivationNotifier.cs` | Meldet OnEnable/Disable-Lifecycle an TurnManager und fordert verzögerten Arrayrefresh an. | P |
@@ -252,14 +257,16 @@ Die folgende Tabelle erfasst alle 102 Dateien unter `Assets/Scripts`. Die Spalte
 | `Figure/FigureButtons.cs` | Hält die P1-Angriffsauswahl auch nach einem Angriff. Weitere Gegnerklicks starten nach Abschluss des laufenden Angriffs und bei ausreichendem Mana neue Angriffe. Ein erneuter Klick auf die eigene Figur öffnet deren Aktionen wieder. | P |
 | `Figure/FigureButtonTargeting.cs` | Leitet den gebundenen Befehl an Targeting-, Angriffs-, Verteidigungs- oder Specialcontroller weiter. | P |
 | `Figure/FigureActionPanel.cs` | Zeigt Ziel, Figuren-Mana und Aktionskosten an. Nach einem Angriff verbirgt eine CanvasGroup das Menü bei erhaltener Angriffsauswahl und Auswahlmarkierung. T/D/S sind bei sichtbarem Menü bedienbar, Angriffsbutton und A sind deaktiviert. | P |
-| `Figure/FigureGroundMark.cs` | Projiziert ein weich einblendendes Hoverlicht unter Figuren und GuardTokens auf die Brettoberfläche. Auswahlring, Zielkerben und Bedrohungsbögen bleiben beim Hover lesbar. | zur Laufzeit |
-| `GuardTokens/GuardTokenActionPanel.cs` | Verwaltet `TurnManager.current_tokens_P1` mit Klick zum An-/Abwählen, Gruppenringen und Anzahl/Ressourcensumme im Menü. Spend vergibt nach einer gemeinsamen Figurenwahl 10 Mana bzw. 15 HP je verfügbarem Token. Defend aktiviert die ganze Gruppe. Abschluss, Außenklick, Escape, Cancel und Zugwechsel räumen die Auswahl auf. Die letzte Spend-Figur und Spend-Art bleiben im TurnManager verfügbar. | P1-HUD |
-| `GuardTokens/DisplayGuardToken.cs` | Komponente am GuardToken-Mage-Prefab mit `isUsed` und `isDefending`. Gibt Figuren-Mana bis 100 bzw. Heilung bis Max-HP oder verteidigt die eigene Figurenseite. Ein zufällig gewählter verteidigender Token fängt einen normalen Angriff ab und wird unmittelbar aus dem Feld entfernt. Der TurnManager setzt Verwendung und Verteidigung beim nächsten eigenen Zug zurück. | Token |
+| `Figure/FigureGroundMark.cs` | Projiziert ein weich einblendendes Hoverlicht unter Figuren und GuardTokens auf die Brettoberfläche. Der Bodeneffekt wird vor der Statusanzeige gezeichnet. Auswahlring, Zielkerben und Bedrohungsbögen liegen über dem Hoverlicht. | zur Laufzeit |
+| `GuardTokens/GuardTokenActionPanel.cs` | Verwaltet `TurnManager.current_tokens_P1` mit Einzelklick zum An-/Abwählen, Doppelklick zur Auswahl der eigenen Tokens mit gleichem Verteidigungsstatus, Gruppenringen und Anzahl/Ressourcensumme im Menü. Spend opfert die Gruppe nach einer gemeinsamen Figurenwahl für 20 Mana bzw. 20 HP je Token. Defend und Undefend setzen den Verteidigungsstatus der Gruppe. Abschluss, Außenklick, Escape, Cancel und Zugwechsel räumen die Auswahl auf. Die letzte Spend-Figur und Spend-Art bleiben im TurnManager verfügbar. | P1-HUD |
+| `GuardTokens/DisplayGuardToken.cs` | Komponente am GuardToken-Mage-Prefab mit `isUsed` und `isDefending`. Verteidigung bleibt über den Zugwechsel bestehen. Beim Abfangen eines normalen Angriffs oder bei einem bestätigten Spend wird der Token sofort aus dem Feld entfernt. Mana und HP der Zielfigur behalten ihre Obergrenzen. | Token |
 | `GuardTokens/GuardTokenSummonButton.cs` | Verwendet dieselbe Beschwörungsprüfung wie `PlayerBaseController.CreateGuardToken_P1` für Interaktion und Raycasts. Limits sind 20 Spieler-Mana, zwei Beschwörungen je Zug und sechs Tokens je Feld. | P1-HUD |
 | `Figure/BaseAttackClick.cs` | Klick auf die gegnerische HUD-Basis startet den Angriff der ausgewählten P1-Figur, sobald keine gegnerischen Feldfiguren mehr leben. | P2-Basis-HUD |
 | `Figure/FigureStat.cs` | Referenzen eines separaten Figuren-Statpanels; optionaler FigureStatsController-Pfad. | — |
 | `Figure/FigureStatsController.cs` | Verwaltet getrennte Haupt-/Spiegel-Statpanels, Spritecache und Synchronisierung; keine gefundene Build-Komponente. | — |
-| `Figure/StatDisplayHandler.cs` | Aktive figurenlokale Stats-Darstellung, seiten-/namensabhängige Layoutanpassung. | P |
+| `Figure/FigureCombatStatsView.cs` | Legt die Kampfwertleiste oberhalb der Balken an. Liest Zeichen, ATK, DEF und Basiswerte aus `Display_Figure` und zeichnet Wertänderungen als Pfeile mit Farbakzent und kurzem Impuls. | P |
+| `Figure/FigureSurfaceTint.cs` | Kombiniert Modell-Hover und Trefferfarbe je Materialslot und stellt anschließend die ursprünglichen Property Blocks wieder her. | P |
+| `Figure/StatDisplayHandler.cs` | Seiten- und namensabhängige Positionierung vorhandener Zielelemente und Ankerreferenzen für die Duellbewegung. | P |
 | `GameSystem/ArrayRefresher.cs` | Koordiniert Refresh der duplizierten Figurenarrays in Turn-, Attack-, Special- und Pokersystem. | S |
 | `GameSystem/DestroyInfoBoardsOnLeftClick.cs` | Entfernt Informationsfenster bei Linksklick. | S |
 | `GameSystem/GameOverController.cs` | Verzögerte HP-Überwachung, einmaliges TriggerGameOver, Zerstörungs-/Kamerasequenz und Ergebnisanzeige. | S |
@@ -310,3 +317,9 @@ Die folgende Tabelle erfasst alle 102 Dateien unter `Assets/Scripts`. Die Spalte
 | `SpecialMove/GraveyardRecoveryTarget.cs` | Verbindet die Wahl eines Friedhofseintrags mit der Rückgabe an die Hand oder der Wiederbelebung durch den Figurencaster. | — |
 | `Targeting/SegmentSequenceAnimator.cs` | Sequenzielles visuelles Hervorheben der Target-Auswahlsegmente. | S |
 | `Targeting/TargetingSystem.cs` | Zufallsfarbe, Mana-Zahlung, gegnerische Farbfigur suchen, verzögerte Zielobjektverbindung und Linienanimation. | S |
+
+## Character Cut-ins — 03.12.2026
+
+Vor dem bestehenden Figuren-Intro kann jetzt ein CharacterCutIn aus dem Figure-Asset abgespielt werden. CharacterCutInPlayer verwendet das vorhandene GUI-Canvas-P1/SpecialMoveArtwork für beide Seiten, globale ScriptableObject-Vorgaben und optionale Profil-Overrides. Blargsch ist eingerichtet; SM0007 und die Essenzraub-Choreografie bleiben erhalten. Skip gibt den Runner frei. Die isolierte Editor-Vorschau liegt unter Tools → Oathwood → Character Cut-in → Preview.
+
+103 Play-Mode-Checks bestanden ohne im Lauf erfasste Errors/Exceptions; zusätzlich 11 gezielte Vorschau-/Materialchecks für vier Auflösungen. Keine Netzwerk- oder Standalone-Abnahme. Einrichtung, Dateiliste, genaue Prüfgrenzen und Mehrspielergrenze: [Character Cut-ins](../../../Documentation/CharacterCutIns.md).

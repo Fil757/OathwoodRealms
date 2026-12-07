@@ -20,7 +20,7 @@ MonoBehaviour:
   FieldCardData: {fileID: 0}
   CardVariant: "\u2665"
   DisplayNameOverride: Solar
-  ArtworkSprite: {fileID: 21300000, guid: ccca262c49448c340a4781b51dca3871, type: 3}
+  ArtworkSprite: {fileID: 21300000, guid: 3eb19b9412c74f648aabc4c9fe32a985, type: 3}
   Description: Master
   PlayerLoadCost: 75
   MakeSenseEvaluation_Block_Card: {fileID: 11400000, guid: fda2a3b1a44a277448afd92c2625fde9, type: 2}

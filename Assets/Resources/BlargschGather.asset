@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70b21758a1e06d7478685ea24634ee0f, type: 3}
+  m_Name: BlargschGather
+  m_EditorClassIdentifier: Assembly-CSharp::SoundProfile
+  profileName: BlargschGather
+  layers:
+  - clip: {fileID: 8300000, guid: 5829cdfdb14b8429ba1ceda4d21b1661, type: 3}
+    startTime: 0
+    volume: 0.434
+    pitch: 1.65
+    loop: 0
+    mixerGroupOverride: {fileID: 0}
+  - clip: {fileID: 8300000, guid: c48ae6b40d4b748b4b4a32cee0121bcf, type: 3}
+    startTime: 0
+    volume: 0.671
+    pitch: 0.99
+    loop: 0
+    mixerGroupOverride: {fileID: 0}
+  masterVolume: 0.45
+  autoCleanup: 1
+  notes: 

@@ -52,6 +52,16 @@ public class SpecialMoveController : MonoBehaviour
     private ModularMovePlayer modularPlayer;
     private ModularMovePlayer introPlayer;
 
+    [Header("Character Cut-in")]
+    public TCG.CharacterCutInPlayer characterCutInPlayer;
+
+    internal TCG.CutInTicket StartCharacterCutIn(SpecialMoveRunner runner)
+    {
+        if (!characterCutInPlayer || runner.IsLinkedMove || !runner.SourceCaster) return null;
+        var figure = runner.SourceCaster.GetComponent<Display_Figure>();
+        return figure && figure.FIGURE ? characterCutInPlayer.Play(figure.FIGURE.characterCutIn, figure.FIGURE.FIGURE_NAME) : null;
+    }
+
     [Header("Globaler Bezugs-Punkt")]
     [Tooltip("Alle Zielpositionen (Figur & Partikel) werden als Offset relativ zu diesem Transform interpretiert.")]
     public Transform PointZero;
@@ -150,6 +160,7 @@ public class SpecialMoveController : MonoBehaviour
     /// </summary>
     public void PlaySpecialMoveFromFigure(GameObject Figure)
     {
+        if (ArcaneSiegeController.IsBusy) return;
         if (!Figure) return;
 
         var df = Figure.GetComponent<Display_Figure>();
@@ -236,6 +247,7 @@ public class SpecialMoveController : MonoBehaviour
 
     public void Play_SpecialMove_currentFigure(string AorB)
     {
+        if (ArcaneSiegeController.IsBusy) return;
         StartCoroutine(Play_SpecialMove_currentFigure_IEnumerator(AorB));
     }
 
@@ -388,13 +400,10 @@ public class SpecialMoveController : MonoBehaviour
         if (intro == null || !intro.cinematicIntroduction || (intro.skipWhenLinked && runner.IsLinkedMove)) yield break;
         if (intro is CustomFigureIntro custom && !custom.showWithoutFigure && !runner.SourceCaster && !runner.VisualFigure)
             yield break;
-        // The intro layer stays reserved until the portrait finishes, even after its move has started.
-        while (this && isActiveAndEnabled && modularPlayback == MovePlayback.Full && introPlayer && introPlayer.IsPlaying)
-            yield return null;
         if (!this || !isActiveAndEnabled || modularPlayback != MovePlayback.Full) yield break;
-        var view = StartPresentation(runner, ref introPlayer, true);
-        runner.Introduction = view;
-        while (view?.parent != null && view.WaitingForMoveStart) yield return null;
+        try { runner.FieldIntroduction = TCG.FigureCinematicStage.Begin(runner, intro, modularPlaybackSpeed); }
+        catch (System.Exception exception) { Debug.LogException(exception, this); }
+        while (runner.FieldIntroduction && !runner.FieldIntroduction.Ready) yield return null;
     }
 
     internal void StartMoveFeedback(SpecialMoveRunner runner)
@@ -403,7 +412,7 @@ public class SpecialMoveController : MonoBehaviour
         if (move.IsModular())
         {
             if (isActiveAndEnabled && modularPlayback != MovePlayback.Off && move.presentation != null)
-                StartPresentation(runner, ref modularPlayer, false);
+                runner.EffectPresentation = StartPresentation(runner, ref modularPlayer, false);
         }
         else if (move.SPECIALMOVE_SOUND && SoundProfileController.current)
             SoundProfileController.current.PlaySound(move.SPECIALMOVE_SOUND);

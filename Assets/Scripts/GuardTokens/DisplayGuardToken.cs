@@ -3,6 +3,8 @@ using System.Collections.Generic;
 
 public class DisplayGuardToken : MonoBehaviour
 {
+    internal const int SpendAmount = 20;
+
     public bool isUsed = false;
     public bool isDefending;
 
@@ -15,13 +17,11 @@ public class DisplayGuardToken : MonoBehaviour
     public void Defend()
     {
         if (isUsed || !isActiveAndEnabled) return;
-        isUsed = true;
         isDefending = true;
     }
 
-    internal void ResetForTurn()
+    internal void Undefend()
     {
-        isUsed = false;
         isDefending = false;
     }
 
@@ -35,75 +35,65 @@ public class DisplayGuardToken : MonoBehaviour
         var guards = new List<DisplayGuardToken>();
         foreach (var token in FindObjectsByType<DisplayGuardToken>(FindObjectsSortMode.None))
         {
-            if (token.isActiveAndEnabled && token.isDefending && token.transform.parent &&
+            if (token.isActiveAndEnabled && !token.isUsed && token.isDefending && token.transform.parent &&
                 token.transform.parent.name == tokenContainer)
                 guards.Add(token);
         }
         if (guards.Count == 0) return false;
 
-        var guard = guards[Random.Range(0, guards.Count)];
-        guard.isDefending = false;
-        guard.gameObject.SetActive(false);
-        // Release the field slot immediately, before Unity's deferred destruction.
-        guard.transform.SetParent(null);
-        var turns = TurnManager.current;
-        if (turns)
-        {
-            if (turns.current_token_P1 == guard.gameObject) turns.current_token_P1 = null;
-            if (turns.current_token_P2 == guard.gameObject) turns.current_token_P2 = null;
-        }
-        Destroy(guard.gameObject);
+        guards[Random.Range(0, guards.Count)].RemoveFromBoard();
         return true;
     }
 
-    public void GiveStatToMainFigure(GameObject mainFigure, int amount, FigureStat stat)
+    private void RemoveFromBoard()
     {
-        if (isUsed || amount <= 0) return;
-
-        if (!mainFigure)
+        isUsed = true;
+        isDefending = false;
+        gameObject.SetActive(false);
+        // Release the field slot immediately, before Unity's deferred destruction.
+        transform.SetParent(null);
+        var turns = TurnManager.current;
+        if (turns)
         {
-            Debug.LogWarning("[DisplayGuardToken] mainFigure == null.");
-            return;
+            if (turns.current_token_P1 == gameObject) turns.current_token_P1 = null;
+            if (turns.current_token_P2 == gameObject) turns.current_token_P2 = null;
         }
+        Destroy(gameObject);
+    }
 
-        var display = mainFigure.GetComponent<Display_Figure>();
-
-        if (!display)
-        {
-            Debug.LogWarning($"[DisplayGuardToken] Display_Figure fehlt auf '{mainFigure.name}'.");
-            return;
-        }
-
-        if (!display.isActiveAndEnabled || display.FIGURE_HEALTH <= 0) return;
+    internal bool TrySpend(Display_Figure figure, FigureStat stat)
+    {
+        if (isUsed || !isActiveAndEnabled || !figure || !figure.isActiveAndEnabled ||
+            figure.FIGURE_HEALTH <= 0)
+            return false;
 
         switch (stat)
         {
             case FigureStat.LOAD:
-                display.FIGURE_LOAD = Mathf.Clamp(display.FIGURE_LOAD + amount, 0, 100);
+                figure.FIGURE_LOAD = Mathf.Clamp(figure.FIGURE_LOAD + SpendAmount, 0, 100);
                 break;
-
             case FigureStat.HEALTH:
-                if (display.FIGURE_MAX_HEALTH <= 0) return;
-                display.FIGURE_HEALTH = Mathf.Min(display.FIGURE_HEALTH + amount, display.FIGURE_MAX_HEALTH);
+                if (figure.FIGURE_MAX_HEALTH <= 0) return false;
+                figure.FIGURE_HEALTH = Mathf.Min(figure.FIGURE_HEALTH + SpendAmount, figure.FIGURE_MAX_HEALTH);
                 break;
-
             default:
-                return;
+                return false;
         }
 
-        isUsed = true;
-        display.RefreshUI();
+        RemoveFromBoard();
+        figure.RefreshUI();
 
         if (stat == FigureStat.LOAD)
         {
-            FieldCardController.instance?.Figure_TakenLoad(mainFigure, amount);
-            FieldCardController_P2.instance?.Figure_TakenLoad(mainFigure, amount);
+            FieldCardController.instance?.Figure_TakenLoad(figure.gameObject, SpendAmount);
+            FieldCardController_P2.instance?.Figure_TakenLoad(figure.gameObject, SpendAmount);
         }
         else
         {
-            FieldCardController.instance?.Figure_TakenHealing(mainFigure, amount);
-            FieldCardController_P2.instance?.Figure_TakenHealing(mainFigure, amount);
+            FieldCardController.instance?.Figure_TakenHealing(figure.gameObject, SpendAmount);
+            FieldCardController_P2.instance?.Figure_TakenHealing(figure.gameObject, SpendAmount);
         }
+        return true;
     }
 
     public void AnimateTokenUse()

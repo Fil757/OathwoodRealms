@@ -1,0 +1,11 @@
+PASS atmosphere geometry at (1920.00, 1080.00)
+PASS rendered (1920.00, 1080.00)
+PASS atmosphere geometry at (1366.00, 768.00)
+PASS rendered (1366.00, 768.00)
+PASS atmosphere geometry at (2560.00, 1080.00)
+PASS rendered (2560.00, 1080.00)
+PASS atmosphere geometry at (1080.00, 1920.00)
+PASS rendered (1080.00, 1920.00)
+PASS font override uses the correct atlas
+PASS text material reused between presentations
+PASS scene artwork unchanged by previews

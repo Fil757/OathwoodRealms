@@ -327,6 +327,8 @@ public class GameProcessController : MonoBehaviour
     #region Public API (gleiches Verhalten)
     public void EndTurnFor_P1()
     {
+        if (ArcaneSiegeController.IsBusy || !global::TurnManager.current || global::TurnManager.current.activePlayer != "P1" ||
+            (GameOverController.current && GameOverController.current.HasEnded)) return;
         if (!ValidateSingletons()) return;
         // Effekt für P2 (neuer aktiver Spieler), Karten ziehen usw.
         ApplyBeginTurnEffectsFor(PlayerSide.P2);
@@ -340,6 +342,8 @@ public class GameProcessController : MonoBehaviour
 
     public void EndTurnFor_P2()
     {
+        if (ArcaneSiegeController.IsBusy || !global::TurnManager.current || global::TurnManager.current.activePlayer != "P2" ||
+            (GameOverController.current && GameOverController.current.HasEnded)) return;
         if (!ValidateSingletons()) return;
         ApplyBeginTurnEffectsFor(PlayerSide.P1);
         SetActivePlayerUI(PlayerSide.P1);

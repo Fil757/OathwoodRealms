@@ -20,7 +20,7 @@ MonoBehaviour:
   FieldCardData: {fileID: 0}
   CardVariant: "\u2663"
   DisplayNameOverride: Grolok
-  ArtworkSprite: {fileID: 21300000, guid: 6ceabacb16c1de240b5da6629d503088, type: 3}
+  ArtworkSprite: {fileID: 21300000, guid: ec428313e1a25e84a878de93e19f10db, type: 3}
   Description: Novice
   PlayerLoadCost: 26
   MakeSenseEvaluation_Block_Card: {fileID: 11400000, guid: 32eee3f65860a844188b0050d8b13717, type: 2}

@@ -22,9 +22,13 @@ namespace TCG
         private Transform model;
         private Matrix4x4 modelToSeal;
         private Vector3 localFoot;
-        private float radius, height, duration, shake;
+        private float radius, height, duration, drawExtent;
+        private float dustStart, dustEnd, impactStart, impactLength;
+        private float shakeStart, shakeLength, shakeEnd;
+        private FigureSummonProfile profile;
+        private CameraShake shakeController;
         private double started;
-        private bool audible, landed;
+        private bool audible, landed, shakePending;
         private RenderParams draw;
 
         internal void Begin(Display_Figure figure, MeshFilter surface, Mesh sharedGeometry,
@@ -33,8 +37,8 @@ namespace TCG
             board = surface;
             geometry = sharedGeometry;
             model = figure.SpawnedModel;
+            this.profile = profile;
             duration = Mathf.Max(0.12f, profile.duration);
-            shake = profile.impactShake;
             audible = playSound;
             started = Time.unscaledTimeAsDouble;
 
@@ -62,8 +66,36 @@ namespace TCG
             radius = Mathf.Clamp(Mathf.Max(bounds.extents.x, bounds.extents.y) * 1.25f,
                 min, Mathf.Max(min, profile.radiusLimits.y)) * Mathf.Clamp(style.sealSize, 0.6f, 1.4f);
             height = Mathf.Clamp(bounds.max.z, radius * 0.9f, radius * 4f);
+            ConfigureEffects();
             if (model && surfaces.Count > 0) BeginMaterialization(profile.effigyShader, style, toSeal, bounds);
             if (audible) AudioManager.Instance?.PlaySFX2D("Cast_Figure");
+        }
+
+        private void ConfigureEffects()
+        {
+            float contact = duration * Impact;
+            int count = Mathf.Clamp(profile.dustCount, 0, FigureSummonProfile.MaxDustParticles);
+            float lifetime = Mathf.Clamp(profile.dustLifetime, 0.05f, 1f);
+            float speed = Mathf.Clamp(profile.dustSpeed, 0f, 2f);
+            float spread = Mathf.Clamp01(profile.dustSpread);
+            float size = Mathf.Clamp(profile.dustSize, 0.01f, 0.2f);
+            float opacity = Mathf.Clamp01(profile.dustOpacity);
+            float emission = Mathf.Clamp(profile.dustEmissionDuration, 0f, 0.5f);
+            drawExtent = 2f;
+            if (profile.dustEnabled && count > 0 && opacity > 0f)
+            {
+                dustStart = contact + Mathf.Clamp(profile.dustDelay, 0f, 0.5f);
+                dustEnd = dustStart + emission + lifetime;
+                seal.SetVector("_DustTiming", new Vector4(emission, lifetime, count, radius / height));
+                seal.SetVector("_DustMotion", new Vector4(size, speed, spread, opacity));
+                drawExtent = Mathf.Max(drawExtent, 0.55f + spread + speed * lifetime + 2.5f * size);
+            }
+            impactStart = contact + Mathf.Clamp(profile.impactDelay, 0f, 0.5f);
+            impactLength = profile.impactEnabled && profile.impactIntensity > 0f
+                ? Mathf.Clamp(profile.impactDuration, 0f, 0.6f) : 0f;
+            shakeStart = contact + Mathf.Clamp(profile.shakeDelay, 0f, 0.5f);
+            shakeLength = Mathf.Clamp01(profile.shakeDuration);
+            shakePending = profile.shakeEnabled && shakeLength > 0f && profile.impactShake > 0f;
         }
 
         private void BeginMaterialization(Shader shader, FigureSummonProfile.Family style, Matrix4x4 toSeal, Bounds bounds)
@@ -129,15 +161,35 @@ namespace TCG
         private void LateUpdate()
         {
             if (!seal || !board || !board.sharedMesh || !geometry) { enabled = false; return; }
-            float t = Mathf.Clamp01((float)((Time.unscaledTimeAsDouble - started) / duration));
+            float elapsed = (float)(Time.unscaledTimeAsDouble - started);
+            float t = Mathf.Clamp01(elapsed / duration);
             if (!landed && t >= Impact)
             {
                 landed = true;
                 RestoreModel();
                 if (audible) AudioManager.Instance?.PlaySFX2D("Cast_Figure_Punch");
-                CameraShake.current?.ShakePresentation(0.17f, shake);
             }
-            if (t >= 1f) { enabled = false; return; }
+            if (shakePending && elapsed >= shakeStart)
+            {
+                shakePending = false;
+                shakeController = CameraShake.current;
+                if (shakeController)
+                {
+                    shakeController.ShakeSummon(this, shakeLength, Mathf.Clamp(profile.impactShake, 0f, 24f),
+                        Mathf.Clamp(profile.shakeFrequency, 2f, 24f), profile.shakeFalloff);
+                    // Keep the owner alive through the tail so LeaveField can still cancel it.
+                    shakeEnd = elapsed + shakeLength + Time.unscaledDeltaTime;
+                }
+            }
+            bool dustActive = elapsed >= dustStart && elapsed < dustEnd;
+            bool impactActive = impactLength > 0f && elapsed >= impactStart && elapsed < impactStart + impactLength;
+            if (t >= 1f && !dustActive && !impactActive)
+            {
+                if (elapsed >= dustEnd && (impactLength <= 0f || elapsed >= impactStart + impactLength) &&
+                    !shakePending && elapsed >= shakeEnd)
+                    enabled = false;
+                return;
+            }
             if (!landed && effigy && model) UpdateReveal(t);
 
             var pose = BoardPose(transform.TransformPoint(localFoot));
@@ -146,8 +198,12 @@ namespace TCG
                 1f / Mathf.Max(0.001f, disk.extents.y), 1f)) * Matrix4x4.Translate(-disk.center);
             seal.SetMatrix("_WorldToDisk", normalizeDisk * board.transform.worldToLocalMatrix);
             seal.SetFloat("_Phase", t);
+            seal.SetFloat("_DustAge", dustActive ? elapsed - dustStart : -1f);
+            float impactPhase = impactActive ? (elapsed - impactStart) / impactLength : 1f;
+            seal.SetVector("_ExtraImpact", new Vector4(impactPhase,
+                impactActive ? Mathf.Clamp01(profile.impactIntensity) : 0f, 0f, 0f));
             draw.worldBounds = new Bounds(pose.MultiplyPoint3x4(Vector3.forward * (height * 0.5f)),
-                Vector3.one * (4f * radius + height));
+                Vector3.one * (2f * drawExtent * radius + height));
             Graphics.RenderMesh(draw, geometry, 0, pose * Matrix4x4.Scale(new Vector3(radius, radius, height)));
         }
 
@@ -172,13 +228,14 @@ namespace TCG
 
         private void OnDisable()
         {
+            if (shakeController) shakeController.StopSummonShake(this);
             RestoreModel();
             if (effigy) Destroy(effigy);
             if (seal) Destroy(seal);
             Destroy(this);
         }
 
-        // One board quad and an open upright sleeve. UV.z selects the surface in the shader.
+        // UV.z selects the board (0), sleeve (1), or a numbered dust quad (2+).
         internal static Mesh CreateGeometry()
         {
             const int segments = 48;
@@ -202,6 +259,17 @@ namespace TCG
                 uv.Add(new Vector3(u, 0f, 1f));
                 uv.Add(new Vector3(u, 1f, 1f));
                 if (i < segments) triangles.AddRange(new[] { v, v+1, v+2, v+2, v+1, v+3 });
+            }
+            for (int i = 0; i < FigureSummonProfile.MaxDustParticles; i++)
+            {
+                int v = positions.Count;
+                positions.Add(new Vector3(-1f, -1f));
+                positions.Add(new Vector3(-1f, 1f));
+                positions.Add(new Vector3(1f, 1f));
+                positions.Add(new Vector3(1f, -1f));
+                for (int corner = 0; corner < 4; corner++)
+                    uv.Add(positions[v + corner] + Vector3.forward * (i + 2f));
+                triangles.AddRange(new[] { v, v+1, v+2, v, v+2, v+3 });
             }
             var mesh = new Mesh { name = "Summoning seal and lantern", hideFlags = HideFlags.DontSave };
             mesh.SetVertices(positions);

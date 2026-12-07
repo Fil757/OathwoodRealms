@@ -10,7 +10,7 @@ public sealed class GuardTokenActionPanel : MonoBehaviour
     [SerializeField] private Button spendMana, spendHealth, defend, cancel;
 
     private static GuardTokenActionPanel panel;
-    private TMP_Text selectionName;
+    private TMP_Text selectionName, defendLabel;
     private TurnManager.TokenSpend pending;
     private int openedFrame;
 
@@ -22,23 +22,31 @@ public sealed class GuardTokenActionPanel : MonoBehaviour
     private bool CanAct => TurnManager.current && Selected.Count > 0 && TurnManager.current.CanUseP1Board &&
         !TurnManager.current.IsActionLocked();
 
-    private static bool IsAvailable(GameObject token) =>
-        token && token.activeInHierarchy && token.transform.parent && token.transform.parent.name == "P1_GuardTokens" &&
-        token.TryGetComponent<DisplayGuardToken>(out var state) && state.isActiveAndEnabled && !state.isUsed;
+    private bool ShouldDefend =>
+        Selected.Exists(token => TryGetAvailableToken(token, out var state) && !state.isDefending);
+
+    private static bool TryGetAvailableToken(GameObject token, out DisplayGuardToken state)
+    {
+        state = null;
+        return token && token.activeInHierarchy && token.transform.parent && token.transform.parent.name == "P1_GuardTokens" &&
+            token.TryGetComponent(out state) && state.isActiveAndEnabled && !state.isUsed;
+    }
 
     private void Awake()
     {
         selectionName = transform.Find("Figure")?.GetComponent<TMP_Text>();
+        defendLabel = defend.transform.Find("Contents/Action")?.GetComponent<TMP_Text>();
         spendMana.onClick.AddListener(() => SelectSpend(TurnManager.TokenSpend.Mana));
         spendHealth.onClick.AddListener(() => SelectSpend(TurnManager.TokenSpend.Health));
         cancel.onClick.AddListener(Close);
-        defend.onClick.AddListener(Defend);
+        defend.onClick.AddListener(ChangeDefense);
     }
 
-    internal static void Open(GameObject token)
+    internal static void Open(GameObject token, bool selectAll)
     {
         var turns = TurnManager.current;
-        if (!turns || !turns.CanUseP1Board || turns.IsActionLocked() || !IsAvailable(token)) return;
+        if (!turns || !turns.CanUseP1Board || turns.IsActionLocked() ||
+            !TryGetAvailableToken(token, out var clickedToken)) return;
         if (!panel)
         {
             var hud = GameProcessController.instance?.GUI_Canvas_P1;
@@ -49,14 +57,22 @@ public sealed class GuardTokenActionPanel : MonoBehaviour
         }
 
         FigureButtons.Current?.DeactivateButtons();
-        if (panel.Selected.Remove(token))
+        if (selectAll)
+        {
+            panel.ClearSelection();
+            foreach (Transform sibling in token.transform.parent)
+            {
+                if (TryGetAvailableToken(sibling.gameObject, out var state) && state.isDefending == clickedToken.isDefending)
+                    panel.SelectToken(sibling.gameObject);
+            }
+        }
+        else if (panel.Selected.Remove(token))
         {
             token.GetComponent<FigureGroundMark>()?.ClearSelection();
         }
         else
         {
-            panel.Selected.Add(token);
-            FigureGroundMark.ForToken(token.transform)?.Show(false, false);
+            panel.SelectToken(token);
         }
         turns.current_token_P1 = panel.Selected.Count > 0 ? panel.Selected[panel.Selected.Count - 1] : null;
         if (panel.Selected.Count == 0)
@@ -67,6 +83,12 @@ public sealed class GuardTokenActionPanel : MonoBehaviour
         panel.openedFrame = Time.frameCount;
         panel.gameObject.SetActive(true);
         panel.RefreshView();
+    }
+
+    private void SelectToken(GameObject token)
+    {
+        Selected.Add(token);
+        FigureGroundMark.ForToken(token.transform)?.Show(false, false);
     }
 
     private void SelectSpend(TurnManager.TokenSpend spend)
@@ -81,7 +103,9 @@ public sealed class GuardTokenActionPanel : MonoBehaviour
         int count = Selected.Count;
         if (selectionName) selectionName.text = count == 1 ? "Guard token" : $"{count} Guard tokens";
         bool choosing = pending != TurnManager.TokenSpend.None;
-        prompt.text = choosing ? "Choose your figure" : $"+{count * 10} mana / +{count * 15} HP";
+        int amount = count * DisplayGuardToken.SpendAmount;
+        prompt.text = choosing ? "Choose your figure" : $"+{amount} mana / +{amount} HP";
+        if (defendLabel) defendLabel.text = ShouldDefend ? "Defend" : "Undefend";
         spendMana.interactable = pending != TurnManager.TokenSpend.Mana;
         spendHealth.interactable = pending != TurnManager.TokenSpend.Health;
         defend.interactable = true;
@@ -89,13 +113,18 @@ public sealed class GuardTokenActionPanel : MonoBehaviour
         cancel.gameObject.SetActive(choosing);
     }
 
-    private void Defend()
+    private void ChangeDefense()
     {
-        if (!CanAct) return;
+        if (!CanAct || pending != TurnManager.TokenSpend.None) return;
+        bool shouldDefend = ShouldDefend;
         var tokens = Selected.ToArray();
         Close();
         foreach (var token in tokens)
-            if (IsAvailable(token)) token.GetComponent<DisplayGuardToken>().Defend();
+        {
+            if (!TryGetAvailableToken(token, out var state)) continue;
+            if (shouldDefend) state.Defend();
+            else state.Undefend();
+        }
     }
 
     internal static bool ChooseFigure(Display_Figure figure)
@@ -108,16 +137,13 @@ public sealed class GuardTokenActionPanel : MonoBehaviour
         var tokens = panel.Selected.ToArray();
         var stat = panel.pending == TurnManager.TokenSpend.Mana
             ? DisplayGuardToken.FigureStat.LOAD : DisplayGuardToken.FigureStat.HEALTH;
-        int amount = panel.pending == TurnManager.TokenSpend.Mana ? 10 : 15;
         var spend = panel.pending;
         Close();
         bool applied = false;
         foreach (var token in tokens)
         {
-            if (!IsAvailable(token)) continue;
-            var state = token.GetComponent<DisplayGuardToken>();
-            state.GiveStatToMainFigure(figure.gameObject, amount, stat);
-            applied |= state.isUsed;
+            if (TryGetAvailableToken(token, out var state))
+                applied |= state.TrySpend(figure, stat);
         }
         if (!applied) return false;
 
@@ -133,6 +159,7 @@ public sealed class GuardTokenActionPanel : MonoBehaviour
 
     private void Update()
     {
+        if (TCG.CharacterCutInPlayer.BlocksInput) return;
         var rect = (RectTransform)transform;
         FigureActionPanel.FitToHud(rect);
         if (!TurnManager.current)
@@ -143,7 +170,7 @@ public sealed class GuardTokenActionPanel : MonoBehaviour
         bool changed = false;
         for (int i = Selected.Count - 1; i >= 0; i--)
         {
-            if (IsAvailable(Selected[i])) continue;
+            if (TryGetAvailableToken(Selected[i], out _)) continue;
             if (Selected[i]) Selected[i].GetComponent<FigureGroundMark>()?.ClearSelection();
             Selected.RemoveAt(i);
             changed = true;
@@ -163,22 +190,24 @@ public sealed class GuardTokenActionPanel : MonoBehaviour
             var figure = hits.Count > 0 ? hits[0].gameObject.GetComponentInParent<Display_Figure>() : null;
             bool choosingOwnFigure = IsChoosingFigure && figure && figure.isActiveAndEnabled &&
                 figure.FIGURE_HEALTH > 0 && figure.transform.parent && figure.transform.parent.name == "P1_Figures";
-            if ((!token || !IsAvailable(token.gameObject)) && !choosingOwnFigure) Close();
+            if ((!token || !TryGetAvailableToken(token.gameObject, out _)) && !choosingOwnFigure) Close();
             return;
         }
         if (Input.GetKeyDown(KeyCode.M)) SelectSpend(TurnManager.TokenSpend.Mana);
         else if (Input.GetKeyDown(KeyCode.H)) SelectSpend(TurnManager.TokenSpend.Health);
-        else if (Input.GetKeyDown(KeyCode.D) && pending == TurnManager.TokenSpend.None) Defend();
+        else if (Input.GetKeyDown(KeyCode.D)) ChangeDefense();
+    }
+
+    private void ClearSelection()
+    {
+        foreach (var token in Selected)
+            if (token) token.GetComponent<FigureGroundMark>()?.ClearSelection();
+        Selected.Clear();
     }
 
     private void OnDisable()
     {
-        if (TurnManager.current)
-        {
-            foreach (var token in Selected)
-                if (token) token.GetComponent<FigureGroundMark>()?.ClearSelection();
-            Selected.Clear();
-        }
+        if (TurnManager.current) ClearSelection();
         pending = TurnManager.TokenSpend.None;
     }
 }

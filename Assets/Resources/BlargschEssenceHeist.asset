@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 220565128fd0455ab211791fa78f4b9d, type: 3}
+  m_Name: BlargschEssenceHeist
+  m_EditorClassIdentifier: 
+  figureId: F0007
+  anticipation: 0.26
+  cast: 0.28
+  siphon: 1.2
+  weave: 0.6
+  compression: 0.18
+  hitHold: 0.06
+  recovery: 1.1
+  motion: 0.556
+  lean: 18
+  squash: 0.1158
+  energy: {r: 0.34, g: 0.88, b: 0.58, a: 1}
+  gold: {r: 1, g: 0.68, b: 0.22, a: 1}
+  core: {r: 1, g: 0.96, b: 0.71, a: 1}
+  effectScale: 1.594
+  brightness: 1.194
+  motes: 33
+  energyMaterial: {fileID: 2100000, guid: 0b392d8de26b4e19b0e928f4796a3e51, type: 2}
+  cameraPush: 0.045
+  cameraShake: 0.02
+  gatherSound: {fileID: 11400000, guid: e808035b0bf144499d8fbcbfc94ed66b, type: 2}
+  impactSound: {fileID: 11400000, guid: 3cd84687db7845d5abe9e0de011ec220, type: 2}

@@ -17,6 +17,7 @@ using UnityEngine.UI;
 public class DamageToFigure : MonoBehaviour
 {
     public static DamageToFigure current;
+    public bool HasPendingDeaths => pendingKills.Count > 0;
 
     // =========================
     // Shake Profiles (NEU)
@@ -83,9 +84,10 @@ public class DamageToFigure : MonoBehaviour
 
     internal delegate void FigureImpact(Display_Figure defender, bool defending, int damage, int remainingHP);
 
-    internal void ApplyDamage(GameObject defender, int damage, FigureImpact showDuelImpact)
+    internal void ApplyDamage(GameObject defender, int damage, FigureImpact showDuelImpact,
+        System.Action<int, GameObject> showDuelPopup = null, bool useContactCameraShake = false)
     {
-        if (defender == null) return;
+        if (defender == null || IsBase(defender)) return;
 
         // API - Call an den FieldCardController
         FieldCardController.instance.Figure_TakenDamage(defender, damage);
@@ -104,25 +106,7 @@ public class DamageToFigure : MonoBehaviour
         // Effektiver Schaden (bei Defense reduziert)
         int givenDamage = isDef ? Mathf.Max(0, damage - defense) : damage;
 
-        // === Spill-Damage auf die Player-Base, falls NICHT verteidigt ===
-        // Spill-Definition:
-        //   overflow = max(0, (eingehender Angriff 'damage') - (ATK der verteidigenden Figur))
-        // Nur wenn Ziel KEINE Defense aktiv hat und Ziel KEINE Base ist.
-        if (!IsBase(defender) && !isDef)
-        {
-            int defenderATK = figureScript.FIGURE_ATK;
-            int overflowToBase = Mathf.Max(0, damage - defenderATK);
-
-            if (overflowToBase > 0)
-            {
-                var playerBase = ResolvePlayerBaseFor(defender);
-                if (playerBase != null)
-                {
-                    PlayerBaseController.current.SpecialMove_PlayerStatChange(playerBase, "Damage_quiet", overflowToBase);
-                    // Debug.Log("Overflow Damage beträgt " + overflowToBase);
-                }
-            }
-        }
+        // Creature damage never spills into player HP.
 
         int newHp = Mathf.Max(0, hpCurrent - givenDamage);
         if (showDuelImpact != null)
@@ -142,7 +126,12 @@ public class DamageToFigure : MonoBehaviour
         }
 
         // PopUp für den Treffer (zeigt eingehenden Angriffswert an)
-        PopUp.current?.FigurePopUp("Damage", givenDamage, defender);
+        if (showDuelPopup == null) PopUp.current?.FigurePopUp("Damage", givenDamage, defender);
+        else
+        {
+            try { showDuelPopup(givenDamage, defender); }
+            catch (System.Exception error) { Debug.LogException(error, defender); }
+        }
 
         // === Health anwenden & clampen ===
         figureScript.FIGURE_HEALTH = newHp;
@@ -160,7 +149,7 @@ public class DamageToFigure : MonoBehaviour
         {
             // Optional: Basen NICHT zerstören
             if (!IsBase(defender))
-                KillFigure(defender);
+                KillFigure(defender, !useContactCameraShake);
         }
     }
 
@@ -331,15 +320,17 @@ public class DamageToFigure : MonoBehaviour
     /// <summary>
     /// Public API: Figur töten (Sequenz mit FX, CamShake, Destroy, Array-Refresh).
     /// </summary>
-    public void KillFigure(GameObject killed_figure)
+    public void KillFigure(GameObject killed_figure) => KillFigure(killed_figure, true);
+
+    private void KillFigure(GameObject killed_figure, bool shakeOnDeath)
     {
-        if (!killed_figure || !pendingKills.Add(killed_figure)) return;
+        if (!killed_figure || IsBase(killed_figure) || !pendingKills.Add(killed_figure)) return;
 
         StopShakesFor(killed_figure.transform.Find("Model/3D-Model"));
         killed_figure.GetComponent<Display_Figure>()?.LeaveField();
         FieldCardController.instance?.Figure_GotKilled(killed_figure, true);
         FieldCardController_P2.instance?.Figure_GotKilled(killed_figure, true);
-        StartCoroutine(KillSequence(killed_figure));
+        StartCoroutine(KillSequence(killed_figure, shakeOnDeath));
     }
 
     /// <summary>
@@ -350,7 +341,7 @@ public class DamageToFigure : MonoBehaviour
     /// - WaitForEndOfFrame
     /// - ArrayRefresher
     /// </summary>
-    private IEnumerator KillSequence(GameObject killed_figure)
+    private IEnumerator KillSequence(GameObject killed_figure, bool shakeOnDeath)
     {
         if (killed_figure == null) yield break;
 
@@ -369,7 +360,7 @@ public class DamageToFigure : MonoBehaviour
         }
 
         // Kamera-Shake
-        CameraShake.current?.Shake(0.75f, 5f);
+        if (shakeOnDeath) CameraShake.current?.Shake(0.75f, 5f);
 
         // Figur zerstören
         AudioManager.Instance?.PlaySFX2D("Destroy_Figure");

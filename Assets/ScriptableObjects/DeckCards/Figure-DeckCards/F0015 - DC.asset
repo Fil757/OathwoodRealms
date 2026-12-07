@@ -20,7 +20,7 @@ MonoBehaviour:
   FieldCardData: {fileID: 0}
   CardVariant: "\u2663"
   DisplayNameOverride: Orphnelis
-  ArtworkSprite: {fileID: 21300000, guid: c5272d95518ab6d4e90edb14457826fd, type: 3}
+  ArtworkSprite: {fileID: 21300000, guid: a757a40d82ad9d84f92e37879394c680, type: 3}
   Description: Adept
   PlayerLoadCost: 28
   MakeSenseEvaluation_Block_Card: {fileID: 11400000, guid: 32eee3f65860a844188b0050d8b13717, type: 2}

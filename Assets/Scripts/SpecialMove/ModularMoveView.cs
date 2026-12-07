@@ -21,7 +21,6 @@ public sealed class ModularMoveView : VisualElement
     private readonly List<Beat> beats = new();
     private readonly List<Image> marks = new();
     private readonly List<Image> flares = new();
-    private readonly Image portrait;
     private readonly Label title, credit;
     private readonly float intro;
     private readonly ModularMoveTheme introTheme;
@@ -82,7 +81,6 @@ public sealed class ModularMoveView : VisualElement
                 if (cue != null && cue.kind != MoveCueKind.CustomAnimation) { introTheme = cue.themeOverride; break; }
         for (int i = 0; i < maxTargets; i++) flares.Add(AddImage(null));
         for (int i = 0; i < maxTargets; i++) marks.Add(AddImage(null));
-        portrait = AddImage(board.portrait);
         var font = Resources.Load<Font>("EnviromentAssest/Imported_Fonts/GrenzeGotisch-VariableFont_wght");
         title = AddLabel(string.IsNullOrWhiteSpace(move.SPECIALMOVE_TITLE) ? move.name : move.SPECIALMOVE_TITLE, font);
         credit = AddLabel(board.casterName, font);
@@ -146,28 +144,17 @@ public sealed class ModularMoveView : VisualElement
     private void LayoutIntro(float phase)
     {
         float u = Unit, w = contentRect.width, h = contentRect.height;
-        bool show = introAlpha > 0 && u > 0;
-        title.visible = credit.visible = show;
-        portrait.visible = show && board.portrait;
+        bool show = introAlpha > 0 && u > 0 && settings.showMoveTitle;
+        title.visible = show;
+        credit.visible = false;
         if (!show) return;
-        float slide = (1 - Ease(phase / 0.43f)) * 40 * u;
-        float x = 0.36f * w - slide;
-        float width = 0.60f * w;
-        Place(title, x, h * 0.455f, width, 60 * u);
-        Place(credit, x + 2 * u, h * 0.455f - 20 * u, width, 24 * u);
-        float fontSize = Mathf.Clamp(42f - Mathf.Max(0, title.text.Length - 19) * 0.8f, 23f, 42f);
-        title.style.fontSize = u * fontSize;
+        float slide = (1-Ease(phase/0.55f))*24*u;
+        float width = 0.56f*w;
+        Place(title, Mathf.Clamp(Source.x-width/2,24*u,w-width-24*u), h*0.18f+slide, width, 44*u);
+        title.style.fontSize = u*24;
+        title.style.unityTextAlign = TextAnchor.MiddleCenter;
         title.style.color = new Color(1, 0.95f, 0.81f);
-        credit.style.fontSize = u * 15f;
-        credit.style.color = introTheme ? introTheme.secondary : Gold;
-        title.style.opacity = credit.style.opacity = portrait.style.opacity = introAlpha;
-        if (board.portrait)
-        {
-            float zoom = settings.portraitAnimation == PortraitMotion.PushIn ? 0.88f + 0.23f * Ease(phase) : 1;
-            float dx = settings.portraitAnimation == PortraitMotion.Drift ? (phase - 0.5f) * 38 * u : 0;
-            float side = 180 * u * zoom;
-            Place(portrait, w * 0.24f - side / 2 + dx, h * 0.49f - side / 2, side, side);
-        }
+        title.style.opacity = introAlpha;
     }
 
     private static void Place(VisualElement element, float x, float y, float width, float height)
@@ -275,25 +262,17 @@ public sealed class ModularMoveView : VisualElement
         Color accent = introTheme ? introTheme.primary : Gold;
         Quad(pen, Vector2.zero, new Vector2(w, 0), new Vector2(w, h), new Vector2(0, h),
             new Color(0.025f, 0.019f, 0.035f, 0.32f * introAlpha));
-        if (settings.cameraEffect == MoveCameraEffect.FocusIris)
+        for(int i=0;i<10;i++)
         {
-            float edge = 0.063f * h * Ease(introAlpha);
-            Quad(pen, Vector2.zero, new(w, 0), new(w, edge), new(0, edge), Fade(Color.black, 0.72f * introAlpha));
-            Quad(pen, new(0, h-edge), new(w, h-edge), new(w, h), new(0, h), Fade(Color.black, 0.72f * introAlpha));
+            float edge = w*(0.012f+i*0.006f);
+            float opacity = settings.edgeColorStrength*introAlpha*(1-i/10f)*0.12f;
+            Quad(pen,Vector2.zero,new(edge,0),new(edge,h),new(0,h),Fade(accent,opacity));
+            Quad(pen,new(w-edge,0),new(w,0),new(w,h),new(w-edge,h),Fade(accent,opacity));
         }
-        float right = w * (0.60f + 0.40f * Ease(phase / 0.30f));
-        float top = h * 0.36f, bottom = h * 0.635f;
-        Quad(pen, new(0, top), new(right, top-5*u), new(right-62*u, bottom-5*u), new(0, bottom),
-            Fade(new Color(0.08f, 0.064f, 0.083f), introAlpha * 0.94f));
-        Line(pen, new(0, top), new(right, top-5*u), u, Fade(accent, introAlpha));
-        Line(pen, new(0, bottom), new(right-62*u, bottom-5*u), 1.4f*u, Fade(Gold, introAlpha));
-        var seal = new Vector2(w * 0.24f, h * 0.49f);
-        Ring(pen, seal, (73 + 7 * phase) * u, 2*u, Fade(accent, introAlpha * 0.8f), 40 * phase, 300);
-        Ring(pen, seal, 85*u, u, Fade(Gold, introAlpha), -65 * phase, 225);
         if (board.caster != null)
         {
-            Halo(pen, Source, (24 + 14 * phase) * u, Fade(accent, introAlpha));
-            Ring(pen, Source, (30 + 13 * phase) * u, 2*u, Fade(Gold, introAlpha));
+            Halo(pen, Source, (35+20*phase)*u, Fade(accent,introAlpha*0.4f));
+            Ring(pen, Source, (47-12*Ease(phase))*u, 1.4f*u, Fade(Gold,introAlpha*0.6f),phase*120,210);
         }
     }
 

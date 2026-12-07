@@ -1,5 +1,15 @@
 # Implementierungsstatus und technische Befunde
 
+Aktualisierung 05.12.2026: [Arcane Siege](ARCANE_SIEGE.md) ist der einzige Schadensweg gegen Spielerbasen. Direkte Figurenangriffe, Spell-Basisschaden und Spill-Schaden aus älteren Abschnitten entfallen. Einmal pro eigenem Zug; gesamtes Spieler-Mana wird bei Auslösung gebunden, Schaden erst beim Einschlag. Vorhandene Kartentexte mit Basisschaden sind historische Beschreibungen. Konfiguration, Zustände und reproduzierbare Prüfungen stehen im verlinkten Dokument.
+
+## Blargsch-Pilot und Battlefield Preview — 03.12.2026
+
+F0007 ist in der aktuellen SampleScene die P1-Startfigur. SM0007 nutzt in Fassung 2 das gemeinsame, porträtfreie Feld-Intro (0,85 s) und eine erweiterte Essenzraub-Choreografie (3,68 s), zusammen nominal 4,53 Sekunden. Die tatsächliche Figur ist der Fokus von Kamera, Licht und Bildschirmatmosphäre. Drei Energiezüge, Spiralbewegung, Haupttreffer und zwei nachfolgende Druckwellen behalten das ursprüngliche Konzept bei. Die Stats-Liste bleibt unverändert; Regeln lösen nominal bei 3,37 Sekunden aus. Die Abweichung zwischen Beschreibung und Payload (zweimal Heart-Manaentzug, kein Kartenziehen) bleibt erhalten.
+
+In Unity 6000.2.8f1 bestanden abschließend 117 Play-Mode-Checks: zwei P1-Ausführungen, P2, Abbruch im Intro, Abbruch beim Energieentzug und das gemeinsame Intro auf F0008/F0009 mit wirkungslosen Laufzeitkopien der Moves. Gemessene volle Laufzeiten: 4,741 / 4,579 / 4,611 Sekunden. Intro-Anbindung, identische Stage am Übergang, verzögerte Regeln, Payload, Kosten, Lock, Modellpose, Kamera und Entfernen von Energie/Overlay/Licht/Runner bestanden; keine erfassten Errors/Exceptions. Prüfbilder bei 1920 × 1080 wurden visuell beurteilt. Allgemeine Mana-Partikel werden nur beim Essenzraub durch dessen eigene Präsentation ersetzt. Protokoll und Video: `Documentation/BlargschQA_v2`. Die 12 Battlefield-Preview-Checks aus Fassung 1 gelten für den unveränderten Vorschaucode; nicht erneut ausgeführt. Kein vollständiger Standalone-Build oder Hardware-Performancevergleich.
+
+[Anleitung, Konzept, Wiederverwendung und Prüfartefakte](../../../Documentation/BlargschCinematic.md).
+
 Stand: 25.10.2026. Codebasis `91c56beccff18df8577f20e7977a725a097f3168`; Szenen-/Assetstand lokal am Auditdatum. Kürzere Skriptpfade beginnen in `Assets/Scripts/`.
 
 ## Aussagegrenzen
@@ -39,7 +49,7 @@ Stand: 25.10.2026. Codebasis `91c56beccff18df8577f20e7977a725a097f3168`; Szenen-
 | Audiowiedergabe / Effekte | Implementiert | `AudioManager`, `SoundProfileController/Runner`, Partikel und LeanTween |
 | SpecialMove-Editor und modulare Präsentation (29.11.2026) | Edit-Mode-Vorschau, 15 Themen, zwölf Move-Presets, zwei wiederverwendbare Figurenanimationen und native MasterMagicFX-Prefabs mit fünf Soundprofilen | C# für Editor und Player sowie die Asset-Verweise wurden statisch geprüft. Visuelle und akustische Abnahme offen. [Anleitung und Prüfstand](MODULAR_SPECIAL_MOVES.md) |
 | Custom-Move-Sequenzen | Geordnete SpecialMove-Referenzen pro Graph- oder Inspector-Element, verschachtelte Folgen und Prüfung zyklischer Verweise | Editor- und Player-Compile-Checks. Reihenfolge, Auswahl und Effekttiming im Match sind ungetestet. [Bedienung](MODULAR_SPECIAL_MOVES.md#ganze-moves-im-custom-graph-verketten) |
-| Figuren-Intro bei Custom und Modular | Das Figurenporträt hat einen eigenen Einflug-Sound. Aktivierungssound, Effekte und Regeln starten standardmäßig nach dem Intro oder optional bei einem einstellbaren Prozentsatz seiner Dauer. Verknüpfte Moves können ihr Intro überspringen. | Aufrufreihenfolge und Soundreferenz statisch geprüft, für Editor und Windows-Player kompiliert. Darstellung, Ton und Timing im Match offen. [Bedienung](MODULAR_SPECIAL_MOVES.md#figuren-intro-und-startzeit) |
+| Figuren-Intro bei Custom und Modular | Gemeinsame `FigureCinematicStage` fokussiert die reale Figur mit Kamera, Licht, Randfarbe, Vignette und optional bewegtem Titel. Kein Porträt/Banner. Individuelle Animation und Atmosphäre bleiben bis zum Abschluss verbunden; Startzeit und Skip When Linked bleiben konfigurierbar. | Gameplay geprüft für Blargsch und das gemeinsame Intro auf zwei weiteren Modellen. Nicht sämtliche Custom-/Modular-Sequenzen oder parallele Aktivierungen geprüft. [Bedienung](MODULAR_SPECIAL_MOVES.md#figuren-intro-und-startzeit) |
 | Alte Special-Auswahl | Offenbar unvollständig / teilweise ungenutzt | `SpecialMoveButton` existiert in Szene, Aktionsaufruf im Callback auskommentiert; `SpecialButtonLauncher` ohne gefundene Build-Komponentenreferenz |
 | Separates FigureStats-Panel-System | Offenbar ungenutzter/optionaler Pfad | Keine direkte Komponentenreferenz in Build-Referenzgraph gefunden; `FigureCaster` ruft nur bei vorhandener Instanz auf. Nicht mit aktivem `StatDisplayHandler` verwechseln. |
 | Debug-/Testwerkzeuge | Vorhanden, nicht als Produktfunktion werten | `TestButtons` und zusätzliche Draw/Mana-Buttons in Szene inaktiv; `DummyStuff`, `PhysicsRayCastDebugger` |
@@ -206,7 +216,7 @@ Statische Bestandsaufnahme der aktuellen SampleScene, Kartenvorlage und Aktionsp
 
 ### Figurenbeschwörung in der SampleScene
 
-Die bisherige Sternaura aus Partikelslot 9 begleitete ein sofort sichtbares Modell. Beide Klangakzente starteten im selben Frame. Jetzt zeichnet sich beim tatsächlichen Spawn ein Siegel auf dem Brett. Es richtet sich radial zur Brettmitte aus und klingt am Rand der Spielfläche ab. Aus dem Siegel steigen Lichtstreben auf. Eine marmorierte Leuchtkante legt das Figurenmodell von unten nach oben frei. Nach rund 0,50 s erscheint seine ursprüngliche Oberfläche. Gleichzeitig setzen Schlagklang, kurzer Kameraimpuls und die nach außen laufende Bodenwelle ein. Das gesamte Ritual dauert in der Vorgabe 0,82 s und läuft parallel zur Spielaktion.
+Die bisherige Sternaura aus Partikelslot 9 begleitete ein sofort sichtbares Modell. Beide Klangakzente starteten im selben Frame. Jetzt zeichnet sich beim tatsächlichen Spawn ein Siegel auf dem Brett. Es richtet sich radial zur Brettmitte aus und klingt am Rand der Spielfläche ab. Aus dem Siegel steigen Lichtstreben auf. Eine marmorierte Leuchtkante legt das Figurenmodell von unten nach oben frei. Nach rund 0,50 s erscheint seine ursprüngliche Oberfläche. Gleichzeitig setzen Schlagklang, Kameraimpuls und die nach außen laufende Bodenwelle ein. Die Siegelchoreografie dauert in der Vorgabe 0,82 s und läuft parallel zur Spielaktion.
 
 | Familie | Bodensiegel | Räumliche Form |
 |---|---|---|
@@ -215,7 +225,11 @@ Die bisherige Sternaura aus Partikelslot 9 begleitete ein sofort sichtbares Mode
 | Club | Verflochtene Ranken mit Knospen in Grün und Bernstein | Drei um die Figur gedrehte Lichtfäden |
 | Diamond | Überlagerte Vierecke mit Facettenschliff in Eisblau und Gold | Vierkantiger Kristallumriss |
 
-Das Beschwörungsprofil steuert Motiv, Wappentextur, Farben, Intensität, Größe und Drehung je Familie sowie Gesamtdauer und Impulsstärke. Neue Figuren derselben Familie verwenden das Profil über `FIGURE_TYPE`. Für Diamond gibt es unter den 22 regulären Figurenassets derzeit kein Modell dieser Familie. [Beschwörungsprofil](../../Materials/Summoning/Oathwood%20Summoning.asset) · [Separat gerenderte Siegelvorschau](../../../Documentation/FigureSummonSeals.png)
+Das Beschwörungsprofil steuert Motiv, Wappentextur, Farben, Intensität, Größe und Drehung je Familie sowie die Gesamtdauer. Neue Figuren derselben Familie verwenden das Profil über `FIGURE_TYPE`. Für Diamond gibt es unter den 22 regulären Figurenassets derzeit kein Modell dieser Familie. [Beschwörungsprofil](../../Materials/Summoning/Oathwood%20Summoning.asset) · [Separat gerenderte Siegelvorschau](../../../Documentation/FigureSummonSeals.png)
+
+**OWR-003, 06.12.2026.** Der Materialisierungszeitpunkt bei 61 % der Siegeldauer bleibt der Bezugspunkt für Klang und visuelle Effekte. Der Shake nutzt den vorhandenen Canvas-Versatz und klingt standardmäßig über 0,65 s ab. Aktive Treffer- und Duellimpulse sowie Arcane Siege haben Vorrang. Bodenstaub entsteht in der Brett-Ebene um den Figurenfuß und verblasst am Brettrand. Eine kurze Lichtkante betont die vorhandene Bodenwelle. Die drei Ergänzungen lassen sich im Asset `Oathwood Summoning` einzeln abschalten und zeitlich einstellen. Das Siegelmesh enthält auch die Staubflächen. Dadurch benötigt der Staub weder ein Partikel-Prefab noch einen weiteren Renderaufruf. Beim Entfernen der Figur endet ihr laufender Shake zusammen mit dem Ritual.
+
+Im Play Mode der SampleScene bestanden 23 Prüfungen ohne Laufzeitfehler. Geprüft wurden beide Feldseiten, Ersatzbeschwörung, vorzeitiger Abbruch, Schalter, Materialrückgabe, Shake-Priorität und Rückkehr zur Ausgangsposition. Standbilder aus dem Gameplay zeigten Lichtkante und Staub am Sockel. Ein separater Player-Build und ein Hörtest stehen aus.
 
 `FigureCaster.DoCast` startet die Darstellung nach dem vorhandenen Layoutschritt. Das deckt Karten, Startfiguren, Ersatz und Wiederbelebung ab. Nur die Renderer der instanzierten Miniatur erhalten vorübergehend das Materialisierungsmaterial. Das Ritual gibt die belegten Materialplätze auch bei vorzeitigem Entfernen der Figur frei. Das prozedurale Siegelmesh wird zwischen Beschwörungen geteilt. Szenen ohne passendes Profil oder Brettmesh verwenden den bisherigen Partikelpfad.
 
@@ -265,3 +279,29 @@ Im Unity-Editor ließen sich Position, Drehung und Skalierung eines Untersetzers
 ### Prüfung des normalen Spielablaufs am 01.12.2026
 
 Unity 6000.2.8f1 öffnete Titel- und Spielszene ohne fehlende Skriptkomponenten. Im Play Mode startete jede Seite mit einer Figur auf ihrem mittleren Untersetzer. Für einen regulären Angriff erhielt die P1-Figur im Test 12 Mana. Der Treffer senkte die Ziel-HP von 37 auf 5 und das Mana des Angreifers von 12 auf 3. Weitere Beschwörungen besetzten alle sechs Untersetzer. Anschließend wechselte der Zug regulär von P1 zu P2.
+
+## Figuren-HP und Mana · OWR-004 · 06.12.2026
+
+Die gemeinsame Figurenanzeige sitzt unter `Model/Health_Load`. Ein kamerabezogenes Panel nutzt denselben bewegten Anker für P1 und P2. Zwei kurze Balken mit Kupferkontur und Farbverlauf zeigen HP in Grün beziehungsweise bei kritischem Stand in Rot und Mana in Blau. Die Zahlen zeigen den aktuellen und maximalen Wert. Bei Schaden und Manaverbrauch leuchtet die Füllung kurz auf.
+
+Im Figuren-Prefab steuert `FigureVitalsView` Ausrichtung, Position, Skalierung, Balkenbreite und -höhe, Abstand, Rundung, Deckkraft, Farben und Übergänge. Das Mesh verwendet das gemeinsame UGUI-Material und die Zahlen verwenden die bestehende TMP-Schrift. Die sichtbaren Füllstände lesen die Werte aus `Display_Figure`. Die vorhandenen Regel- und Effektaufrufe arbeiten weiter mit ihren bisherigen Referenzen.
+
+In Unity 6000.2.8f1 bestanden in der SampleScene 27 Play-Mode-Prüfungen. Geprüft wurden sechs Figurenplätze, Null-, Teil- und Vollstände, Schadens-, Heilungs- und Ladeaufrufe, Kamera- und Ankerbewegung sowie der Zugriff auf die vorhandenen Referenzen. Standbilder bei 1920 × 1080 zeigen die Anzeige an beiden Figurenreihen. Entwicklerabnahme steht aus.
+
+## Character Cut-ins — 03.12.2026
+
+Vor dem bestehenden Figuren-Intro kann jetzt ein CharacterCutIn aus dem Figure-Asset abgespielt werden. CharacterCutInPlayer verwendet das vorhandene GUI-Canvas-P1/SpecialMoveArtwork für beide Seiten, globale ScriptableObject-Vorgaben und optionale Profil-Overrides. Blargsch ist eingerichtet; SM0007 und die Essenzraub-Choreografie bleiben erhalten. Skip gibt den Runner frei. Die isolierte Editor-Vorschau liegt unter Tools → Oathwood → Character Cut-in → Preview.
+
+103 Play-Mode-Checks bestanden ohne im Lauf erfasste Errors/Exceptions; zusätzlich 11 gezielte Vorschau-/Materialchecks für vier Auflösungen. Keine Netzwerk- oder Standalone-Abnahme. Einrichtung, Dateiliste, genaue Prüfgrenzen und Mehrspielergrenze: [Character Cut-ins](../../../Documentation/CharacterCutIns.md).
+
+## Figuren-Kampfwerte · OWR-005 · 06.12.2026
+
+Die durchgehend sichtbare Leiste oberhalb der HP-Anzeige zeigt Zeichen, Angriff und Verteidigung. Werte und Basiswerte stammen aus `Display_Figure`. Abweichungen sind durch Farbe und Richtungspfeile erkennbar. Beim Hover erhellen sich der Rahmen der Leiste und das Bodenlicht. Die separate Zielanzeige folgt den vorhandenen Zielreferenzen.
+
+`FigureCombatStatsView` im gemeinsamen Prefab steuert Symbole, Größe, Abstände, Farben und Rückmeldung. Für Kameraausrichtung, Projektion und Duellbewegung verwendet die Leiste den vorhandenen `Model/Health_Load`-Anker. Die Laufzeit begrenzt ATK und DEF weiterhin auf ihre Basiswerte. Der Abwärtspfeil erscheint, wenn das Gameplay einen tatsächlichen Wert unterhalb der Basis liefert.
+
+In der SampleScene bestanden 53 Play-Mode-Prüfungen mit sechs verschiedenen Figurenmodellen. Geprüft wurden Werte, Zeichen, Maus-Raycasts auf beiden Seiten, Zielanzeige, Hover, Rücknahme eines Buffs, Bewegung von Kamera und Anker sowie Ersatz und Entfernen der Figur. Für den Debuff-Test lieferte die Testfigur gezielt Werte unter ihrem Basiswert. Standalone-Build und Entwicklerabnahme stehen aus.
+
+Die Nacharbeit gibt dem größeren Figurenzeichen eine eigene Spalte und rückt Angriff nach rechts. Breite, Spaltengewichte, Offsets, Symbol- und Pfeilgrößen, Kontur und Rückmeldungen lassen sich über `FigureCombatStatsView` einstellen. In `ClickableFigure` steuert **Body Hover Amount** die Modellhelligkeit. Positive Werte hellen auf, negative dunkeln ab, null deaktiviert den Effekt. Farbe und Übergangsdauer des Modelllichts sowie Farbe, Radius, Deckkraft und Dauer des Bodenlichts sind dort einstellbar. Der Bodenshader wird vor der Statusanzeige gezeichnet. Modelllicht und Trefferfarbe verwenden gemeinsam die vorhandenen Materialeigenschaften.
+
+Die Nacharbeit bestand 33 Play-Mode-Prüfungen in der SampleScene bei 1920 × 1080. Sie deckten sechs Plätze, beide Vorzeichen der Modellhelligkeit, die Wiederherstellung der Materialfarbe, das Zusammenspiel mit der Trefferfarbe sowie die Lesbarkeit bei gleichzeitigem Hover und Auswahlring ab. Beim Lauf protokollierte die Projektvorschau drei bereits zuvor aufgetretene Prefab-Referenzmeldungen.

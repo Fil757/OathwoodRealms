@@ -8,6 +8,24 @@ public class ClickableFigure : MonoBehaviour, IPointerClickHandler, IPointerEnte
     [Header("Referenzen")]
     public FigureButtons figureButtons;
     public Image hoverShadow;
+    [SerializeField, Tooltip("Combat row that brightens while the pointer is over this figure.")]
+    private FigureCombatStatsView combatStats;
+
+    [Header("Figur: Hoverlicht")]
+    [SerializeField, Range(-1f, 1f), Tooltip("Negative Werte dunkeln die Figur ab. Positive Werte heben sie mit der eingestellten Lichtfarbe an.")]
+    private float bodyHoverAmount = 0.19f;
+    [SerializeField, Tooltip("Lichtfarbe für eine positive Hover-Aufhellung der Figur.")]
+    private Color bodyHoverColor = new Color(1f, 0.91f, 0.76f);
+    [SerializeField, Min(0f), Tooltip("Dauer der Aufhellung und Rückblende in Sekunden.")]
+    private float bodyHoverDuration = 0.18f;
+    [SerializeField, Range(0f, 1f), Tooltip("Deckkraft des Hoverlichts auf dem Brett. Auswahl- und Zielmarkierung sind davon unabhängig.")]
+    private float groundHoverOpacity = 0.72f;
+    [SerializeField, Range(0.6f, 1f), Tooltip("Radius des Hoverlichts relativ zum bisherigen Bodenring.")]
+    private float groundHoverRadius = 0.94f;
+    [SerializeField, Min(0f), Tooltip("Ein- und Ausblenddauer des Bodenlichts in Sekunden.")]
+    private float groundHoverDuration = 0.16f;
+    [SerializeField, ColorUsage(false, true), Tooltip("Farbton des Bodenlichts beim Überfahren der Figur.")]
+    private Color groundHoverColor = new Color(0.08f, 0.82f, 0.68f);
 
     [Header("Weitere Fade-Images beim Hover (sofortiger Fade)")]
     [Tooltip("Hier können allgemeine Hover-Images eingetragen werden (inkl. SignFrames, wenn sie mitfaden sollen).")]
@@ -54,6 +72,7 @@ public class ClickableFigure : MonoBehaviour, IPointerClickHandler, IPointerEnte
     private Vector3 _baseExtraScale = Vector3.one;
     private Display_Figure _figure;
     private FigureGroundMark _groundMark;
+    private FigureSurfaceTint _bodyTint;
 
     private void Awake()
     {
@@ -119,7 +138,7 @@ public class ClickableFigure : MonoBehaviour, IPointerClickHandler, IPointerEnte
             if (eventData.button == PointerEventData.InputButton.Left && transform.parent &&
                 transform.parent.name == "P1_GuardTokens")
             {
-                GuardTokenActionPanel.Open(gameObject);
+                GuardTokenActionPanel.Open(gameObject, eventData.clickCount >= 2);
                 AudioManager.Instance?.PlaySFX2D("Click_Figure");
                 PlayClickFeedback();
                 return;
@@ -180,7 +199,7 @@ public class ClickableFigure : MonoBehaviour, IPointerClickHandler, IPointerEnte
             {
                 if (parent.name == "P1_GuardTokens")
                 {
-                    GuardTokenActionPanel.Open(gameObject);
+                    GuardTokenActionPanel.Open(gameObject, eventData.clickCount >= 2);
                 }
                 else if (parent.name == "P2_GuardTokens")
                     turnManager.current_token_P2 = gameObject;
@@ -207,7 +226,20 @@ public class ClickableFigure : MonoBehaviour, IPointerClickHandler, IPointerEnte
             else if (transform.parent && (transform.parent.name == "P1_GuardTokens" || transform.parent.name == "P2_GuardTokens"))
                 _groundMark = FigureGroundMark.ForToken(transform);
         }
-        if (_groundMark) _groundMark.SetHovered(true);
+        if (_groundMark)
+        {
+            if (combatStats) _groundMark.ConfigureHover(groundHoverOpacity, groundHoverRadius, groundHoverColor, groundHoverDuration);
+            _groundMark.SetHovered(true);
+        }
+        if (combatStats)
+        {
+            combatStats.SetHovered(true);
+            if (_figure && _figure.SpawnedModel && bodyHoverAmount != 0f)
+            {
+                _bodyTint = FigureSurfaceTint.For(_figure.SpawnedModel);
+                _bodyTint.SetHover(bodyHoverAmount, bodyHoverColor, bodyHoverDuration);
+            }
+        }
 
         if (hoverShadow != null)
         {
@@ -263,6 +295,8 @@ public class ClickableFigure : MonoBehaviour, IPointerClickHandler, IPointerEnte
     public void OnPointerExit(PointerEventData eventData)
     {
         if (_groundMark) _groundMark.SetHovered(false);
+        if (combatStats) combatStats.SetHovered(false);
+        if (_bodyTint) _bodyTint.SetHover(0f, bodyHoverColor, bodyHoverDuration);
         if (hoverShadow != null)
             StartFade(0f);
 
@@ -278,6 +312,8 @@ public class ClickableFigure : MonoBehaviour, IPointerClickHandler, IPointerEnte
     private void OnDisable()
     {
         if (_groundMark) _groundMark.SetHovered(false);
+        if (combatStats) combatStats.SetHovered(false);
+        if (_bodyTint) _bodyTint.SetHover(0f, bodyHoverColor, 0f);
     }
 
     // ---------------- Fade-Logik (Shadow + Extra-Gruppen) ----------------

@@ -1,5 +1,7 @@
 # Kartenkatalog — Oathwood Realms
 
+Aktualisierung 05.12.2026: [Arcane Siege](ARCANE_SIEGE.md) ist der einzige Schadensweg gegen Spielerbasen. Direkte Figurenangriffe, Spell-Basisschaden und Spill-Schaden aus älteren Abschnitten entfallen. Einmal pro eigenem Zug; gesamtes Spieler-Mana wird bei Auslösung gebunden, Schaden erst beim Einschlag. Vorhandene Kartentexte mit Basisschaden sind historische Beschreibungen. Konfiguration, Zustände und reproduzierbare Prüfungen stehen im verlinkten Dokument.
+
 Stand: 25.10.2026; Skriptcommit `91c56beccff18df8577f20e7977a725a097f3168`. Assetdaten stammen aus dem lokalen Unity-Projekt außerhalb des Git-Repositories. Alle Pfade hier sind Unity-projektrelativ. Statische Auswertung, kein Laufzeittest.
 
 Erfasst: 59 DeckCard-Assets, 29 Figure-Assets, 15 FieldCard-Assets und 70 SpecialMoves. Der reguläre Kartenpool enthält 21 Figuren, 23 Zauber, drei Artefakte, vier Fallen und einen leeren Feldplatzhalter; sieben zusätzliche Deckkarten sind Dummies. Die 29 Figurenassets enthalten außerdem sechs Dummies und zwei Spielerbasen. Konkrete Startdecks stehen am Ende.

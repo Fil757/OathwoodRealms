@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.UI;
 
 [DisallowMultipleComponent]
@@ -6,6 +6,57 @@ public class PlayerBaseController : MonoBehaviour
 {
     public static PlayerBaseController current;
     private PlayerGlassImpact glassImpact;
+    [Header("Arcane Siege")]
+    public ArcaneSiegeConfig arcaneSiegeConfig;
+
+    void Start()
+    {
+        if (!arcaneSiegeConfig) arcaneSiegeConfig = Resources.Load<ArcaneSiegeConfig>("ArcaneSiegeConfig");
+        var siege = GetComponent<ArcaneSiegeController>() ?? gameObject.AddComponent<ArcaneSiegeController>();
+        siege.Initialize(this, arcaneSiegeConfig);
+    }
+
+    internal void ConsumeSiegeMana(int side, int invested)
+    {
+        var primary = side == 0 ? P1_Base_P1_View : P2_Base_P2_View;
+        var mirror = side == 0 ? P1_Base_P2_View : P2_Base_P1_View;
+        // Set both views before invoking any presentation callbacks.
+        var main = primary.GetComponent<Display_Figure>();
+        main.FIGURE_LOAD = 0;
+        var second = mirror ? mirror.GetComponent<Display_Figure>() : null;
+        if (second) second.FIGURE_LOAD = 0;
+        if (side == 0) current_P1_Load = 0; else current_P2_Load = 0;
+        if (main.LoadBar) main.LoadBar.fillAmount = 0;
+        if (second && second.LoadBar) second.LoadBar.fillAmount = 0;
+        main.RefreshUI();
+        if (second && second != main) second.RefreshUI();
+    }
+
+    // The only gameplay entry for reducing base HP. Called after the siege ledger claims impact.
+    internal void ApplySiegeDamage(int side, int damage)
+    {
+        var primary = side == 0 ? P1_Base_P1_View : P2_Base_P2_View;
+        var mirror = side == 0 ? P1_Base_P2_View : P2_Base_P1_View;
+        var main = primary.GetComponent<Display_Figure>();
+        int previous = main.FIGURE_HEALTH;
+        int hp = (int)System.Math.Max(0L, (long)previous - Mathf.Max(0, damage));
+        main.FIGURE_HEALTH = hp; // Arcane Siege ignores creature/base defense.
+        var second = mirror ? mirror.GetComponent<Display_Figure>() : null;
+        if (second) second.FIGURE_HEALTH = hp;
+        if (side == 0) current_P1_Health = hp; else current_P2_Health = hp;
+        RefreshSiegeHealth(main, previous, hp);
+        if (second && second != main) RefreshSiegeHealth(second, previous, hp);
+        if (hp < previous) ShowOwnHit(primary, (previous - hp) / (float)Mathf.Max(1, main.FIGURE_MAX_HEALTH));
+        FieldCardController.instance?.Player_TakenDamage(side == 0 ? "Self" : "Opponent", previous - hp);
+        FieldCardController_P2.instance?.Player_TakenDamage(side == 0 ? "Opponent" : "Self", previous - hp);
+    }
+
+    static void RefreshSiegeHealth(Display_Figure df, int previous, int hp)
+    {
+        if (df.HealthBar && HealthBarController.current)
+            HealthBarController.current.ChangeHealthBar(previous - hp, df.HealthBar, previous, df.FIGURE_MAX_HEALTH);
+        df.RefreshUI();
+    }
 
     [Header("Current Stats of Playerbases")]
     public int current_P1_Health;
@@ -152,54 +203,27 @@ public class PlayerBaseController : MonoBehaviour
 
     public void Damaging_P1(int amount)
     {
-        Damaging_Player_Base(P1_Base_P1_View, amount, "P1-GUI-Layer");
-        DamageView(P1_Base_P2_View, amount, "P2-GUI-Layer", DamageFeedback.ViewOnly);
-
-        Shake_Base("P1");
-
-        // API-Call FieldCardController
-        FieldCardController.instance.Player_TakenDamage("Self", amount);
-        FieldCardController_P2.instance.Player_TakenDamage("Opponent", amount);
+        // Kept for serialized legacy bindings. Only Arcane Siege may damage player bases.
     }
     public void Damaging_P1_quiet(int amount)
     {
-        Damaging_Player_Base_quiet(P1_Base_P1_View, amount, "P1-GUI-Layer");
-        DamageView(P1_Base_P2_View, amount, "P2-GUI-Layer", DamageFeedback.ViewOnly);
-
-        Shake_Base("P1");
-
-        // API-Call FieldCardController
-        FieldCardController.instance.Player_TakenDamage("Self", amount);
-        FieldCardController_P2.instance.Player_TakenDamage("Opponent", amount);
+        // Kept for serialized legacy bindings. Only Arcane Siege may damage player bases.
     }
 
     public void Damaging_P2(int amount)
     {
-        Damaging_Player_Base(P2_Base_P2_View, amount, "P2-GUI-Layer");
-        DamageView(P2_Base_P1_View, amount, "P1-GUI-Layer", DamageFeedback.ViewOnly);
-
-        Shake_Base("P2");
-
-        // API-Call FieldCardController
-        FieldCardController.instance.Player_TakenDamage("Opponent", amount);
-        FieldCardController_P2.instance.Player_TakenDamage("Self", amount);
+        // Kept for serialized legacy bindings. Only Arcane Siege may damage player bases.
     }
     public void Damaging_P2_quiet(int amount)
     {
-        Damaging_Player_Base_quiet(P2_Base_P2_View, amount, "P2-GUI-Layer");
-        DamageView(P2_Base_P1_View, amount, "P1-GUI-Layer", DamageFeedback.ViewOnly);
-
-        Shake_Base("P2");
-
-        // API-Call FieldCardController
-        FieldCardController.instance.Player_TakenDamage("Opponent", amount);
-        FieldCardController_P2.instance.Player_TakenDamage("Self", amount);
+        // Kept for serialized legacy bindings. Only Arcane Siege may damage player bases.
     }
     #endregion
 
     #region === Core: Heal / Load / Damage ===
     public void Healing_Player_Base(GameObject playerBase, int amount, string popUpLayer)
     {
+        if (amount <= 0) return;
         var df = playerBase.GetComponent<Display_Figure>();
 
         // --- Bars & Werte ---
@@ -250,27 +274,7 @@ public class PlayerBaseController : MonoBehaviour
 
     private void DamageView(GameObject playerBase, int amount, string popUpLayer, DamageFeedback feedback)
     {
-        var df = playerBase.GetComponent<Display_Figure>();
-        int hpCurrent = df.FIGURE_HEALTH;
-        int dealt = df.IS_DEFENDING ? Mathf.Max(0, amount - df.FIGURE_DEF) : amount;
-        df.FIGURE_HEALTH = Mathf.Max(0, hpCurrent - dealt);
-
-        var healthBar = df.HealthBar;
-        HealthBarController.current.ChangeHealthBar(dealt, healthBar, hpCurrent, df.FIGURE_MAX_HEALTH);
-        if (feedback == DamageFeedback.Audible)
-        {
-            AudioManager.Instance?.PlaySFX2D("Damage");
-            AudioManager.Instance?.PlaySFX2D("Damage_ground");
-        }
-        // Both views reference one world-space effect anchor and one camera.
-        if (feedback != DamageFeedback.ViewOnly)
-        {
-            int lostHealth = hpCurrent - df.FIGURE_HEALTH;
-            if (lostHealth > 0) ShowOwnHit(playerBase, lostHealth / (float)Mathf.Max(1, df.FIGURE_MAX_HEALTH));
-            PlayParticleAt(playerBase, damageParticleIndex);
-            if (shakeOnDamage) CameraShake.current?.Shake(shakeDuration, shakeMagnitude);
-        }
-        CreatePopUp("Damage", dealt, playerBase, popUpLayer);
+        // Kept for serialized legacy bindings. Only Arcane Siege may damage player bases.
     }
 
     private void ShowOwnHit(GameObject target, float fraction)

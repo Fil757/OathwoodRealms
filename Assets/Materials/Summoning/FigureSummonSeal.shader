@@ -33,10 +33,18 @@ Shader "Oathwood/Figure Summoning/Inscribed Seal"
             CBUFFER_START(UnityPerMaterial)
                 half4 _Ink, _Metal;
                 float _Gain, _Turn, _Pattern, _Phase, _Impact, _HasEmblem;
+                float _DustAge;
+                float4 _DustTiming, _DustMotion, _ExtraImpact;
                 float4x4 _WorldToDisk;
             CBUFFER_END
             struct Vertex { float4 positionOS : POSITION; float3 sealUV : TEXCOORD0; };
-            struct Varyings { float4 positionCS : SV_POSITION; float3 sealUV : TEXCOORD0; float2 disk : TEXCOORD1; };
+            struct Varyings
+            {
+                float4 positionCS : SV_POSITION;
+                float3 sealUV : TEXCOORD0;
+                float2 disk : TEXCOORD1;
+                float dustAlpha : TEXCOORD2;
+            };
 
             float2 Rotate(float2 v, float a)
             {
@@ -49,7 +57,37 @@ Shader "Oathwood/Figure Summoning/Inscribed Seal"
             {
                 Varyings o;
                 float3 p = input.positionOS.xyz;
-                if (input.sealUV.z > 0.5)
+                o.dustAlpha = 0.0;
+                if (input.sealUV.z > 1.5)
+                {
+                    float index = input.sealUV.z - 2.0;
+                    // Fixed seeds vary this burst without touching the gameplay RNG.
+                    float3 variation = frac((index + 1.0) * float3(0.618034, 0.754878, 0.569840));
+                    float birth = _DustTiming.x * (index / max(1.0, _DustTiming.z - 1.0));
+                    float lifetime = max(0.001, _DustTiming.y * lerp(0.60, 1.0, variation.z));
+                    float age = _DustAge - birth;
+                    float progress = saturate(age / lifetime);
+                    if (index >= _DustTiming.z || age < 0.0 || progress >= 1.0)
+                    {
+                        // Collapse inactive quads. They produce no fragments.
+                        p = 0.0;
+                    }
+                    else
+                    {
+                        float angle = index * 2.399963;
+                        float2 outward = float2(cos(angle), sin(angle));
+                        float2 sideways = float2(-outward.y, outward.x);
+                        float travel = age * (1.0 - 0.64 * progress) * _DustMotion.y;
+                        // Begin near the foot of the plinth so the figure does not hide the burst.
+                        float radius = 0.55 + _DustMotion.z * variation.x + travel * lerp(0.55, 1.0, variation.y);
+                        float size = _DustMotion.x * lerp(0.62, 1.25, variation.z) * lerp(0.85, 1.5, progress);
+                        p.xy = outward * (radius + p.x * size) + sideways * (p.y * size);
+                        p.z = (0.04 + 0.15 * sin(PI * progress) * variation.y) * _DustTiming.w;
+                        o.dustAlpha = _DustMotion.w * smoothstep(0.0, 0.13, progress) *
+                            (1.0 - smoothstep(0.22, 1.0, progress)) * lerp(0.55, 1.0, variation.z);
+                    }
+                }
+                else if (input.sealUV.z > 0.5)
                 {
                     float h = input.sealUV.y;
                     float rise = smoothstep(0.08, _Impact - 0.08, _Phase);
@@ -161,6 +199,9 @@ Shader "Oathwood/Figure Summoning/Inscribed Seal"
                 float halo = exp2(-15.0*abs(r-1.20)) * filigree;
                 half3 color = _Ink.rgb * (0.105*enamel + filigree*(engraving*1.35 + notches*0.75) + halo*0.42 + wake*1.15);
                 color += _Metal.rgb * (filigree*(rings*(0.66+0.54*glint) + stamp*1.12 + engraving*(flash+0.26*glint)) + crest*1.65);
+                float impulse = _ExtraImpact.y * (1.0 - smoothstep(0.05, 1.0, _ExtraImpact.x));
+                float pressure = Stroke(r - lerp(0.50, 1.64, _ExtraImpact.x), 0.018) * impulse;
+                color += _Metal.rgb * (pressure * 0.9 + impulse * (crest * 0.65 + filigree * engraving * 0.65));
                 float edge = 1.0 - smoothstep(0.955,1.0,length(disk));
                 return half4(color * (_Gain*edge), saturate(0.25*enamel + 0.32*filigree*stamp + 0.18*crest)*edge);
             }
@@ -182,6 +223,14 @@ Shader "Oathwood/Figure Summoning/Inscribed Seal"
 
             half4 Frag(Varyings input) : SV_Target
             {
+                if (input.sealUV.z > 1.5)
+                {
+                    float shape = length(input.sealUV.xy);
+                    float alpha = input.dustAlpha * (1.0 - smoothstep(0.10, 1.0, shape)) *
+                        (1.0 - smoothstep(0.955, 1.0, length(input.disk)));
+                    half3 dust = lerp(half3(0.50, 0.43, 0.34), _Ink.rgb, 0.23);
+                    return half4(dust * alpha, alpha);
+                }
                 if (input.sealUV.z > 0.5) return Lantern(input.sealUV.xy);
                 return FloorSeal(input.sealUV.xy, input.disk);
             }

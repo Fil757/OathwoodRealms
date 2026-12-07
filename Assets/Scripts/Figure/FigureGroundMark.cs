@@ -10,6 +10,7 @@ public sealed class FigureGroundMark : MonoBehaviour
     private Mesh tokenMesh;
     private bool selected, hovered;
     private float hoverBlend;
+    private float hoverDuration = 1f / 9f;
     private Mesh quad;
     private Material ink;
     private RenderParams draw;
@@ -62,6 +63,14 @@ public sealed class FigureGroundMark : MonoBehaviour
         ink.SetFloat("_Marked", 0f);
     }
 
+    internal void ConfigureHover(float opacity, float radius, Color color, float duration)
+    {
+        ink.SetFloat("_HoverOpacity", opacity);
+        ink.SetFloat("_HoverRadius", radius);
+        ink.SetColor("_HoverColor", color);
+        hoverDuration = duration;
+    }
+
     internal void SetHovered(bool value)
     {
         hovered = value;
@@ -71,7 +80,8 @@ public sealed class FigureGroundMark : MonoBehaviour
     private void LateUpdate()
     {
         if (!board || !board.sharedMesh || !quad || !ink) return;
-        hoverBlend = Mathf.MoveTowards(hoverBlend, hovered ? 1f : 0f, Time.unscaledDeltaTime * 9f);
+        float target = hovered ? 1f : 0f;
+        hoverBlend = hoverDuration > 0f ? Mathf.MoveTowards(hoverBlend, target, Time.unscaledDeltaTime / hoverDuration) : target;
         if (!selected && hoverBlend <= 0f && !hovered)
         {
             enabled = false;

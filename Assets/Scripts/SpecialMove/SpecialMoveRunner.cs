@@ -18,6 +18,8 @@ public class SpecialMoveRunner : MonoBehaviour
     internal bool SequenceMember { get; set; }
     internal ModularMoveView SequencePresentation { get; set; }
     internal ModularMoveView Introduction { get; set; }
+    internal TCG.FigureCinematicStage FieldIntroduction { get; set; }
+    internal ModularMoveView EffectPresentation { get; set; }
 
     public GameObject[] Figures_P1;
     public GameObject[] Figures_P2;
@@ -66,6 +68,33 @@ public class SpecialMoveRunner : MonoBehaviour
     private int sequenceMotions;
     private float sequenceVisualEnd;
     private List<ParticleSystem> sequenceParticles;
+    private TCG.EssenceHeistMotion essenceHeist;
+    private bool finishedCallback;
+    private TCG.CutInTicket characterCutIn;
+    private TCG.CharacterCutInPlayer cutInPresenter;
+
+    private void ReleaseCutIn()
+    {
+        if (cutInPresenter) cutInPresenter.Cancel(characterCutIn);
+    }
+
+    private void NotifyFinished()
+    {
+        if (finishedCallback) return;
+        finishedCallback = true;
+        OnFinished?.Invoke();
+    }
+
+    private void OnDisable()
+    {
+        if (!essenceHeist && !FieldIntroduction && characterCutIn == null) return;
+        ReleaseCutIn();
+        StopAllCoroutines();
+        if (essenceHeist) essenceHeist.Restore();
+        if (FieldIntroduction) FieldIntroduction.Restore();
+        DestroyOngoingMarker();
+        NotifyFinished();
+    }
 
     // Ausgangs-WELT-Positionen für DefaultFigurePosition (Partikel)
     private readonly Dictionary<int, Vector3> _defaultFigureWorldPos = new();
@@ -122,6 +151,10 @@ public class SpecialMoveRunner : MonoBehaviour
 
     private void OnDestroy()
     {
+        ReleaseCutIn();
+        if (characterCutIn != null) NotifyFinished();
+        if (essenceHeist) { essenceHeist.Restore(); NotifyFinished(); }
+        if (FieldIntroduction) { FieldIntroduction.Restore(); NotifyFinished(); }
         // Safety-Net: falls Runner extern zerstört wird, bleibt kein Marker hängen
         DestroyOngoingMarker();
         if (sequenceParticles != null)
@@ -138,12 +171,18 @@ public class SpecialMoveRunner : MonoBehaviour
         try
         {
             foreach (var wait in RunSteps(MoveToPlay)) yield return wait;
-            if (SequenceMember)
+            if (SequenceMember || FieldIntroduction)
                 yield return FinishSequencePresentation();
-            // A short move can resolve during its portrait. Keep the intro owner alive through the fade-out.
+            // Keep presentation owners alive until their continuous field atmosphere has faded.
             while (Introduction?.parent != null) yield return null;
+            if (FieldIntroduction)
+            {
+                while (EffectPresentation?.parent != null) yield return null;
+                FieldIntroduction.Finish();
+                while (!FieldIntroduction.Complete) yield return null;
+            }
             DestroyOngoingMarker();
-            OnFinished?.Invoke();
+            NotifyFinished();
         }
         finally
         {
@@ -155,10 +194,22 @@ public class SpecialMoveRunner : MonoBehaviour
     private IEnumerable RunSteps(SpecialMove move)
     {
         if (!move) yield break;
-        bool modular = move.IsModular();
         if (PresentationController)
         {
+            cutInPresenter = PresentationController.characterCutInPlayer;
+            characterCutIn = PresentationController.StartCharacterCutIn(this);
+            while (characterCutIn != null && !characterCutIn.Ready) yield return null;
+        }
+        bool modular = move.IsModular();
+        if (PresentationController)
             foreach (var wait in PresentationController.PlayIntroduction(this)) yield return wait;
+        if (!modular && move.essenceHeist)
+        {
+            try { essenceHeist = TCG.EssenceHeistMotion.Begin(this, move.essenceHeist); }
+            catch (System.Exception exception) { Debug.LogException(exception, this); }
+        }
+        if (PresentationController && !essenceHeist)
+        {
             if (PresentationController) PresentationController.StartMoveFeedback(this);
         }
         if (move.Stats == null || move.Stats.Length == 0) yield break;
@@ -166,6 +217,9 @@ public class SpecialMoveRunner : MonoBehaviour
         // This runner has accepted its move. Record the source before any step can trigger another card.
         try { OnEffectStarted?.Invoke(); }
         catch (System.Exception exception) { Debug.LogException(exception); }
+
+        if (essenceHeist)
+            while (!essenceHeist.ReachedImpact && !essenceHeist.Complete) yield return null;
 
         for (int i = 0; i < move.Stats.Length; i++)
         {
@@ -208,7 +262,7 @@ public class SpecialMoveRunner : MonoBehaviour
                 yield return StartCoroutine(RecoverFromGraveyard(item));
 
             // Only card decisions above may suspend a modular rule sequence.
-            if (modular) continue;
+            if (modular || essenceHeist) continue;
 
             // 4) Animationen
             yield return StartCoroutine(PlayAnimationsForItem_Sided(item));
@@ -217,6 +271,13 @@ public class SpecialMoveRunner : MonoBehaviour
             // 5) Gap
             if ((canExecute || animsDidRun) && item.TIME_GAP_TO_NEXT > 0f)
                 yield return new WaitForSeconds(item.TIME_GAP_TO_NEXT);
+        }
+
+        if (essenceHeist)
+        {
+            while (!essenceHeist.Complete) yield return null;
+            if (FieldIntroduction) FieldIntroduction.Drive(0, 0, 0);
+            essenceHeist.Restore();
         }
 
     }
@@ -845,7 +906,7 @@ public class SpecialMoveRunner : MonoBehaviour
 
     private void StartFigureMotion(IEnumerator motion)
     {
-        StartCoroutine(SequenceMember ? TrackFigureMotion(motion) : motion);
+        StartCoroutine(SequenceMember || FieldIntroduction ? TrackFigureMotion(motion) : motion);
     }
 
     private IEnumerator TrackFigureMotion(IEnumerator motion)
@@ -939,7 +1000,11 @@ public class SpecialMoveRunner : MonoBehaviour
     public void SM_ApplyDamage(GameObject targeted_figure, int damage)
     {
         if (targeted_figure && damage != 0)
-            DamageToFigure.current.ApplyDamage(targeted_figure, damage);
+        {
+            if (essenceHeist)
+                DamageToFigure.current.ApplyDamage(targeted_figure, damage, essenceHeist.ShowImpact);
+            else DamageToFigure.current.ApplyDamage(targeted_figure, damage);
+        }
     }
 
     public void SM_ApplyHealing(GameObject targeted_figure, int healamount)
@@ -951,7 +1016,7 @@ public class SpecialMoveRunner : MonoBehaviour
     public void SM_ApplyLoading(GameObject targeted_figure, int loadamount)
     {
         if (targeted_figure && loadamount != 0)
-            LoadToFigure.current.LoadingToFigure(targeted_figure, loadamount);
+            LoadToFigure.current.LoadingToFigure(targeted_figure, loadamount, !essenceHeist);
     }
 
     public void SM_ApplyStatChange(GameObject targeted_figure, int amount, string stat_type)
@@ -1131,7 +1196,7 @@ public class SpecialMoveRunner : MonoBehaviour
 
     private void TrackParticle(ParticleSystem ps)
     {
-        if (SequenceMember) (sequenceParticles ??= new List<ParticleSystem>()).Add(ps);
+        if (SequenceMember || FieldIntroduction) (sequenceParticles ??= new List<ParticleSystem>()).Add(ps);
         else StartCoroutine(DestroyWhenFinished(ps));
     }
 

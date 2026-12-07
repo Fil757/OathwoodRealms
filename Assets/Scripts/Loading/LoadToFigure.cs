@@ -21,7 +21,10 @@ public class LoadToFigure : MonoBehaviour
     /// Lädt/entlädt die Figur (0..100%) um 'load_amount' (kann negativ sein).
     /// Bricht sauber ab, wenn Referenzen fehlen.
     /// </summary>
-    public void LoadingToFigure(GameObject loaded_Figure, int load_amount)
+    public void LoadingToFigure(GameObject loaded_Figure, int load_amount) => LoadingToFigure(loaded_Figure, load_amount, true);
+
+    // Bespoke cinematics provide their own particles/audio; rules and numeric feedback are identical.
+    internal void LoadingToFigure(GameObject loaded_Figure, int load_amount, bool playDefaultFeedback)
     {
         // API - Call an den FieldCardController
         FieldCardController.instance.Figure_TakenLoad(loaded_Figure, load_amount);
@@ -47,7 +50,7 @@ public class LoadToFigure : MonoBehaviour
             Debug.LogWarning($"[LoadToFigure] Display_Figure fehlt auf '{loaded_Figure.name}'. Nur visuelles Feedback (falls möglich).");
             // Wir zeigen trotzdem PopUp/Partikel, sofern die Anker existieren:
             //TryCreateLoadPopup(loaded_Figure, load_amount);
-            TryPlayLoadParticles(loaded_Figure, load_amount);
+            if (playDefaultFeedback) TryPlayLoadParticles(loaded_Figure, load_amount);
             return;
         }
 
@@ -64,7 +67,7 @@ public class LoadToFigure : MonoBehaviour
 
         // --- Popup & Partikel (sicher) ---
         TryCreateLoadPopup(loaded_Figure, load_amount);
-        TryPlayLoadParticles(loaded_Figure, load_amount);
+        if (playDefaultFeedback) TryPlayLoadParticles(loaded_Figure, load_amount);
     }
 
     // --------- VISUELLES FLASHEN ---------

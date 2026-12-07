@@ -27,4 +27,5 @@ MonoBehaviour:
   SPECIAL_A: {fileID: 11400000, guid: db1f34fa9e815e44c82c25b2368b1305, type: 2}
   SPECIAL_B: {fileID: 0}
   Figure_FieldEffect: {fileID: 0}
-  FigurePortraitSprite: {fileID: 21300000, guid: 8110bfaa56714a546bb3a2ac4c9948cb, type: 3}
+  characterCutIn: {fileID: 11400000, guid: 90deee341adbaca4b9446b8018c642e4, type: 2}
+  FigurePortraitSprite: {fileID: 21300000, guid: 4fc1773e2d004a5c94b651397986d2d3, type: 3}

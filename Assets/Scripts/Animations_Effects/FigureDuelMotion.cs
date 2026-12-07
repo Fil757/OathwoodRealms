@@ -3,24 +3,31 @@ using UnityEngine;
 
 namespace TCG
 {
-    // One timeline per accepted attack. Rules still run in AttackController's contact callback.
+    // One visual timeline per accepted attack. The controller still owns the rules callback.
     public sealed class FigureDuelMotion : MonoBehaviour
     {
         internal enum Impact { Cut, Guard, GuardedCut, Finisher }
 
         private Transform space, body, targetBody;
+        private Display_Figure source, target;
         private AttackController controller;
+        private FigureDuelSettings settings;
         private FigureDuelStroke stroke;
-        private Action onContact, onFinished;
         private SoundProfile guardSound;
+        private Action onContact;
+        private Action<bool> onFinished;
         private Vector3 restPosition, bodyCenter, targetCenter, home, direction, across;
-        private Vector3 drawn, control, arrival, contact, lastGoal, followThrough;
+        private Vector3 drawn, control, arrival, contact, followThrough;
         private Quaternion restRotation, facing, drawnTilt, contactTilt;
         private VisualAnchor groundGroup, stats, healthLoad;
-        private float windup, travel, hold, returnTime, wobbleTime, bow, hand, reach, enemyReach, front, markSize;
-        private double started;
-        private bool contacted, yielded;
+        private float windup, travel, hold, reboundTime, returnTime, hand, reach, enemyReach, front, markSize;
+        private double started, contactedAt;
+        private bool contacted, ownsPose, finished, running;
         private Impact outcome;
+        private float impactGain;
+
+        internal bool Running => running;
+        internal Display_Figure Source => source;
 
         // Absolute offsets in the field slot's frame also work for a HUD nested inside the moving Model.
         private readonly struct VisualAnchor
@@ -46,21 +53,28 @@ namespace TCG
             }
         }
 
-        internal void Begin(Display_Figure attacker, Display_Figure defender, AttackController timing,
-            SoundProfile blockSound, float swingSide, float size, Action hit, Action finish)
+        internal void Begin(Display_Figure attacker, Display_Figure defender, AttackController owner,
+            FigureDuelSettings profile, SoundProfile blockSound, float swingSide, float size,
+            Action hit, Action<bool> finish)
         {
-            // An explicitly non-serialized second attack takes the pose, but both hits keep their clocks.
+            // If overlap is enabled, the most recent attack takes the pose. Accepted hits keep their clocks.
             foreach (var prior in GetComponents<FigureDuelMotion>())
-                if (prior != this && prior.isActiveAndEnabled) prior.YieldPose();
-            controller = timing;
+                if (prior != this && prior.running) prior.ReleasePose();
+
+            controller = owner;
+            settings = profile;
+            source = attacker;
+            target = defender;
             guardSound = blockSound;
             onContact = hit;
-            onFinished = finish;
-            windup = Mathf.Max(0.01f, timing.windupTime_p);
-            travel = Mathf.Max(0.01f, timing.punchTime_p);
-            hold = Mathf.Max(0f, timing.contactHold);
-            returnTime = Mathf.Max(0.01f, timing.returnTime_p);
-            wobbleTime = Mathf.Max(0f, timing.wobbleTotal_p);
+            var movement = settings.movement;
+            float speed = Mathf.Clamp(movement.durationMultiplier, 0.5f, 2f);
+            windup = Mathf.Max(0.02f, movement.anticipationDuration) * speed;
+            travel = Mathf.Max(0.04f, movement.attackDuration) * Mathf.Clamp(settings.timing.impactTiming, 0.5f, 1f) * speed;
+            hold = (settings.hitReaction.enableHitStop ? Mathf.Clamp(settings.hitReaction.hitStopDuration, 0f, 0.09f) : 0f)
+                + Mathf.Clamp(settings.timing.recoveryDelay, 0f, 0.1f);
+            reboundTime = Mathf.Max(0.01f, movement.reboundDuration) * speed;
+            returnTime = Mathf.Max(0.02f, movement.returnDuration) * speed;
             space = attacker.transform;
             body = attacker.MeshAnchor;
             targetBody = defender.MeshAnchor;
@@ -74,11 +88,11 @@ namespace TCG
             healthLoad = new VisualAnchor(healthObject ? healthObject.transform : space.Find("Model/Health_Load"), space);
             hand = swingSide;
             markSize = Mathf.Max(0f, size) * 0.45f;
+            impactGain = Mathf.Clamp(settings.timing.impactMultiplier, 0.5f, 1.5f);
 
             Bounds self = Silhouette(attacker);
             Bounds enemy = Silhouette(defender);
             home = self.center;
-            lastGoal = enemy.center;
             bodyCenter = body.InverseTransformPoint(space.TransformPoint(home));
             targetCenter = targetBody.InverseTransformPoint(space.TransformPoint(enemy.center));
             Vector3 gap = enemy.center - home;
@@ -89,18 +103,30 @@ namespace TCG
             reach = SilhouetteReach(self, distance);
             enemyReach = SilhouetteReach(enemy, distance);
             front = Mathf.Clamp(Mathf.Max(self.extents.z, enemy.extents.z), 10f, 90f) + 4f;
-            bow = Mathf.Max(0f, timing.duelArcWidth);
-            float pullback = Mathf.Max(0f, timing.windupDistance_p);
-            drawn = home - direction * pullback + across * (hand * Mathf.Min(bow, pullback) * 0.38f)
-                         + Vector3.forward * timing.windupUpLift_p;
-            float heading = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg + timing.faceZ_OffsetDeg;
+
+            float pullback = Mathf.Min(Mathf.Max(0f, movement.anticipationDistance), distance * 0.6f);
+            drawn = home - direction * pullback + across * (hand * movement.lateralSwing * 0.50f)
+                + Vector3.back * (movement.arcHeight * 0.30f);
+            float heading = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg + owner.faceZ_OffsetDeg;
             facing = Quaternion.AngleAxis(heading, Vector3.forward);
-            drawnTilt = facing * Quaternion.Euler(timing.tiltForwardX_p, timing.tiltForwardY_p, timing.tiltForwardZ_p);
-            contactTilt = facing * Quaternion.Euler(timing.tiltNearZeroX_p, timing.tiltNearZeroY_p, timing.tiltNearZeroZ_p);
+            drawnTilt = MakeTilt(movement.anticipationTilt);
+            contactTilt = MakeTilt(movement.contactTilt);
             TrackContact();
-            if (markSize > 0f) stroke = FigureDuelStroke.Create(attacker);
+            stroke = markSize > 0f ? owner.AcquireDuelStroke(attacker) : null;
+
+            outcome = Impact.Cut;
+            ownsPose = running = true;
+            contacted = finished = false;
+            onFinished = finish;
             started = Time.unscaledTimeAsDouble;
-            AudioManager.Instance?.PlaySFX2D("Attack_Windup");
+            enabled = true;
+            PlayCue(false, false);
+        }
+
+        private Quaternion MakeTilt(Vector3 tilt)
+        {
+            Quaternion turn = facing * Quaternion.Euler(0f, tilt.y * hand, tilt.z * hand) * Quaternion.Inverse(facing);
+            return turn * facing * Quaternion.Euler(tilt.x, 0f, 0f);
         }
 
         // Bounds in board-aligned coordinates. The art can have an offset pivot, several meshes or a rig.
@@ -130,85 +156,103 @@ namespace TCG
 
         private void TrackContact()
         {
-            if (targetBody) lastGoal = space.InverseTransformPoint(targetBody.TransformPoint(targetCenter));
-            contact = lastGoal - direction*enemyReach;
+            Vector3 goal = space.InverseTransformPoint(targetBody.TransformPoint(targetCenter));
+            contact = goal - direction * enemyReach;
             Vector3 toEdge = contact - direction * reach - home;
-            Vector3 flat = new Vector3(toEdge.x, toEdge.y, 0f);
-            float edgeDistance = flat.magnitude;
-            float punch = Mathf.Max(0f, controller.punchDistance_p);
-            float fraction = edgeDistance > 0.001f ? Mathf.Clamp01(punch / edgeDistance) : (punch > 0f ? 1f : 0f);
-            arrival = home + toEdge * fraction;
-            followThrough = controller.duelStopAtTarget ? Vector3.zero :
-                (edgeDistance > 0.001f ? flat / edgeDistance : direction) * Mathf.Max(0f, punch - edgeDistance);
-            control = Vector3.Lerp(drawn,arrival,0.48f) + across*(hand*bow) + Vector3.back*(bow*0.72f);
+            float distance = new Vector2(toEdge.x, toEdge.y).magnitude;
+            float reachFraction = distance > 0.001f ? Mathf.Clamp01(settings.movement.attackDistance / distance) : 1f;
+            arrival = home + toEdge * reachFraction;
+            followThrough = !controller.duelStopAtTarget && distance > 0.001f
+                ? direction * Mathf.Max(0f, settings.movement.attackDistance - distance) : Vector3.zero;
+            control = Vector3.Lerp(drawn, arrival, 0.52f)
+                + across * (hand * settings.movement.lateralSwing) + Vector3.back * settings.movement.arcHeight;
         }
 
         private void Update()
         {
-            float elapsed = (float)(Time.unscaledTimeAsDouble - started);
+            if (!running) return;
+            if (!body || !body.gameObject.activeInHierarchy)
+            {
+                enabled = false;
+                return;
+            }
+
+            double now = Time.unscaledTimeAsDouble;
+            float elapsed = (float)(now - started);
+            if (!contacted && (!target || !target.isActiveAndEnabled || target.FIGURE_HEALTH <= 0))
+            {
+                Finish();
+                return;
+            }
+
             if (elapsed < windup)
             {
-                float u = Mathf.SmoothStep(0f,1f,elapsed/windup);
-                Pose(Vector3.Lerp(home, drawn, u), Quaternion.Slerp(Quaternion.identity, drawnTilt, u));
+                float u = Mathf.Clamp01(elapsed / windup);
+                float eased = 1f - (1f - u) * (1f - u);
+                Pose(Vector3.Lerp(home, drawn, eased), Quaternion.Slerp(Quaternion.identity, drawnTilt, eased));
                 return;
             }
 
             if (!contacted)
             {
-                TrackContact();
-                float u = Mathf.Clamp01((elapsed-windup)/travel);
-                float s = u*u*(1.65f-0.65f*u);
+                if (targetBody) TrackContact();
+                float u = Mathf.Clamp01((elapsed - windup) / travel);
+                float s = Evaluate(settings.movement.attackEase, u);
                 Pose(Bezier(drawn, control, arrival, s), Quaternion.Slerp(drawnTilt, contactTilt, s));
                 if (stroke)
                 {
-                    Vector3 tip = direction*reach + Vector3.back*front;
-                    // With a short reach the brush tip bridges the final gap to the defender.
-                    stroke.Trace(space.TransformPoint(drawn+tip), space.TransformPoint(control+tip),
-                        space.TransformPoint(contact + Vector3.back*front), s);
+                    Vector3 tip = direction * reach + Vector3.back * front;
+                    stroke.Trace(space.TransformPoint(drawn + tip), space.TransformPoint(control + tip),
+                        space.TransformPoint(contact + Vector3.back * front), s);
                 }
                 if (u < 1f) return;
                 contacted = true;
+                contactedAt = now;
                 onContact();
-                if (stroke && !stroke.HasImpact) stroke.Discard();
-                // Display at least one contact pose even when a frame spans the strike.
+                if (stroke) { stroke.Discard(); stroke = null; }
                 return;
             }
 
-            float afterHold = Mathf.Max(0f, elapsed - windup - travel - hold);
-            float t = Mathf.Clamp01(afterHold / returnTime);
-            bool guarded = outcome == Impact.Guard || outcome == Impact.GuardedCut;
-            Vector3 turn = arrival;
-            if (outcome != Impact.Guard && followThrough.sqrMagnitude > 0.0001f)
+            float sinceImpact = (float)(now - contactedAt);
+            if (sinceImpact < hold) return;
+            float recovery = sinceImpact - hold;
+            if (recovery >= reboundTime + returnTime)
             {
-                // Cross the defender on the damage beat, then spend the excess reach before returning.
-                const float extensionPhase = 0.30f;
-                float extension = Mathf.Clamp01(t / extensionPhase);
-                turn += followThrough * (1f - (1f-extension)*(1f-extension));
-                t = Mathf.Clamp01((t - extensionPhase) / (1f - extensionPhase));
+                Finish();
+                return;
             }
-            float smooth = 1f - (1f-t)*(1f-t)*(1f-t);
-            float rebound = Mathf.Sin(t*Mathf.PI)*(1f-t);
-            Vector3 retreat = across*(hand*bow*(guarded ? -1.05f : 0.42f)) + Vector3.back*(bow*0.45f);
-            Pose(Vector3.Lerp(turn, home, smooth) + retreat * rebound, ReturnTilt(afterHold, smooth, rebound));
-            if (afterHold < Mathf.Max(returnTime, wobbleTime)) return;
-            enabled = false; // restore before a queued attack records its starting pose
-            onFinished();
+
+            bool guarded = outcome == Impact.Guard || outcome == Impact.GuardedCut;
+            float retreat = Mathf.Min(settings.movement.reboundDistance * (guarded ? 1.2f : 1f),
+                Vector3.Distance(arrival, home) * 0.5f);
+            Vector3 rebound = arrival - direction * retreat - across * (hand * retreat * 0.38f)
+                + Vector3.back * (retreat * 0.26f);
+            Quaternion reboundTilt = Quaternion.AngleAxis(hand * (guarded ? 15f : 9f), Vector3.forward) *
+                Quaternion.Slerp(contactTilt, Quaternion.identity, 0.30f);
+            if (recovery < reboundTime)
+            {
+                float r = recovery / reboundTime;
+                r = 1f - (1f - r) * (1f - r);
+                Vector3 overshoot = outcome == Impact.Guard ? Vector3.zero
+                    : followThrough * (Mathf.Sin(r * Mathf.PI) * 0.55f);
+                Pose(Vector3.Lerp(arrival, rebound, r) + overshoot, Quaternion.Slerp(contactTilt, reboundTilt, r));
+                return;
+            }
+            float t = Evaluate(settings.movement.returnEase, (recovery - reboundTime) / returnTime);
+            float returnSwing = Mathf.Min(Mathf.Max(0f, controller.duelArcWidth), retreat * 0.75f);
+            Vector3 returnBend = Vector3.Lerp(rebound, home, 0.45f) - across * (hand * returnSwing);
+            Pose(Bezier(rebound, returnBend, home, t), Quaternion.Slerp(reboundTilt, Quaternion.identity, t));
         }
 
-        private Quaternion ReturnTilt(float afterHold, float smooth, float rebound)
+        private static float Evaluate(AnimationCurve curve, float time)
         {
-            float t = wobbleTime > 0f ? Mathf.Clamp01(afterHold / wobbleTime) : 1f;
-            float cycles = Mathf.Max(1, controller.wobbleCycles_p) * t;
-            float wave = Mathf.Sin(cycles * Mathf.PI * 2f) * Mathf.Pow(Mathf.Clamp01(controller.wobbleDecay_p), cycles) * (1f-t);
-            Vector3 overshoot = new Vector3(controller.overshootTiltX_p, controller.overshootTiltY_p, controller.overshootTiltZ_p);
-            Vector3 wobble = new Vector3(controller.wobbleAmpX_p, 0f, controller.wobbleAmpZ_p);
-            var swing = facing * Quaternion.Euler(overshoot * rebound + wobble * wave) * Quaternion.Inverse(facing);
-            return swing * Quaternion.Slerp(contactTilt, Quaternion.identity, smooth);
+            float t = Mathf.Clamp01(time);
+            return curve == null || t == 0f || t == 1f ? t : Mathf.Clamp01(curve.Evaluate(t));
         }
 
         private void Pose(Vector3 centre, Quaternion boardTilt)
         {
-            if (yielded || !body) return;
+            if (!ownsPose || !body) return;
             Vector3 offset = centre - home;
             groundGroup.Move(space, new Vector3(offset.x, offset.y, 0f));
             stats.Move(space, offset);
@@ -229,27 +273,88 @@ namespace TCG
         }
 
         internal void ShowImpact(Display_Figure defender, bool defending, int damage, int remainingHP)
+            => ShowImpact(defender, defending, damage, remainingHP, false);
+
+        internal void ShowGuardTokenImpact(Display_Figure defender)
+            => ShowImpact(defender, true, 0, defender.FIGURE_HEALTH, true);
+
+        private void ShowImpact(Display_Figure defender, bool defending, int damage, int remainingHP, bool intercepted)
         {
             outcome = ClassifyImpact(defending, damage, remainingHP);
-            if (stroke && !yielded)
-                stroke.Land(outcome, space.TransformPoint(contact+Vector3.back*front),
-                    space.TransformVector(direction*markSize), space.TransformVector(across*(markSize*hand)));
             bool blocked = outcome == Impact.Guard;
-            bool hasGuardSound = defending && guardSound && SoundProfileController.current;
-            if (hasGuardSound) SoundProfileController.current.PlaySound(guardSound);
-            if (!blocked || !hasGuardSound) AudioManager.Instance?.PlaySFX2D("Damage");
-            if (!defending && remainingHP > 0) AudioManager.Instance?.PlaySFX2D("Damage_ground");
-            if (remainingHP <= 0) return; // the kill sequence owns the final low hit and camera impulse
-            if (defender.SpawnedModel)
-                FigureDuelRecoil.Play(defender.SpawnedModel, space.TransformDirection(across), blocked ? 5f : defending ? 9f : 18f);
-            if (controller.cameraShake)
-                controller.cameraShake.ShakePresentation(blocked ? 0.11f : controller.cameraShake.impactDuration,
-                    controller.cameraShake.impactMagnitude*(blocked ? 0.52f : 1f));
+            float gain = impactGain * (blocked ? 0.60f : defending ? 0.82f : 1f);
+            Vector3 point = space.TransformPoint(contact);
+            Vector3 attackVector = space.TransformVector(direction);
+            Vector3 sideVector = space.TransformVector(across);
+            if (stroke)
+            {
+                stroke.Land(outcome, space.TransformPoint(contact + Vector3.back * front),
+                    attackVector * markSize, sideVector * (hand < 0f ? -markSize : markSize),
+                    settings.visualEffects, gain, settings.timing.vfxDelay);
+                stroke = null; // the canvas pool owns the landed effect
+            }
+            if (settings.visualEffects.enabled && settings.visualEffects.particlePrefab)
+                controller.PlayDuelParticles(point, attackVector, settings.visualEffects, gain, settings.timing.vfxDelay);
+            if (!intercepted && remainingHP > 0 && defender.SpawnedModel)
+                FigureDuelRecoil.Play(defender.SpawnedModel, attackVector, sideVector,
+                    blocked ? 6f : defending ? 12f : 19f, gain, settings.hitReaction);
+            if (settings.cameraShake.enabled && controller.cameraShake)
+            {
+                CameraShake cameraShake = controller.cameraShake;
+                var canvas = defender.GetComponentInParent<Canvas>();
+                Camera camera = canvas && canvas.rootCanvas.worldCamera ? canvas.rootCanvas.worldCamera : Camera.main;
+                var impulse = settings.cameraShake;
+                controller.RunDuelCue(settings.timing.cameraShakeDelay, () =>
+                {
+                    if (cameraShake) cameraShake.ShakeDuel(camera, point, attackVector, impulse, gain);
+                });
+            }
+            PlayCue(true, defending);
         }
 
-        private void YieldPose()
+        internal void ShowDamagePopup(int damage, GameObject defender)
         {
-            if (!yielded)
+            var popup = PopUp.current;
+            if (popup) controller.RunDuelCue(settings.timing.damagePopupDelay, popup.CaptureDuelDamage(damage, defender));
+        }
+
+        private void PlayCue(bool impact, bool defending)
+        {
+            var audio = settings.audio;
+            if (!audio.enabled || audio.volume <= 0f) return;
+            AudioClip clip = impact ? audio.impactSound : audio.attackSound;
+            float pitch = Mathf.Clamp(audio.pitch + (FigureDuelSettings.Random01() * 2f - 1f) * audio.randomPitch, 0.5f, 2f);
+            float volume = audio.volume;
+            SoundProfile guard = defending ? guardSound : null;
+            var attacker = source;
+            controller.RunDuelCue(audio.delay, () =>
+            {
+                if (!impact && (!attacker || !attacker.isActiveAndEnabled)) return;
+                var manager = AudioManager.Instance;
+                if (!manager) return;
+                if (!clip && guard && guard.layers != null && guard.layers.Length > 0)
+                {
+                    foreach (var layer in guard.layers)
+                    {
+                        if (layer == null || !layer.clip) continue;
+                        var guardLayer = layer;
+                        controller.RunDuelCue(guardLayer.startTime, () =>
+                        {
+                            if (manager) manager.PlayDuelSFX(null, guardLayer.clip,
+                                volume * guard.masterVolume * guardLayer.volume, pitch * guardLayer.pitch,
+                                guardLayer.mixerGroupOverride);
+                        });
+                    }
+                    return;
+                }
+                manager.PlayDuelSFX(impact ? "Damage" : "Attack_Windup", clip, volume, pitch);
+                if (impact && !clip) manager.PlayDuelSFX("Damage_ground", null, volume * 0.53f, pitch * 0.94f);
+            });
+        }
+
+        private void ReleasePose()
+        {
+            if (ownsPose)
             {
                 groundGroup.Restore();
                 stats.Restore();
@@ -260,15 +365,25 @@ namespace TCG
                     body.localRotation = restRotation;
                 }
             }
-            yielded = true;
-            if (stroke && !stroke.HasImpact) stroke.Discard();
-            stroke = null;
+            ownsPose = false;
+            if (stroke) { stroke.Discard(); stroke = null; }
+        }
+
+        private void Finish()
+        {
+            finished = true;
+            enabled = false;
         }
 
         private void OnDisable()
         {
-            YieldPose();
-            Destroy(this);
+            ReleasePose();
+            if (!running) return;
+            running = false;
+            var callback = onFinished;
+            onFinished = null;
+            onContact = null;
+            callback?.Invoke(finished);
         }
     }
 }

@@ -149,7 +149,7 @@ public class BotRunner : MonoBehaviour
 
     public void Trigger_StartBotTurn()
     {
-        if (_isRunning) return;
+        if (_isRunning || ArcaneSiegeController.IsBusy || !TurnManager.current || TurnManager.current.activePlayer != "P2") return;
         _turnRoutine = StartCoroutine(BotTurnRoutine());
     }
 
@@ -281,6 +281,16 @@ public class BotRunner : MonoBehaviour
 
         while (true)
         {
+            if (!TurnManager.current || TurnManager.current.activePlayer != "P2" ||
+                (GameOverController.current && GameOverController.current.HasEnded)) break;
+            // Same authoritative command as the human player's portrait click.
+            var siege = ArcaneSiegeController.Current;
+            if (siege && siege.TryFire(1))
+            {
+                ForceThinkingOff();
+                while (ArcaneSiegeController.IsBusy) yield return null;
+                continue;
+            }
             if (SpecialMove_Ongoing())
                 ForceThinkingOff();
             else
@@ -497,6 +507,7 @@ public class BotRunner : MonoBehaviour
 
     private void CheckFigureAttack(GameObject Figure, string considerId)
     {
+        if (!Opponent_has_active_Figures()) return;
         if (!Figure_can_pay_Move(Figure)) return;
         if (Figure_is_attacking(Figure)) return;
         if (SpecialMove_Ongoing()) return;
@@ -714,11 +725,16 @@ public class BotRunner : MonoBehaviour
 
     private bool Opponent_has_active_Figures()
     {
-        return OPPONENT_FIGURES != null && OPPONENT_FIGURES.transform.childCount > 0;
+        if (!OPPONENT_FIGURES) return false;
+        foreach (Transform child in OPPONENT_FIGURES.transform)
+            if (child.gameObject.activeInHierarchy && child.TryGetComponent<Display_Figure>(out var df) && df.FIGURE_HEALTH > 0) return true;
+        return false;
     }
 
     private bool SpecialMove_Ongoing()
     {
+        if (ArcaneSiegeController.IsBusy || (AttackController.current && AttackController.current.HasActiveAttacks) ||
+            TCG.DeckCardDisplay.HasGameplayFlight) return true;
         var rootGO = GameObject.Find("OngoingSpecialMoves");
         if (rootGO == null)
             return false;

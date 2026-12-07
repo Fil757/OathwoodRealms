@@ -266,7 +266,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 0.50980395}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -291,6 +291,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1181134002820027488}
+  - component: {fileID: 7917359315531942401}
+  - component: {fileID: 742660008100005001}
   m_Layer: 5
   m_Name: Health_Load
   m_TagString: Untagged
@@ -380,7 +382,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 0.97717404, b: 0.5613208, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -629,7 +631,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1195567479542791596
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1592,7 +1594,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 0.504717, b: 0.504717, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -2122,7 +2124,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.5058824, g: 1, b: 0.5477939, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -2713,7 +2715,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 0}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -2909,7 +2911,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3170936380327910836
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3031,7 +3033,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7731232938828631840
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3376,30 +3378,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickableFigure
   figureButtons: {fileID: 5539854136835706586}
-  hoverShadow: {fileID: 7915674567461303680}
-  extraHoverFadeImages:
-  - {fileID: 7401319185949188289}
-  - {fileID: 7661620134847515782}
-  - {fileID: 665250636530657152}
-  - {fileID: 2783052762179536667}
-  - {fileID: 8932938606410282404}
-  - {fileID: 4904881019453216680}
-  - {fileID: 3236531364007099970}
-  - {fileID: 4882945793123130409}
-  - {fileID: 1482430976334976447}
-  - {fileID: 8280885922092211359}
-  - {fileID: 3523666761228693627}
-  - {fileID: 8449330381814928384}
-  signFrames:
-  - {fileID: 4882945793123130409}
-  - {fileID: 1482430976334976447}
-  - {fileID: 8280885922092211359}
-  extraHoverFadeTexts:
-  - {fileID: 8327724034485945266}
-  - {fileID: 2946959592702842032}
-  - {fileID: 6170432835567285863}
-  - {fileID: 3692502333172015260}
-  - {fileID: 6885351410633903155}
+  hoverShadow: {fileID: 0}
+  combatStats: {fileID: 742660008100005001}
+  extraHoverFadeImages: []
+  signFrames: []
+  extraHoverFadeTexts: []
   targetAlpha: 0.898
   fadeDuration: 0.25
   clickDarkenFactor: 1.52
@@ -3407,8 +3390,7 @@ MonoBehaviour:
   clickScaleMultiplier: {x: 1.05, y: 1.08}
   extraPumpObject: {fileID: 7539158777055617643}
   extraPumpMultiplier: {x: 1.08, y: 1.08}
-  delayedFadeImages:
-  - {fileID: 0}
+  delayedFadeImages: []
   delayedFadeDelay: 0
   delayedFadeDuration: 1.5
 --- !u!1 &7808824696076073676
@@ -3699,7 +3681,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4786323941976393472
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4125,7 +4107,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4313291757135012503
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4897,3 +4879,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &7917359315531942401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 387391336707198858}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 66c4f4faee7e4954b0ce16fb94dac336, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::FigureVitalsView
+  figure: {fileID: 3325682091831111435}
+  legacyHealth: {fileID: 824218425909250654}
+  legacyMana: {fileID: 8370847711906089516}
+  anchorOffset: {x: 14.7, y: 109.5, z: 31.2}
+  screenOffset: {x: 0, y: -128}
+  depthBias: 150
+--- !u!114 &742660008100005001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 387391336707198858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0718d6a208448609b900736596e90c9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::FigureCombatStatsView
+  heart: {fileID: 21300000, guid: 0f4ca1fa3dfe1c84fb38e194d9491b60, type: 3}
+  spade: {fileID: 21300000, guid: 1cec7a11ad299d44f8351f8ca25d8fba, type: 3}
+  club: {fileID: 21300000, guid: b8703f7cee864e94f84fd43f8de2ce2c, type: 3}
+  diamond: {fileID: 21300000, guid: 21dee18cda6d15744b3d3c26bd1c0ab9, type: 3}
+  sword: {fileID: 21300000, guid: 730c4c158286bfc419b9991fe1117d21, type: 3}
+  shield: {fileID: 21300000, guid: 55aa03c0b0eb6eb46ac7b339c6d6519e, type: 3}

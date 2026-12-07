@@ -209,7 +209,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: "\u2660"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0533637ba8b778b43a5c1a4d438cd0cb, type: 2}
   m_sharedMaterial: {fileID: 106670815323235522, guid: 0533637ba8b778b43a5c1a4d438cd0cb, type: 2}
@@ -621,7 +621,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Life for Cards
+  m_text: Blargsch
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0533637ba8b778b43a5c1a4d438cd0cb, type: 2}
   m_sharedMaterial: {fileID: 106670815323235522, guid: 0533637ba8b778b43a5c1a4d438cd0cb, type: 2}
@@ -1123,7 +1123,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f274b5e08aba5db4a8ebb39700ef7dbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  card: {fileID: 11400000, guid: e82929b8759942f47847c4709fa0a995, type: 2}
+  card: {fileID: 11400000, guid: 53e2a1355b312304e9c2c6709cc48e29, type: 2}
   containsFigure: 0
   containsField: 0
   containsSpell: 0
@@ -1360,7 +1360,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 14
+  m_text: 26
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0533637ba8b778b43a5c1a4d438cd0cb, type: 2}
   m_sharedMaterial: {fileID: 106670815323235522, guid: 0533637ba8b778b43a5c1a4d438cd0cb, type: 2}
@@ -1496,7 +1496,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Sacrifice 20HP and draw 2 Manacards
+  m_text: Novice
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0533637ba8b778b43a5c1a4d438cd0cb, type: 2}
   m_sharedMaterial: {fileID: 106670815323235522, guid: 0533637ba8b778b43a5c1a4d438cd0cb, type: 2}
@@ -1633,7 +1633,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ab6b348b509c78b4a9cc48961317a032, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 4fc1773e2d004a5c94b651397986d2d3, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

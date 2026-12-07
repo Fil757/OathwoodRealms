@@ -20,7 +20,7 @@ MonoBehaviour:
   FieldCardData: {fileID: 0}
   CardVariant: "\u2663"
   DisplayNameOverride: Gincalo
-  ArtworkSprite: {fileID: 21300000, guid: 261876e93ff3a3d47aa5a214954599f4, type: 3}
+  ArtworkSprite: {fileID: 21300000, guid: 910d7264a86ac114ba66c58604805007, type: 3}
   Description: Novice
   PlayerLoadCost: 28
   MakeSenseEvaluation_Block_Card: {fileID: 11400000, guid: 32eee3f65860a844188b0050d8b13717, type: 2}

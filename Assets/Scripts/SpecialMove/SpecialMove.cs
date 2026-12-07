@@ -328,6 +328,9 @@ public class SpecialMoveAnimations
 
 public class SpecialMove : ScriptableObject
 {
+    [Header("Optional bespoke presentation")]
+    [Tooltip("Overrides only the visuals of a matching custom move. Clear to restore the original animation steps.")]
+    public TCG.EssenceHeistProfile essenceHeist;
     // Zero is the format of all moves saved before modular presentation existed.
     public SpecialMoveMode mode;
     [ShowIf(nameof(IsModular))]

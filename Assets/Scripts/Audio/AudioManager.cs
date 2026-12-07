@@ -30,6 +30,8 @@ public class AudioManager : MonoBehaviour
     private AudioSource[] sfx3DPool;
 
     private Dictionary<string, SoundEntry> soundLookup;
+    private AudioSource[] duelVoices;
+    private int nextDuelVoice;
 
     private void Awake()
     {
@@ -93,6 +95,41 @@ public class AudioManager : MonoBehaviour
     public void PlaySFX2D(AudioClip clip, float volume)
     {
         if (clip && sfx2DSource) sfx2DSource.PlayOneShot(clip, Mathf.Clamp01(volume));
+    }
+
+    internal void PlayDuelSFX(string id, AudioClip clip, float gain, float pitch, AudioMixerGroup mixer = null)
+    {
+        if (!sfx2DSource || gain <= 0f) return;
+        if (!clip)
+        {
+            if (string.IsNullOrEmpty(id) || !TryGetSound(id, out var sound)) return;
+            clip = sound.clip;
+            gain *= sound.volume;
+            mixer = sound.outputMixerGroup;
+        }
+        duelVoices ??= new AudioSource[6];
+        AudioSource source = null;
+        for (int i = 0; i < duelVoices.Length; i++)
+        {
+            int index = (nextDuelVoice + i) % duelVoices.Length;
+            if (duelVoices[index] && duelVoices[index].isPlaying) continue;
+            source = duelVoices[index];
+            if (!source)
+            {
+                source = gameObject.AddComponent<AudioSource>();
+                source.playOnAwake = false;
+                source.spatialBlend = 0f;
+                duelVoices[index] = source;
+            }
+            nextDuelVoice = (index + 1) % duelVoices.Length;
+            break;
+        }
+        if (!source) return;
+        source.outputAudioMixerGroup = mixer ? mixer : sfx2DSource.outputAudioMixerGroup;
+        source.volume = sfx2DSource.volume * Mathf.Clamp01(gain);
+        source.pitch = Mathf.Clamp(pitch, 0.5f, 2f);
+        source.clip = clip;
+        source.Play();
     }
 
     public void PlaySFX3D(string id, Vector3 worldPos)

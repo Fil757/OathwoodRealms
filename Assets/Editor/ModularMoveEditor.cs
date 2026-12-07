@@ -135,9 +135,13 @@ internal sealed class ModularMoveEditor : VisualElement
             else
                 Field("delayAfterIntro", "Delay after intro (s)");
             Field("skipWhenLinked");
-            if (!move.IsModular()) Field("showWithoutFigure");
-            Field("portraitAnimation");
             Field("cameraEffect");
+            Field("cameraPush");
+            Field("edgeShade");
+            Field("edgeColorStrength");
+            Field("focusLight");
+            Field("outroDuration");
+            Field("showMoveTitle");
         }
         Field("previewFigure", "Preview figure");
         if (move.IsModular()) DrawModularCues();

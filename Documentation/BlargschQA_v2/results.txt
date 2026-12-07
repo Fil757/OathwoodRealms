@@ -1,0 +1,134 @@
+Run 1 P1: figure size 139,0314; model 3D-Model
+PASS field intro attached
+PASS individual animation waits for intro
+PASS intro changes camera
+PASS intro does not commit damage
+PASS same atmosphere across intro seam
+PASS individual animation started
+PASS rules still wait for main impact
+PASS total duration 4–5 seconds (4,741s)
+PASS model position restored
+PASS model rotation restored
+PASS model scale restored
+PASS caster unlocked
+PASS cost applied once
+PASS camera restored
+PASS temporary energy removed
+PASS runner removed
+PASS screen atmosphere removed
+PASS local light removed
+PASS original rule payload preserved
+Opponent stats: F0008: HP 59, mana 80; F0009: HP 48, mana 90; F0007: HP 32, mana 90
+Run 2 P1: figure size 138,8618; model 3D-Model
+PASS field intro attached
+PASS individual animation waits for intro
+PASS intro changes camera
+PASS intro does not commit damage
+PASS same atmosphere across intro seam
+PASS individual animation started
+PASS rules still wait for main impact
+PASS total duration 4–5 seconds (4,579s)
+PASS model position restored
+PASS model rotation restored
+PASS model scale restored
+PASS caster unlocked
+PASS cost applied once
+PASS camera restored
+PASS temporary energy removed
+PASS runner removed
+PASS screen atmosphere removed
+PASS local light removed
+PASS original rule payload preserved
+Opponent stats: F0008: HP 59, mana 80; F0009: HP 48, mana 90; F0007: HP 32, mana 90
+Run 3 P2: figure size 138,9997; model 3D-Model
+PASS field intro attached
+PASS individual animation waits for intro
+PASS intro changes camera
+PASS intro does not commit damage
+PASS same atmosphere across intro seam
+PASS individual animation started
+PASS rules still wait for main impact
+PASS total duration 4–5 seconds (4,611s)
+PASS model position restored
+PASS model rotation restored
+PASS model scale restored
+PASS caster unlocked
+PASS cost applied once
+PASS camera restored
+PASS temporary energy removed
+PASS runner removed
+PASS screen atmosphere removed
+PASS local light removed
+PASS original rule payload preserved
+Opponent stats: F0007: HP 32, mana 90; F0008: HP 59, mana 80; F0009: HP 48, mana 90
+Run 4 P1: figure size 138,9908; model 3D-Model
+PASS field intro attached
+PASS individual animation waits for intro
+PASS intro changes camera
+PASS intro does not commit damage
+Interrupted during intro.
+PASS abort commits no damage
+PASS model position restored
+PASS model rotation restored
+PASS model scale restored
+PASS caster unlocked
+PASS cost applied once
+PASS camera restored
+PASS temporary energy removed
+PASS runner removed
+PASS screen atmosphere removed
+PASS local light removed
+Opponent stats: F0008: HP 64, mana 100; F0009: HP 53, mana 100; F0007: HP 37, mana 100
+Run 5 P1: figure size 138,9646; model 3D-Model
+PASS field intro attached
+PASS individual animation waits for intro
+PASS intro changes camera
+PASS intro does not commit damage
+Interrupted during siphon.
+PASS abort commits no damage
+PASS model position restored
+PASS model rotation restored
+PASS model scale restored
+PASS caster unlocked
+PASS cost applied once
+PASS camera restored
+PASS temporary energy removed
+PASS runner removed
+PASS screen atmosphere removed
+PASS local light removed
+Opponent stats: F0008: HP 64, mana 100; F0009: HP 53, mana 100; F0007: HP 37, mana 100
+Run 6 P1: figure size 139,3063; model 3D-Model
+PASS field intro attached
+PASS individual animation waits for intro
+PASS intro changes camera
+PASS intro does not commit damage
+PASS general intro completes without individual profile
+PASS model position restored
+PASS model rotation restored
+PASS model scale restored
+PASS caster unlocked
+PASS cost applied once
+PASS camera restored
+PASS temporary energy removed
+PASS runner removed
+PASS screen atmosphere removed
+PASS local light removed
+Opponent stats: F0008: HP 64, mana 100; F0009: HP 53, mana 100; F0007: HP 37, mana 100
+Run 7 P1: figure size 138,7423; model 3D-Model
+PASS field intro attached
+PASS individual animation waits for intro
+PASS intro changes camera
+PASS intro does not commit damage
+PASS general intro completes without individual profile
+PASS model position restored
+PASS model rotation restored
+PASS model scale restored
+PASS caster unlocked
+PASS cost applied once
+PASS camera restored
+PASS temporary energy removed
+PASS runner removed
+PASS screen atmosphere removed
+PASS local light removed
+Opponent stats: F0008: HP 64, mana 100; F0009: HP 53, mana 100; F0007: HP 37, mana 100
+Captured errors: 0

@@ -12,8 +12,75 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a1f36652444a164284fe5646593662f, type: 3}
   m_Name: SM0007
   m_EditorClassIdentifier: 
+  essenceHeist: {fileID: 11400000, guid: 0fc4b6827ef54cf2b8901d27aa2384de, type: 2}
+  mode: 0
+  presentation:
+    theme: {fileID: 0}
+    cinematicIntroduction: 1
+    introDuration: 0.85
+    cameraPush: 0.055
+    edgeShade: 0.36
+    edgeColorStrength: 0.19
+    focusLight: 2.4
+    outroDuration: 0.35
+    showMoveTitle: 1
+    flyInSound: {fileID: 0}
+    moveStart: 0
+    startAtPercent: 50
+    delayAfterIntro: 0
+    skipWhenLinked: 0
+    portraitAnimation: 1
+    cameraEffect: 1
+    previewFigure: {fileID: 0}
+    activationSound: {fileID: 0}
+    impactSound: {fileID: 0}
+    screenShake: 2
+    sequence:
+    - kind: 0
+      customAnimation: {fileID: 0}
+      particlePrefab: {fileID: 0}
+      particlePath: 0
+      faceTravel: 0
+      prefabScale: 35
+      prefabEuler: {x: -90, y: 0, z: 0}
+      prefabOffset: {x: 0, y: 0, z: 0}
+      cueSound: {fileID: 0}
+      pattern: 1
+      target: 3
+      apparition: {fileID: 0}
+      sign: 0
+      themeOverride: {fileID: 0}
+      overrideColors: 0
+      primary: {r: 1, g: 1, b: 1, a: 1}
+      secondary: {r: 1, g: 1, b: 1, a: 1}
+      delay: 0
+      duration: 0.38
+      scale: 1
+      intensity: 1
+      opacity: 1
+      particles: 10
+      playImpactSound: 1
+  figureIntro:
+    theme: {fileID: 0}
+    cinematicIntroduction: 1
+    introDuration: 1.88
+    cameraPush: 0.055
+    edgeShade: 0
+    edgeColorStrength: 0.19
+    focusLight: 2.4
+    outroDuration: 0.35
+    showMoveTitle: 1
+    flyInSound: {fileID: 0}
+    moveStart: 0
+    startAtPercent: 50
+    delayAfterIntro: 0
+    skipWhenLinked: 1
+    portraitAnimation: 1
+    cameraEffect: 1
+    previewFigure: {fileID: 11400000, guid: 216f8513eb2fce04e833aa89dbc9cc42, type: 2}
+    showWithoutFigure: 0
   SPECIALMOVE_ID: SM0007
-  SPECIALMOVE_TITLE: SM0007
+  SPECIALMOVE_TITLE: Essenzraub
   SPECIALMOVE_DESCRIPTION: "Each of the opponent\u2019s active Figures loses 10 mana
     and 5 HP. You draw 2 Deck Cards."
   SPECIALMOVE_LOAD_COST: 11
@@ -23,6 +90,8 @@ MonoBehaviour:
   - editor_NodePosition: {x: 100, y: 100}
     editor_NodeSize: {x: 520, y: 209}
     description: Spade Goblin neigt sich zur Mittte
+    kind: 0
+    moves: []
     useStats: 0
     SPECIALMOVE_TARGET_SIGN: 0
     SPECIALMOVE_TARGET_PLAYER: 0
@@ -34,6 +103,13 @@ MonoBehaviour:
     SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
     SPECIALMOVE_POKERCARDS_DRAWING: 0
     SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
     TIME_GAP_TO_NEXT: 0
     SpecialAnimations:
     - useFigure: 1
@@ -79,6 +155,8 @@ MonoBehaviour:
   - editor_NodePosition: {x: 720, y: 100}
     editor_NodeSize: {x: 520, y: 725}
     description: "er l\xE4d sich auf, es vibriert"
+    kind: 0
+    moves: []
     useStats: 0
     SPECIALMOVE_TARGET_SIGN: 0
     SPECIALMOVE_TARGET_PLAYER: 0
@@ -90,6 +168,13 @@ MonoBehaviour:
     SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
     SPECIALMOVE_POKERCARDS_DRAWING: 0
     SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
     TIME_GAP_TO_NEXT: 0
     SpecialAnimations:
     - useFigure: 1
@@ -135,6 +220,8 @@ MonoBehaviour:
   - editor_NodePosition: {x: 1340, y: 100}
     editor_NodeSize: {x: 520, y: 2003}
     description: "F\xE4hrt zur Mitte"
+    kind: 0
+    moves: []
     useStats: 0
     SPECIALMOVE_TARGET_SIGN: 0
     SPECIALMOVE_TARGET_PLAYER: 0
@@ -146,6 +233,13 @@ MonoBehaviour:
     SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
     SPECIALMOVE_POKERCARDS_DRAWING: 0
     SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
     TIME_GAP_TO_NEXT: 0
     SpecialAnimations:
     - useFigure: 1
@@ -311,6 +405,8 @@ MonoBehaviour:
   - editor_NodePosition: {x: 1960, y: 100}
     editor_NodeSize: {x: 520, y: 440}
     description: Heart verliert 10 Load - 1
+    kind: 0
+    moves: []
     useStats: 1
     SPECIALMOVE_TARGET_SIGN: 1
     SPECIALMOVE_TARGET_PLAYER: 2
@@ -322,11 +418,20 @@ MonoBehaviour:
     SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
     SPECIALMOVE_POKERCARDS_DRAWING: 0
     SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
     TIME_GAP_TO_NEXT: 0.15
     SpecialAnimations: []
   - editor_NodePosition: {x: 2580, y: 100}
     editor_NodeSize: {x: 520, y: 440}
     description: Spade verliert 10 Load - 1
+    kind: 0
+    moves: []
     useStats: 1
     SPECIALMOVE_TARGET_SIGN: 2
     SPECIALMOVE_TARGET_PLAYER: 2
@@ -338,11 +443,20 @@ MonoBehaviour:
     SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
     SPECIALMOVE_POKERCARDS_DRAWING: 0
     SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
     TIME_GAP_TO_NEXT: 0.15
     SpecialAnimations: []
   - editor_NodePosition: {x: 3200, y: 100}
     editor_NodeSize: {x: 520, y: 389}
     description: Club verliert 10 Load - 1
+    kind: 0
+    moves: []
     useStats: 1
     SPECIALMOVE_TARGET_SIGN: 3
     SPECIALMOVE_TARGET_PLAYER: 2
@@ -354,11 +468,20 @@ MonoBehaviour:
     SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
     SPECIALMOVE_POKERCARDS_DRAWING: 0
     SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
     TIME_GAP_TO_NEXT: 0.15
     SpecialAnimations: []
   - editor_NodePosition: {x: 3820, y: 100}
     editor_NodeSize: {x: 520, y: 91}
     description: Heart verliert 10 Load - 1
+    kind: 0
+    moves: []
     useStats: 1
     SPECIALMOVE_TARGET_SIGN: 1
     SPECIALMOVE_TARGET_PLAYER: 2
@@ -370,11 +493,20 @@ MonoBehaviour:
     SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
     SPECIALMOVE_POKERCARDS_DRAWING: 0
     SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
     TIME_GAP_TO_NEXT: 0.15
     SpecialAnimations: []
   - editor_NodePosition: {x: 4440, y: 100}
     editor_NodeSize: {x: 520, y: 389}
     description: Spade verliert 5 HP
+    kind: 0
+    moves: []
     useStats: 1
     SPECIALMOVE_TARGET_SIGN: 2
     SPECIALMOVE_TARGET_PLAYER: 2
@@ -386,11 +518,20 @@ MonoBehaviour:
     SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
     SPECIALMOVE_POKERCARDS_DRAWING: 0
     SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
     TIME_GAP_TO_NEXT: 0.15
     SpecialAnimations: []
   - editor_NodePosition: {x: 5060, y: 100}
     editor_NodeSize: {x: 520, y: 389}
     description: Club verliert 5 HP
+    kind: 0
+    moves: []
     useStats: 1
     SPECIALMOVE_TARGET_SIGN: 3
     SPECIALMOVE_TARGET_PLAYER: 2
@@ -402,11 +543,20 @@ MonoBehaviour:
     SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 1
     SPECIALMOVE_POKERCARDS_DRAWING: 0
     SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
     TIME_GAP_TO_NEXT: 0.1
     SpecialAnimations: []
   - editor_NodePosition: {x: 5680, y: 100}
     editor_NodeSize: {x: 520, y: 505}
     description: Heart verliert 5 HP
+    kind: 0
+    moves: []
     useStats: 1
     SPECIALMOVE_TARGET_SIGN: 1
     SPECIALMOVE_TARGET_PLAYER: 2
@@ -418,11 +568,20 @@ MonoBehaviour:
     SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
     SPECIALMOVE_POKERCARDS_DRAWING: 0
     SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
     TIME_GAP_TO_NEXT: 0
     SpecialAnimations: []
   - editor_NodePosition: {x: 5680, y: 100}
     editor_NodeSize: {x: 520, y: 505}
     description: Ausgangsposition
+    kind: 0
+    moves: []
     useStats: 0
     SPECIALMOVE_TARGET_SIGN: 0
     SPECIALMOVE_TARGET_PLAYER: 0
@@ -434,6 +593,13 @@ MonoBehaviour:
     SPECIALMOVE_CHANGE_STATS_BOOL_CHANGE: 0
     SPECIALMOVE_POKERCARDS_DRAWING: 0
     SPECIALMOVE_DECKCARDS_DRAWING: 0
+    destroyEnemyCards: 0
+    destroyCount: 1
+    graveyardAction: 0
+    graveyardRecipient: 0
+    selectionSound: {fileID: 0}
+    onSelectionOpen: {fileID: 0}
+    afterSelectionOK: {fileID: 0}
     TIME_GAP_TO_NEXT: 0
     SpecialAnimations:
     - useFigure: 1

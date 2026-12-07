@@ -66,16 +66,8 @@ public class FigureButtons : MonoBehaviour
 
     internal bool IsEnemy(Display_Figure enemy)
     {
-        if (!enemy || !enemy.isActiveAndEnabled || enemy.FIGURE_HEALTH <= 0) return false;
-        if (enemy.transform.parent && enemy.transform.parent.name == "P2_Figures") return true;
-        if (!PlayerBaseController.current || enemy.gameObject != PlayerBaseController.current.P2_Base_P1_View)
-            return false;
-        var enemies = TurnManager.current.Figures_P2;
-        if (enemies != null)
-            foreach (var figure in enemies)
-                if (figure && figure.activeInHierarchy && figure.TryGetComponent<Display_Figure>(out var display) &&
-                    display.FIGURE_HEALTH > 0) return false;
-        return true;
+        return enemy && enemy.isActiveAndEnabled && enemy.FIGURE_HEALTH > 0 &&
+            enemy.transform.parent && enemy.transform.parent.name == "P2_Figures";
     }
 
     internal bool AttackEnemy(Display_Figure enemy)

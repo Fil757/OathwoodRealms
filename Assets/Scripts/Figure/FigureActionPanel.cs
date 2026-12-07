@@ -65,6 +65,7 @@ public sealed class FigureActionPanel : MonoBehaviour
 
     private void Update()
     {
+        if (TCG.CharacterCutInPlayer.BlocksInput) return;
         if (!owner || !owner.HasSelection(TurnManager.current))
         {
             if (owner) owner.DeactivateButtons();

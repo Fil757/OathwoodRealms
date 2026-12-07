@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using TMPro;
 
 public class PopUp : MonoBehaviour
@@ -52,8 +52,15 @@ public class PopUp : MonoBehaviour
         Vector3 worldStartPos = rootT.TransformPoint(popUpOffsetPos);
         Quaternion worldStartRot = rootT.rotation * Quaternion.Euler(popUpOffsetRot);
 
-        // --- 2) Instanz erzeugen (WELT-Position/Rotation, Parent optional dranhängen)
-        var inst = Instantiate(Prefab, worldStartPos, worldStartRot, rootT);
+        CreateAt(popUpType, popUpValue, rootT, worldStartPos, worldStartRot, FlightVector(rootT), popUpLayer, figureLayering);
+    }
+
+    private Vector3 FlightVector(Transform root) => root.TransformVector(new Vector3(flight_height_x, flight_height_y, flight_height_z));
+
+    private void CreateAt(string popUpType, int popUpValue, Transform parent, Vector3 worldStartPos,
+        Quaternion worldStartRot, Vector3 flight, string popUpLayer, bool figureLayering, bool immediate = false)
+    {
+        var inst = Instantiate(Prefab, worldStartPos, worldStartRot, parent);
 
 
         // --- 3) World-Space-Canvas konfigurieren (entscheidend für „echtes“ Layering via Kamera)
@@ -85,21 +92,20 @@ public class PopUp : MonoBehaviour
         }
 
         // --- 6) Animation (World Space)
-        PopUpAnimation(inst, rootT);
+        PopUpAnimation(inst, flight, immediate);
     }
 
     #endregion
 
     #region Private Animation (gemäß Skizze, World-Space)
 
-    private void PopUpAnimation(GameObject popObj, Transform rootT)
+    private void PopUpAnimation(GameObject popObj, Vector3 flight, bool immediate)
     {
         // Start (Welt)
         Vector3 startWorld = popObj.transform.position;
 
         // Flugziel = Start + lokaler Flug-Offset relativ zu rootT → in Welt umrechnen
-        Vector3 localFlight = new Vector3(flight_height_x, flight_height_y, flight_height_z);
-        Vector3 endWorld = startWorld + rootT.TransformVector(localFlight);
+        Vector3 endWorld = startWorld + flight;
 
         // Dauer aus Strecke / Geschwindigkeit
         float dist = Vector3.Distance(startWorld, endWorld);
@@ -117,22 +123,26 @@ public class PopUp : MonoBehaviour
         var tmp = popObj.GetComponentInChildren<TextMeshProUGUI>(true);
         if (tmp != null)
         {
-            var c = tmp.color; c.a = 0f; tmp.color = c;
-
-            LeanTween.value(popObj, 0f, 1f, 1f / Mathf.Max(0.0001f, opacity_speed_in))
-                .setOnUpdate((float a) => { var cc = tmp.color; cc.a = a; tmp.color = cc; })
-                .setOnComplete(() =>
+            void HoldAndFade()
+            {
+                LeanTween.delayedCall(popObj, Mathf.Max(0f, full_opacity_hold_time), () =>
                 {
-                    LeanTween.delayedCall(popObj, Mathf.Max(0f, full_opacity_hold_time), () =>
-                    {
-                        LeanTween.value(popObj, 1f, 0f, 1f / Mathf.Max(0.0001f, opacity_speed_out))
-                            .setOnUpdate((float a2) => { var cc2 = tmp.color; cc2.a = a2; tmp.color = cc2; })
-                            .setOnComplete(() =>
-                            {
-                                Destroy(popObj);
-                            });
-                    });
+                    LeanTween.value(popObj, 1f, 0f, 1f / Mathf.Max(0.0001f, opacity_speed_out))
+                        .setOnUpdate((float a) => { var c = tmp.color; c.a = a; tmp.color = c; })
+                        .setOnComplete(() => Destroy(popObj));
                 });
+            }
+
+            if (immediate) HoldAndFade();
+            else
+            {
+                var color = tmp.color;
+                color.a = 0f;
+                tmp.color = color;
+                LeanTween.value(popObj, 0f, 1f, 1f / Mathf.Max(0.0001f, opacity_speed_in))
+                    .setOnUpdate((float a) => { var c = tmp.color; c.a = a; tmp.color = c; })
+                    .setOnComplete(HoldAndFade);
+            }
         }
         else
         {
@@ -157,29 +167,47 @@ public class PopUp : MonoBehaviour
 
     #endregion
 
+    internal System.Action CaptureDuelDamage(int value, GameObject root)
+    {
+        Transform figure = root.transform;
+        Transform popupParent = transform;
+        GetFigureLayers(figure, out string self, out string opponent);
+        Vector3 selfPosition = figure.TransformPoint(SelfOffset);
+        Vector3 opponentPosition = figure.TransformPoint(OpponentOffset);
+        Quaternion selfRotation = figure.rotation * SelfRotation;
+        Quaternion opponentRotation = figure.rotation * OpponentRotation;
+        Vector3 flight = FlightVector(figure);
+        return () =>
+        {
+            if (!this || !isActiveAndEnabled) return;
+            CreateAt("Damage", value, popupParent, selfPosition, selfRotation, flight, self, true, true);
+            CreateAt("Damage", value, popupParent, opponentPosition, opponentRotation, flight, opponent, true, true);
+        };
+    }
+
+    private static readonly Vector3 SelfOffset = new Vector3(0f, -30f, -50f);
+    private static readonly Vector3 OpponentOffset = new Vector3(0f, 30f, -50f);
+    private static readonly Quaternion SelfRotation = Quaternion.Euler(-90f, 0f, 0f);
+    private static readonly Quaternion OpponentRotation = Quaternion.Euler(90f, 0f, -180f);
+
+    private static void GetFigureLayers(Transform root, out string selfLayer, out string oppLayer)
+    {
+        bool isP1 = root.parent && root.parent.name == "P1_Figures";
+        selfLayer = isP1 ? "P1-GUI-Layer" : "P2-GUI-Layer";
+        oppLayer = isP1 ? "P2-GUI-Layer" : "P1-GUI-Layer";
+    }
+
     public void FigurePopUp(string type, int value, GameObject root)
     {
-
-        // --- Parent bestimmen ---
-        string parentName = root.transform.parent ? root.transform.parent.name : string.Empty;
-        bool isP1 = parentName == "P1_Figures";
-        string selfLayer = isP1 ? "P1-GUI-Layer" : "P2-GUI-Layer";
-        string oppLayer = isP1 ? "P2-GUI-Layer" : "P1-GUI-Layer";
-
-        // --- Feste PopUp-Offsets und Rotationen ---
-        Vector3 selfPosOffset = new Vector3(0f, -30f, -50f);
-        Vector3 selfRotOffset = new Vector3(-90f, 0f, 0f);
-
-        Vector3 oppPosOffset = new Vector3(0f, 30f, -50f);
-        Vector3 oppRotOffset = new Vector3(90f, 0f, -180f);
+        GetFigureLayers(root.transform, out string selfLayer, out string oppLayer);
 
         // --- PopUps erzeugen ---
         CreatePopUp(
             type,
             value,
             root,
-            selfPosOffset,
-            selfRotOffset,
+            SelfOffset,
+            SelfRotation.eulerAngles,
             selfLayer
         );
 
@@ -187,8 +215,8 @@ public class PopUp : MonoBehaviour
             type,
             value,
             root,
-            oppPosOffset,
-            oppRotOffset,
+            OpponentOffset,
+            OpponentRotation.eulerAngles,
             oppLayer
         );
     }

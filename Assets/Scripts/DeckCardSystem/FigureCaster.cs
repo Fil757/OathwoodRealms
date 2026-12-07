@@ -22,6 +22,7 @@ namespace TCG
     {
         // Ein normaler Ersatz belegt den Farbslot schon während der Spawnverzögerung.
         private readonly List<(bool forP2, string type)> pendingReplacements = new();
+        internal bool HasPendingSummons => pendingReplacements.Count > 0;
 
         #region Inspector
         [Header("Scene Anchors")]

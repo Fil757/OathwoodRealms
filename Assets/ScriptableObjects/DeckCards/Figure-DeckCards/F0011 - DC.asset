@@ -20,7 +20,7 @@ MonoBehaviour:
   FieldCardData: {fileID: 0}
   CardVariant: "\u2665"
   DisplayNameOverride: Venisto
-  ArtworkSprite: {fileID: 21300000, guid: dcdf840d100c2fc41ba4e5b05af62ea3, type: 3}
+  ArtworkSprite: {fileID: 21300000, guid: ba79424e10a02234ca658cb871a58574, type: 3}
   Description: Novice
   PlayerLoadCost: 25
   MakeSenseEvaluation_Block_Card: {fileID: 11400000, guid: fda2a3b1a44a277448afd92c2625fde9, type: 2}

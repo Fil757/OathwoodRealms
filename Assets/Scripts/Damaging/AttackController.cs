@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
@@ -29,7 +30,18 @@ public class AttackController : MonoBehaviour
     [SerializeField] private Texture contactSlash;
     [Min(0f), SerializeField] private float slashSize = 160f;
     [SerializeField] private SoundProfile duelGuardSound;
+    [Header("Standard Attack – Figure Duel")]
+    [SerializeField] private TCG.FigureDuelSettings figureDuel = new TCG.FigureDuelSettings();
     private bool nextDuelFromLeft;
+    private readonly HashSet<TCG.FigureDuelMotion> activeDuels = new();
+    private readonly List<TCG.FigureDuelStroke> duelStrokes = new();
+    private readonly List<DuelParticle> duelParticles = new();
+
+    private struct DuelParticle
+    {
+        public ParticleSystem source;
+        public ParticleSystem instance;
+    }
 
     [Header("Target Offsets (Bases)")]
     [Tooltip("Offset (WORLD) der Trefferposition, wenn das Ziel P1-Base ist.")]
@@ -58,7 +70,7 @@ public class AttackController : MonoBehaviour
     private readonly Dictionary<int, Quaternion> _default3DModelLocalRot = new();
 
     #region Inspector: Attack Animation (clean)
-    [Header("Attack Animation – Distances & Timings")]
+    [Header("Legacy Attack Fallback – Distances & Timings")]
     [Tooltip("Wie weit die Figur beim Ausholen nach hinten fährt (lokal, in Einheiten deiner Canvas/Scene).")]
     public float windupDistance_p = 150f;
 
@@ -80,7 +92,7 @@ public class AttackController : MonoBehaviour
     [Header("Figure Duel – Flugbahn")]
     [Tooltip("Stoppt die Miniatur spätestens an der nahen Zielkante. Aus: Ein Treffer mit Schaden zieht die übrige Punch Distance nach dem Kontakt durch. Eine vollständige Parade stoppt den Vorstoß.")]
     public bool duelStopAtTarget = true;
-    [Tooltip("Seitlicher Versatz des Kontrollpunkts der Schlagkurve in Bretteinheiten. 0 ergibt einen geraden Anflug in der Brettansicht.")]
+    [Tooltip("Obergrenze für den seitlichen Bogen der Rückkehr im Figurenduell; der Anflug nutzt Lateral Swing im Standardprofil.")]
     [Min(0f)] public float duelArcWidth = 54f;
 
     [Header("Attack Animation – Overshoot (Return)")]
@@ -136,6 +148,7 @@ public class AttackController : MonoBehaviour
     #endregion
 
     public static AttackController current;
+    public bool HasActiveAttacks => _animBusy.Count > 0 || _pendingByAttacker.Count > 0;
 
     #region 2.2) Animation Concurrency (per-Object)
     [Header("Animation Concurrency (per-Object)")]
@@ -167,6 +180,18 @@ public class AttackController : MonoBehaviour
 
     private void OnDisable()
     {
+        StopAllCoroutines();
+        foreach (var duel in new List<TCG.FigureDuelMotion>(activeDuels))
+            if (duel) duel.enabled = false;
+        activeDuels.Clear();
+        foreach (var stroke in duelStrokes)
+            if (stroke) { stroke.Discard(); Destroy(stroke.gameObject); }
+        duelStrokes.Clear();
+        foreach (var particle in duelParticles)
+            if (particle.instance) Destroy(particle.instance.gameObject);
+        duelParticles.Clear();
+        if (cameraShake) cameraShake.StopDuelShake();
+
         // Bases neu suchen bei Re-Enable
         _p1Base = _p2Base = null;
     }
@@ -226,6 +251,7 @@ public class AttackController : MonoBehaviour
     /// </summary>
     public void AttackWithFigure(GameObject attacker, PlayerSide side)
     {
+        if (ArcaneSiegeController.IsBusy) return;
         RefreshFiguresFromScene_ATK();
         if (!TryGetTurnManager(out var tm)) { GuardLog($"[{side}] HARD-GUARD: Kein TurnManager."); return; }
 
@@ -287,6 +313,7 @@ public class AttackController : MonoBehaviour
     /// </summary>
     public void FigureAttack(PlayerSide side)
     {
+        if (ArcaneSiegeController.IsBusy) return;
         RefreshFiguresFromScene_ATK();
         if (!TryGetTurnManager(out var tm)) { GuardLog($"[{side}] HARD-GUARD: Kein TurnManager."); return; }
 
@@ -362,9 +389,9 @@ public class AttackController : MonoBehaviour
         if (!defender && side == PlayerSide.P1 && tm.current_figures_target_P1 != null)
             defender = tm.current_figures_target_P1;
 
-        // (2) Hat der Gegner keine lebenden Figuren, geht es auf die Base
+        // An empty enemy field enables Arcane Siege, never a creature attack on a base.
         if (!OpponentHasAliveFigures(side))
-            return GetOpponentBase(side);
+            return null;
 
         string enemyContainer = side == PlayerSide.P1 ? "P2_Figures" : "P1_Figures";
         if (IsAliveFigure(defender) && defender.transform.parent && defender.transform.parent.name == enemyContainer)
@@ -438,6 +465,12 @@ public class AttackController : MonoBehaviour
 
     public void PerformAttack(GameObject attacker, GameObject defender, PlayerSide side, int attackerId)
     {
+        if (ArcaneSiegeController.IsBusy || IsPlayerBase(defender))
+        {
+            if (attacker && attacker.TryGetComponent<Display_Figure>(out var stopped)) stopped.IS_ATTACKING = false;
+            EndAttackAndMaybeRunPending(attackerId);
+            return;
+        }
         if (!IsAliveFigure(attacker) || !IsAliveFigure(defender))
         {
             GuardLog($"[{side}] PerformAttack: attacker/defender ist null (attacker={attacker}, defender={defender}).");
@@ -473,13 +506,19 @@ public class AttackController : MonoBehaviour
         {
             try
             {
-                duel = attacker.AddComponent<TCG.FigureDuelMotion>();
-                nextDuelFromLeft = !nextDuelFromLeft;
-                duel.Begin(source, target, this, duelGuardSound, nextDuelFromLeft ? 1f : -1f, slashSize, OnHit, () =>
-                {
-                    if (source) source.IS_ATTACKING = false;
-                    EndAttackAndMaybeRunPending(attackerId);
-                });
+                duel = GetDuelMotion(attacker);
+                var motion = duel;
+                motion.Begin(source, target, this, figureDuel, duelGuardSound,
+                    figureDuel.GetSwing(ref nextDuelFromLeft), slashSize, OnHit, completed =>
+                    {
+                        activeDuels.Remove(motion);
+                        foreach (var other in activeDuels)
+                            if (other && other.Source == source) return;
+                        if (source) source.IS_ATTACKING = false;
+                        if (completed && isActiveAndEnabled) EndAttackAndMaybeRunPending(attackerId);
+                        else ClearAttack(attackerId);
+                    });
+                activeDuels.Add(motion);
                 return;
             }
             catch (Exception error)
@@ -509,12 +548,13 @@ public class AttackController : MonoBehaviour
                 }
                 else if (blockedByToken)
                 {
-                    if (duel) duel.ShowImpact(target, true, 0, target.FIGURE_HEALTH);
+                    if (duel && target) duel.ShowGuardTokenImpact(target);
                 }
                 else
                 {
                     // Normale Figur
-                    if (duel) DamageToFigure.current?.ApplyDamage(defender, damage, duel.ShowImpact);
+                    if (duel) DamageToFigure.current?.ApplyDamage(defender, damage, duel.ShowImpact,
+                        duel.ShowDamagePopup, useContactCameraShake: true);
                     else DamageToFigure.current?.ApplyDamage(defender, damage);
                 }
 
@@ -533,6 +573,100 @@ public class AttackController : MonoBehaviour
                 Debug.LogError($"[AttackController] Exception in onHit: {ex}");
             }
         }
+    }
+
+    private static TCG.FigureDuelMotion GetDuelMotion(GameObject attacker)
+    {
+        foreach (var motion in attacker.GetComponents<TCG.FigureDuelMotion>())
+            if (!motion.Running) return motion;
+        return attacker.AddComponent<TCG.FigureDuelMotion>();
+    }
+
+    private void ClearAttack(int attackerId)
+    {
+        _animBusy.Remove(attackerId);
+        _attackerById.Remove(attackerId);
+        _animBusySince.Remove(attackerId);
+        _pendingByAttacker.Remove(attackerId);
+    }
+
+    internal TCG.FigureDuelStroke AcquireDuelStroke(Display_Figure attacker)
+    {
+        var canvas = attacker.GetComponentInParent<Canvas>();
+        if (!canvas) return null;
+        var board = (RectTransform)canvas.rootCanvas.transform;
+        for (int i = duelStrokes.Count - 1; i >= 0; i--)
+        {
+            var stroke = duelStrokes[i];
+            if (!stroke) duelStrokes.RemoveAt(i);
+            else if (!stroke.gameObject.activeSelf && stroke.transform.parent == board)
+            {
+                stroke.Restart();
+                return stroke;
+            }
+        }
+        var created = TCG.FigureDuelStroke.Create(board);
+        duelStrokes.Add(created);
+        return created;
+    }
+
+    internal void RunDuelCue(float delay, Action cue)
+    {
+        if (!isActiveAndEnabled) return;
+        if (delay <= 0f) cue();
+        else StartCoroutine(WaitForDuelCue(delay, cue));
+    }
+
+    private static IEnumerator WaitForDuelCue(float delay, Action cue)
+    {
+        yield return new WaitForSecondsRealtime(delay);
+        cue();
+    }
+
+    internal void PlayDuelParticles(Vector3 point, Vector3 direction, TCG.FigureDuelSettings.VisualEffects vfx,
+        float gain, float delay)
+    {
+        ParticleSystem prefab = vfx.particlePrefab;
+        int count = Mathf.Clamp(vfx.particleCount, 0, 40);
+        float lifetime = vfx.particleLifetime;
+        float scale = vfx.particleScale;
+        Color color = vfx.impactColor;
+        if (!prefab || count == 0) return;
+        RunDuelCue(delay, () =>
+        {
+            var particle = GetDuelParticle(prefab);
+            if (!particle) return;
+            particle.transform.SetPositionAndRotation(point, Quaternion.LookRotation(direction.normalized));
+            particle.transform.localScale = prefab.transform.localScale * (scale * gain);
+            var main = particle.main;
+            main.startColor = color;
+            main.startLifetime = lifetime;
+            particle.Play(false);
+            particle.Emit(count);
+            particle.Stop(false, ParticleSystemStopBehavior.StopEmitting);
+        });
+    }
+
+    private ParticleSystem GetDuelParticle(ParticleSystem prefab)
+    {
+        for (int i = duelParticles.Count - 1; i >= 0; i--)
+        {
+            var entry = duelParticles[i];
+            if (!entry.instance) duelParticles.RemoveAt(i);
+            else if (entry.source == prefab && !entry.instance.IsAlive(true)) return entry.instance;
+        }
+        if (duelParticles.Count >= 6) return null;
+        var instance = Instantiate(prefab, transform);
+        instance.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        var main = instance.main;
+        main.useUnscaledTime = true;
+        main.playOnAwake = false;
+        main.loop = false;
+        main.stopAction = ParticleSystemStopAction.None;
+        var emission = instance.emission;
+        emission.enabled = false;
+        duelParticles.Add(new DuelParticle { source = prefab, instance = instance });
+        return instance;
     }
 
     private void EndAttackAndMaybeRunPending(int attackerId)
@@ -794,6 +928,7 @@ public class AttackController : MonoBehaviour
 
     public void Activate_Defense(GameObject figure)
     {
+        if (ArcaneSiegeController.IsBusy) return;
         FieldCardController.instance?.Figure_HasDefended(figure, true);
         FieldCardController_P2.instance?.Figure_HasDefended(figure, true);
 
@@ -831,6 +966,7 @@ public class AttackController : MonoBehaviour
 
     public void Deactivate_Defense(GameObject figure)
     {
+        if (ArcaneSiegeController.IsBusy) return;
         if (figure == null) return; // HARD
         GameObject shield = figure.transform.Find("defender_shield")?.gameObject;
         if (shield != null) shield.SetActive(false);

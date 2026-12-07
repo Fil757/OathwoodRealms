@@ -1,0 +1,123 @@
+PASS scene presenter and existing artwork assigned
+PASS valid profile starts
+PASS same artwork object reused
+PASS duplicate rejected
+PASS gameplay random state untouched
+PASS navigation blocked
+PASS atmosphere mesh rendered
+PASS music ducking applied
+PASS skip releases ticket
+PASS music volume restored
+PASS navigation restored
+PASS artwork hidden and parent restored
+PASS layout restored exactly
+PASS stale owner cannot cancel next presentation
+PASS disable releases ticket
+PASS artwork hidden and parent restored
+PASS layout restored exactly
+PASS disabled character bypasses
+PASS disabled globally bypasses
+PASS missing artwork bypasses
+PASS missing taunt is valid
+PASS large frame completes zero-duration configuration
+PASS artwork hidden and parent restored
+PASS layout restored exactly
+PASS sequential first taunt
+PASS sequential second taunt
+PASS voice length extends hold at accelerated animation speed
+PASS voice eventually completes
+PASS prefab particle intensity applied
+PASS reused prefab receives next intensity
+Run 0: P1, Disabled, missing sprite=False
+PASS cost paid once
+PASS no premature rule payload
+PASS presenter completed
+PASS caster unlocked
+PASS final cost unchanged
+PASS existing mana drain payload preserved
+PASS artwork hidden and parent restored
+PASS layout restored exactly
+Elapsed 5,599s
+Run 1: P1, Normal, missing sprite=False
+PASS cost paid once
+PASS cut-in precedes existing field intro
+PASS no premature rule payload
+PASS pointer input intercepted after canvas render
+Pointer hits: Atmosphere
+PASS presenter completed
+PASS caster unlocked
+PASS final cost unchanged
+PASS existing mana drain payload preserved
+PASS artwork hidden and parent restored
+PASS layout restored exactly
+Elapsed 9,369s
+Run 2: P2, Normal, missing sprite=False
+PASS cost paid once
+PASS cut-in precedes existing field intro
+PASS no premature rule payload
+PASS pointer input intercepted after canvas render
+Pointer hits: Atmosphere
+PASS presenter completed
+PASS caster unlocked
+PASS final cost unchanged
+PASS existing mana drain payload preserved
+PASS artwork hidden and parent restored
+PASS layout restored exactly
+Elapsed 9,719s
+Run 3: P1, Normal, missing sprite=False
+PASS cost paid once
+PASS cut-in precedes existing field intro
+PASS no premature rule payload
+PASS presenter completed
+PASS caster unlocked
+PASS final cost unchanged
+PASS existing mana drain payload preserved
+PASS artwork hidden and parent restored
+PASS layout restored exactly
+Elapsed 6,322s
+Run 4: P1, Shortened, missing sprite=False
+PASS cost paid once
+PASS cut-in precedes existing field intro
+PASS no premature rule payload
+PASS presenter completed
+PASS caster unlocked
+PASS final cost unchanged
+PASS existing mana drain payload preserved
+PASS artwork hidden and parent restored
+PASS layout restored exactly
+Elapsed 7,069s
+Run 5: P1, Normal, missing sprite=True
+PASS cost paid once
+PASS no premature rule payload
+PASS presenter completed
+PASS caster unlocked
+PASS final cost unchanged
+PASS existing mana drain payload preserved
+PASS artwork hidden and parent restored
+PASS layout restored exactly
+Elapsed 5,590s
+Run 6: P1, Normal, missing sprite=False
+PASS cost paid once
+PASS cut-in precedes existing field intro
+PASS no premature rule payload
+PASS presenter completed
+PASS caster unlocked
+PASS final cost unchanged
+PASS interruption commits no payload
+PASS artwork hidden and parent restored
+PASS layout restored exactly
+Elapsed 1,004s
+Run 7: P1, Normal, missing sprite=False
+PASS cost paid once
+PASS cut-in precedes existing field intro
+PASS no premature rule payload
+PASS pointer input intercepted after canvas render
+Pointer hits: Atmosphere
+PASS presenter completed
+PASS caster unlocked
+PASS final cost unchanged
+PASS existing mana drain payload preserved
+PASS artwork hidden and parent restored
+PASS layout restored exactly
+Elapsed 9,695s
+Errors: 0
